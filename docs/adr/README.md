@@ -5,7 +5,7 @@
 | [1](0001-sin-servidor-la-linea-viaja-en-el-enlace-o-en-un-paquete.md) | Sin servidor: la línea de tiempo viaja en el enlace o en un paquete | aceptado |
 | [2](0002-el-paquete-es-un-zip-que-se-abre-solo-con-el-visor-dentro.md) | El paquete es un zip que se abre solo, con el visor dentro | aceptado |
 | [3](0003-las-fechas-se-escriben-como-los-historiadores-y-se-calculan-en-anos-astronomicos.md) | Las fechas se escriben como los historiadores y se calculan en años astronómicos | aceptado |
-| [4](0004-el-visor-habla-el-idioma-del-contenido.md) | El visor habla el idioma del contenido | propuesto |
+| [4](0004-el-visor-habla-el-idioma-del-contenido.md) | El visor habla el idioma del contenido | aceptado |
 | [5](0005-la-ia-crea-las-lineas-desde-instrucciones-publicadas-sin-api.md) | La IA crea las líneas desde instrucciones publicadas, sin API | aceptado |
 | [6](0006-el-eje-reparte-los-hechos-por-importancia-segun-el-zoom.md) | El eje reparte los hechos por importancia según el zoom | aceptado |
 

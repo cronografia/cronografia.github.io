@@ -1,6 +1,6 @@
 # 4. El visor habla el idioma del contenido
 
-Fecha: 2026-11-30 · Estado: propuesto
+Fecha: 2026-11-30 · Estado: aceptado
 
 ## Contexto
 
@@ -11,8 +11,8 @@ noviembre de 1859», «350 a. C.»), que forman parte del contenido.
 ## Decisión
 
 El visor usa el idioma del campo `idioma` de los datos para sus botones y para
-las fechas, de modo que todo lo que se ve vaya en la misma lengua. Lo decidió el
-agente al programar el visor; queda como propuesta hasta que Juanjo lo vea.
+las fechas, de modo que todo lo que se ve vaya en la misma lengua. Lo propuso el
+agente al programar el visor y Juanjo lo aprobó el 30-11-2026.
 
 ## Alternativas descartadas
 

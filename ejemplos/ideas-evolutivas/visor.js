@@ -40,7 +40,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
       codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
       datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
-      carriles: 'Temas', imagen: 'Imagen'
+      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa'
     },
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
@@ -61,7 +61,7 @@
       avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
       codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
       datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
-      carriles: 'Temes', imagen: 'Imatge'
+      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa'
     },
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
@@ -82,7 +82,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
       codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
       datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
-      carriles: 'Temas', imagen: 'Imaxe'
+      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa'
     },
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
@@ -103,7 +103,7 @@
       avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
       codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
       datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
-      carriles: 'Gaiak', imagen: 'Irudia'
+      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik'
     },
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
@@ -124,7 +124,7 @@
       avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
       codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
       datosNoValidos: 'The timeline data could not be read.',
-      carriles: 'Topics', imagen: 'Image'
+      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen'
     }
   };
 
@@ -150,6 +150,8 @@
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
     luna: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     video: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    pantalla: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+    salirPantalla: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
     enlace: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
 
@@ -366,7 +368,8 @@
       var imagen = null;
       if (h.imagen && urlSegura(h.imagen.src)) {
         imagen = {
-          src: /^https?:/i.test(h.imagen.src) ? urlSegura(h.imagen.src) : base + urlSegura(h.imagen.src),
+          src: /^https?:/i.test(h.imagen.src) ? urlSegura(h.imagen.src) :
+            (opciones.resolverMedia && opciones.resolverMedia(urlSegura(h.imagen.src))) || base + urlSegura(h.imagen.src),
           alt: String(h.imagen.alt || ''),
           autor: String(h.imagen.autor || ''),
           licencia: String(h.imagen.licencia || ''),
@@ -430,6 +433,7 @@
 
     return {
       T: T,
+      estilo: normalizarEstilo(datos.estilo),
       idioma: String(datos.idioma || 'es'),
       titulo: String(datos.titulo || ''),
       descripcion: String(datos.descripcion || ''),
@@ -443,6 +447,75 @@
       vistaInicial: vista,
       porId: hechos.reduce(function (m, h) { m[h.id] = h; return m; }, {})
     };
+  }
+
+  /* ======================================================================
+   * Estilos: uno de serie y, encima, los retoques propios (ADR 7).
+   * ==================================================================== */
+  var ESTILOS = ['claro', 'pizarra', 'pergamino', 'cuaderno', 'contraste'];
+  var FUENTES = {
+    sans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif',
+    serif: 'Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif", "DejaVu Serif", serif',
+    redondeada: '"Trebuchet MS", "Nunito", "Varela Round", "Segoe UI", system-ui, sans-serif',
+    mono: 'ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace'
+  };
+  var ESQUINAS = { rectas: '2px', suaves: '10px', redondas: '18px' };
+  var COLOR = /^#[0-9a-f]{6}$/i;
+
+  function normalizarEstilo(e) {
+    e = e && typeof e === 'object' ? e : {};
+    var colores = {};
+    ['fondo', 'superficie', 'texto', 'acento'].forEach(function (k) {
+      if (e.colores && COLOR.test(e.colores[k] || '')) colores[k] = e.colores[k];
+    });
+    return {
+      base: ESTILOS.indexOf(e.base) >= 0 ? e.base : 'claro',
+      colores: colores,
+      fuente: FUENTES[e.fuente] ? e.fuente : null,
+      esquinas: ESQUINAS[e.esquinas] ? e.esquinas : null
+    };
+  }
+
+  /* Variables que se escriben en el elemento; se borran al cambiar de estilo. */
+  var VARIABLES_ESTILO = ['--cg-fondo', '--cg-superficie', '--cg-superficie-2', '--cg-texto', '--cg-suave',
+    '--cg-linea', '--cg-linea-fuerte', '--cg-acento', '--cg-acento-texto', '--cg-fuente', '--cg-radio'];
+
+  function aplicarEstilo(el, estilo) {
+    VARIABLES_ESTILO.forEach(function (v) { el.style.removeProperty(v); });
+    if (estilo.base === 'claro') delete el.dataset.estilo; else el.dataset.estilo = estilo.base;
+    var c = estilo.colores;
+    if (c.fondo) el.style.setProperty('--cg-fondo', c.fondo);
+    if (c.superficie) {
+      el.style.setProperty('--cg-superficie', c.superficie);
+      el.style.setProperty('--cg-superficie-2', 'color-mix(in srgb, var(--cg-texto) 7%, ' + c.superficie + ')');
+    }
+    if (c.texto) {
+      el.style.setProperty('--cg-texto', c.texto);
+      el.style.setProperty('--cg-suave', 'color-mix(in srgb, ' + c.texto + ' 68%, var(--cg-fondo))');
+    }
+    if (c.texto || c.fondo) {
+      el.style.setProperty('--cg-linea', 'color-mix(in srgb, var(--cg-texto) 15%, var(--cg-fondo))');
+      el.style.setProperty('--cg-linea-fuerte', 'color-mix(in srgb, var(--cg-texto) 28%, var(--cg-fondo))');
+    }
+    if (c.acento) {
+      el.style.setProperty('--cg-acento', c.acento);
+      el.style.setProperty('--cg-acento-texto', contrasteSobre(c.acento));
+    }
+    if (estilo.fuente) el.style.setProperty('--cg-fuente', FUENTES[estilo.fuente]);
+    if (estilo.esquinas) el.style.setProperty('--cg-radio', ESQUINAS[estilo.esquinas]);
+  }
+
+  /* Blanco o casi negro, el que se lea mejor sobre un color. */
+  function contrasteSobre(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    var l = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return l > 0.6 ? '#111111' : '#ffffff';
+  }
+
+  /* El tema claro u oscuro solo tiene sentido con el estilo de serie y sin colores propios. */
+  function estiloAdaptable(estilo) {
+    return estilo.base === 'claro' && !Object.keys(estilo.colores).length;
   }
 
   /* ======================================================================
@@ -1289,8 +1362,19 @@
   /* ======================================================================
    * Aplicación del visor: cabecera, vistas y paneles.
    * ==================================================================== */
+  /*
+   * Opciones (todas voluntarias):
+   *   base            carpeta de las imágenes relativas (media/…)
+   *   resolverMedia   función src → dirección, para imágenes guardadas en el navegador
+   *   enDireccion     false: no lee ni escribe el estado en la dirección (la app)
+   *   estado          estado inicial cuando enDireccion es false: { vista, ver, h }
+   *   alCambiarEstado función(estado) llamada cuando cambia vista, zona o hecho
+   *   alAbrirHecho    función(id) llamada al abrir la ficha de un hecho
+   */
   function Visor(elemento, datos, opciones) {
     this.el = elemento;
+    this.op = opciones || {};
+    this.enDireccion = this.op.enDireccion !== false;
     try {
       this.modelo = preparar(datos, opciones);
     } catch (e) {
@@ -1313,8 +1397,9 @@
     el.textContent = '';
     el.classList.add('cg-raiz');
     el.setAttribute('lang', m.idioma);
-    this.aplicarTema(leerPreferencia('tema'));
-    if (m.titulo) document.title = m.titulo;
+    aplicarEstilo(el, m.estilo);
+    this.aplicarTema(estiloAdaptable(m.estilo) ? leerPreferencia('tema') : null);
+    if (m.titulo && this.enDireccion) document.title = m.titulo;
 
     // Cabecera
     var cab = crear('header', 'cg-cabecera');
@@ -1349,6 +1434,22 @@
       guardarPreferencia('tema', oscuro ? 'claro' : 'oscuro');
     });
     acciones.appendChild(this.botonTema);
+    this.botonTema.hidden = !estiloAdaptable(m.estilo);
+    // Pantalla completa: solo donde el navegador la permite para una página (no en el iPhone).
+    var el0 = this.el;
+    if (el0.requestFullscreen || el0.webkitRequestFullscreen) {
+      this.botonPantalla = crear('button', 'cg-boton cg-boton-icono');
+      this.botonPantalla.type = 'button';
+      this.botonPantalla.addEventListener('click', function () { self.alternarPantalla(); });
+      acciones.appendChild(this.botonPantalla);
+      if (!this.escuchaPantalla) {
+        this.escuchaPantalla = true;
+        ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) {
+          document.addEventListener(n, function () { self.actualizarBotonPantalla(); });
+        });
+      }
+      this.actualizarBotonPantalla();
+    }
     var info = crear('button', 'cg-boton cg-boton-icono');
     info.type = 'button';
     info.innerHTML = icono('info');
@@ -1394,10 +1495,13 @@
         self.actualizarBotonTema();
       });
     }
-    window.addEventListener('hashchange', function () {
-      if (self.escribiendoEstado) return;
-      self.leerEstado();
-    });
+    if (this.enDireccion && !this.escuchaDireccion) {
+      this.escuchaDireccion = true;
+      window.addEventListener('hashchange', function () {
+        if (self.escribiendoEstado) return;
+        self.leerEstado();
+      });
+    }
   };
 
   Visor.prototype.botonIcono = function (nombre, rotulo, accion) {
@@ -1408,6 +1512,27 @@
     b.setAttribute('aria-label', rotulo);
     b.addEventListener('click', accion);
     return b;
+  };
+
+  /* --- Pantalla completa --- */
+  function elementoEnPantalla() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  Visor.prototype.alternarPantalla = function () {
+    var el = this.el;
+    if (elementoEnPantalla()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+      var r = pedir.call(el);
+      if (r && r.catch) r.catch(function () { /* el navegador la ha negado */ });
+    }
+  };
+  Visor.prototype.actualizarBotonPantalla = function () {
+    if (!this.botonPantalla) return;
+    var dentro = elementoEnPantalla() === this.el;
+    var rotulo = dentro ? this.T.salirPantalla : this.T.pantalla;
+    this.botonPantalla.innerHTML = icono(dentro ? 'salirPantalla' : 'pantalla');
+    this.botonPantalla.title = rotulo;
+    this.botonPantalla.setAttribute('aria-label', rotulo);
   };
 
   /* --- Tema claro u oscuro: de serie, el del sistema --- */
@@ -1433,12 +1558,17 @@
   /* --- Estado en la dirección: vista, zona visible y hecho abierto --- */
   Visor.prototype.leerEstado = function () {
     var p = {};
-    String(location.hash || '').replace(/^#/, '').split('&').forEach(function (par) {
-      var i = par.indexOf('=');
-      if (i > 0) p[decodeURIComponent(par.slice(0, i))] = decodeURIComponent(par.slice(i + 1));
-    });
+    if (this.enDireccion) {
+      String(location.hash || '').replace(/^#/, '').split('&').forEach(function (par) {
+        var i = par.indexOf('=');
+        if (i > 0) p[decodeURIComponent(par.slice(0, i))] = decodeURIComponent(par.slice(i + 1));
+      });
+    } else {
+      var e = this.op.estado || {};
+      p = { vista: e.vista, ver: e.ver ? e.ver.join(',') : '', h: e.h };
+    }
     var vista = { eje: 1, presentacion: 1, lista: 1 }[p.vista] ? p.vista :
-      (leerPreferencia('vista') || 'eje');
+      ((this.enDireccion && leerPreferencia('vista')) || 'eje');
     if (!{ eje: 1, presentacion: 1, lista: 1 }[vista]) vista = 'eje';
     var ver = null;
     if (p.ver) {
@@ -1446,10 +1576,20 @@
       if (partes.length === 2 && isFinite(partes[0]) && isFinite(partes[1]) && partes[1] > partes[0]) ver = partes;
     }
     var hecho = p.h && this.modelo.porId[p.h] ? this.modelo.porId[p.h] : null;
-    this.cambiarVista(vista, { ver: ver, hecho: hecho, desdeEstado: true, resaltar: !!hecho });
+    this.cambiarVista(vista, { ver: ver, hecho: hecho, desdeEstado: true, resaltar: !!hecho && this.enDireccion });
+  };
+
+  Visor.prototype.estado = function () {
+    return {
+      vista: this.vista,
+      ver: this.eje && this.vista !== 'lista' ? [this.eje.t0, this.eje.t1] : null,
+      h: this.seleccion && (this.vista === 'presentacion' || !this.panel.hidden) ? this.seleccion : null
+    };
   };
 
   Visor.prototype.escribirEstado = function () {
+    if (this.op.alCambiarEstado) this.op.alCambiarEstado(this.estado());
+    if (!this.enDireccion) return;
     var partes = ['vista=' + this.vista];
     if (this.eje && this.vista !== 'lista') {
       partes.push('ver=' + this.eje.t0.toFixed(4) + ',' + this.eje.t1.toFixed(4));
@@ -1481,7 +1621,7 @@
     });
     var verAnterior = this.eje ? [this.eje.t0, this.eje.t1] : null;
     this.vista = vista;
-    guardarPreferencia('vista', vista);
+    if (this.enDireccion) guardarPreferencia('vista', vista);
     this.cuerpo.textContent = '';
     this.cuerpo.className = 'cg-cuerpo cg-cuerpo-' + vista;
     this.eje = null;
@@ -1586,6 +1726,7 @@
       var t = this.panelContenido.querySelector('.cg-ficha-titulo');
       if (t && !opciones.sinFoco) setTimeout(function () { t.focus({ preventScroll: true }); }, 30);
     }
+    if (this.op.alAbrirHecho && !opciones.silencioso) this.op.alAbrirHecho(h.id);
     this.escribirEstado();
     void self;
   };
@@ -1619,6 +1760,33 @@
       el.classList.add('cg-resalte');
       setTimeout(function () { el.classList.remove('cg-resalte'); }, 1800);
     }, movimientoReducido ? 0 : 650);
+  };
+
+  /* --- Para la aplicación: datos nuevos sin perder vista, zona ni hecho --- */
+  Visor.prototype.actualizar = function (datos) {
+    var antes = this.modelo ? this.estado() : { vista: 'eje' };
+    var panelAbierto = this.panel && !this.panel.hidden && !this.panel.classList.contains('cg-panel-info');
+    try {
+      this.modelo = preparar(datos, this.op);
+    } catch (e) {
+      return;
+    }
+    this.T = this.modelo.T;
+    var sel = this.seleccion;
+    this.eje = null;
+    this.construir();
+    var hecho = sel && this.modelo.porId[sel] ? this.modelo.porId[sel] : null;
+    this.seleccion = hecho && (panelAbierto || antes.vista === 'presentacion') ? hecho.id : null;
+    this.cambiarVista(antes.vista || 'eje', { ver: antes.ver, desdeEstado: true });
+    if (this.seleccion && antes.vista !== 'presentacion') this.abrirFicha(hecho, { sinMover: true, sinFoco: true, silencioso: true });
+  };
+
+  /* Abre un hecho desde fuera (el editor): ficha en el eje y la lista, diapositiva en la presentación. */
+  Visor.prototype.mostrar = function (id) {
+    var h = this.modelo && this.modelo.porId[id];
+    if (!h) return;
+    if (this.vista === 'presentacion') this.irA(h.orden);
+    else this.abrirFicha(h, { sinFoco: true, silencioso: true });
   };
 
   /* --- Información y créditos --- */
@@ -1771,6 +1939,7 @@
     opciones = opciones || {};
     var m = this.modelo, T = this.T, self = this;
     indice = limitar(indice, -1, m.hechos.length - 1);
+    if (this.op.alAbrirHecho && m.hechos[indice] && indice !== this.indice && !opciones.sinAnimar) this.op.alAbrirHecho(m.hechos[indice].id);
     var adelante = indice > this.indice;
     this.indice = indice;
     var h = m.hechos[indice] || null;

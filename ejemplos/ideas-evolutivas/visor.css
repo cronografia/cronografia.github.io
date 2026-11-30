@@ -677,3 +677,90 @@
 @media print {
   .cg-mandos, .cg-minimapa, .cg-acciones, .cg-vistas, .cg-nav { display: none !important; }
 }
+
+/* ======================================================================
+ * Estilos de serie (datos.estilo.base). «claro» es el de arriba, que sigue
+ * el tema claro u oscuro del sistema; los demás tienen colores fijos.
+ * Los retoques propios se escriben encima, en el propio elemento.
+ * ==================================================================== */
+.cg-raiz.cg-raiz[data-estilo="pizarra"] {
+  --cg-fondo: #1e2b26;
+  --cg-superficie: #26352f;
+  --cg-superficie-2: #2f4038;
+  --cg-texto: #eef2e6;
+  --cg-suave: #b8c6b5;
+  --cg-linea: #3a4b44;
+  --cg-linea-fuerte: #52665c;
+  --cg-acento: #f3d36b;
+  --cg-acento-texto: #1e2b26;
+  --cg-era-fondo: 13%;
+  --cg-era-franja: 40%;
+  --cg-sombra: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --cg-sombra-alta: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --cg-fuente: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+.cg-raiz.cg-raiz[data-estilo="pergamino"] {
+  --cg-fondo: #f2e8d3;
+  --cg-superficie: #fbf5e8;
+  --cg-superficie-2: #efe3c9;
+  --cg-texto: #3a2d1f;
+  --cg-suave: #75614b;
+  --cg-linea: #dfcfae;
+  --cg-linea-fuerte: #c8b48c;
+  --cg-acento: #9a4519;
+  --cg-acento-texto: #ffffff;
+  --cg-era-fondo: 14%;
+  --cg-era-franja: 45%;
+  --cg-sombra: 0 1px 2px rgba(80, 55, 20, 0.12), 0 2px 8px rgba(80, 55, 20, 0.08);
+  --cg-sombra-alta: 0 8px 28px rgba(80, 55, 20, 0.2);
+  --cg-radio: 4px;
+  --cg-fuente: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif", "DejaVu Serif", serif;
+  color-scheme: light;
+}
+.cg-raiz.cg-raiz[data-estilo="cuaderno"] {
+  --cg-fondo: #fdfdfb;
+  --cg-superficie: #ffffff;
+  --cg-superficie-2: #f1f4fa;
+  --cg-texto: #1c2a47;
+  --cg-suave: #55627d;
+  --cg-linea: #d9e2f1;
+  --cg-linea-fuerte: #b9c7e2;
+  --cg-acento: #c0392b;
+  --cg-acento-texto: #ffffff;
+  --cg-era-fondo: 10%;
+  --cg-era-franja: 38%;
+  --cg-radio: 3px;
+  --cg-fuente: "Trebuchet MS", "Nunito", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+/* Las rayas del cuaderno, en el fondo del eje y de la presentación. */
+.cg-raiz[data-estilo="cuaderno"] .cg-eje,
+.cg-raiz[data-estilo="cuaderno"] .cg-escena {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, #dfe7f4 27px 28px);
+}
+.cg-raiz.cg-raiz[data-estilo="contraste"] {
+  --cg-fondo: #000000;
+  --cg-superficie: #000000;
+  --cg-superficie-2: #1a1a1a;
+  --cg-texto: #ffffff;
+  --cg-suave: #ffffff;
+  --cg-linea: #8a8a8a;
+  --cg-linea-fuerte: #ffffff;
+  --cg-acento: #ffe500;
+  --cg-acento-texto: #000000;
+  --cg-era-fondo: 16%;
+  --cg-era-franja: 55%;
+  --cg-sombra: none;
+  --cg-sombra-alta: none;
+  color-scheme: dark;
+}
+.cg-raiz[data-estilo="contraste"] .cg-hecho,
+.cg-raiz[data-estilo="contraste"] .cg-lista-boton,
+.cg-raiz[data-estilo="contraste"] .cg-panel { border: 2px solid #ffffff; }
+.cg-raiz[data-estilo="contraste"] .cg-hecho { border-left: 0; }
+.cg-raiz[data-estilo="contraste"] a { color: #ffe500; }
+
+/* Pantalla completa: el visor ocupa toda la pantalla con su propio fondo. */
+.cg-raiz:fullscreen { width: 100vw; height: 100vh; }
+.cg-raiz:-webkit-full-screen { width: 100vw; height: 100vh; }
