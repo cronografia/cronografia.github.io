@@ -2274,7 +2274,8 @@
       art.appendChild(tx);
       if (h.fuentes.length) {
         var f = crear('p', 'cg-imp-fuentes');
-        f.textContent = T.fuentes + ': ' + h.fuentes.map(function (x) { return x.titulo + (x.titulo !== x.url ? ' (' + x.url + ')' : ''); }).join(' · ');
+        var legible = function (u) { try { return decodeURI(u); } catch (e) { return u; } };
+        f.textContent = T.fuentes + ': ' + h.fuentes.map(function (x) { return x.titulo + (x.titulo !== x.url ? ' (' + legible(x.url) + ')' : ''); }).join(' · ');
         art.appendChild(f);
       }
       hoja.appendChild(art);
@@ -2349,8 +2350,13 @@
     var pctFondo = parseFloat(v('--cg-era-fondo')) || 11, pctFranja = parseFloat(v('--cg-era-franja')) || 42;
 
     function posicion(elm) {
-      var t = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(elm.style.transform) || /translateX\((-?[\d.]+)px\)/.exec(elm.style.transform);
-      return t ? { x: parseFloat(t[1]), y: t[2] != null ? parseFloat(t[2]) : 0 } : { x: 0, y: 0 };
+      var tr = elm.style.transform || '';
+      var t = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(tr);
+      if (t) return { x: parseFloat(t[1]), y: parseFloat(t[2]) };
+      t = /translateX\((-?[\d.]+)px\)/.exec(tr);
+      if (t) return { x: parseFloat(t[1]), y: 0 };
+      t = /translateY\((-?[\d.]+)px\)/.exec(tr);
+      return t ? { x: 0, y: parseFloat(t[1]) } : { x: 0, y: 0 };
     }
     function visible(elm) { return elm.style.display !== 'none' && !elm.hidden; }
 

@@ -7,7 +7,7 @@ pasos acordados con Juanjo:
 
 1. Formato y visor (eje, presentación y lista), con un ejemplo. **Hecho y publicado.**
 2. Editor (a mano y para retocar lo que haga una IA), con estilos de serie y retoques. **Hecho.**
-3. Paquete zip y compartir (ADR 11). **Hecho:** enlace (`ver/#d=`), paquete, incrustar, «Abrir archivo», `estilo.css`. **Falta:** imagen PNG y PDF.
+3. Paquete zip y compartir (ADR 11 y 12). **Hecho:** enlace (`ver/#d=`), paquete, incrustar, «Abrir archivo», `estilo.css`, imagen PNG del eje e impresión a PDF.
 4. «Hacer con IA» (ADR 5 y 10). **Hecho antes que el paso 3, a petición de
    Juanjo**: petición escrita por la persona, frase copiada con la dirección de
    `/ia`, «Pegar respuesta de la IA», importador tolerante (`app/importar.js`)
