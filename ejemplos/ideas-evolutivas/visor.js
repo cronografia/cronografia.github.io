@@ -325,6 +325,8 @@
    * Modelo: valida y prepara los datos para dibujarlos.
    * ==================================================================== */
   var PALETA = ['#3b82f6', '#e4572e', '#17a398', '#9b5de5', '#e09f1f', '#d81159', '#5c946e', '#8d6a9f'];
+  // Las eras, en tonos apagados y distintos de los carriles, para no confundirlas.
+  var PALETA_ERAS = ['#c2a36b', '#a08cc0', '#9aa36b', '#c48a8a', '#8a9bb0', '#a8917e'];
 
   function preparar(datos, opciones) {
     opciones = opciones || {};
@@ -410,7 +412,7 @@
         nombre: String(e.nombre || ''),
         t0: a.inicio,
         t1: b ? b.inicio : hoy,
-        color: /^#[0-9a-f]{3,8}$/i.test(e.color || '') ? e.color : null,
+        color: /^#[0-9a-f]{3,8}$/i.test(e.color || '') ? e.color : PALETA_ERAS[i % PALETA_ERAS.length],
         indice: i
       };
     }).filter(function (e) { return e && e.t1 > e.t0; });
@@ -627,10 +629,14 @@
 
     // Eras: bandas de fondo con su nombre.
     this.bandas = this.modelo.eras.map(function (e, i) {
-      var banda = crear('div', 'cg-era' + (i % 2 ? ' cg-era-impar' : ''));
-      if (e.color) banda.style.background = e.color;
+      var banda = crear('div', 'cg-era');
+      banda.style.setProperty('--cg-era', e.color);
+      // Franja de color con el nombre, bajo la escala (a la izquierda en vertical).
+      var franja = crear('div', 'cg-era-franja');
       var nombre = crear('span', 'cg-era-nombre', e.nombre);
-      banda.appendChild(nombre);
+      franja.appendChild(nombre);
+      banda.title = e.nombre;
+      banda.appendChild(franja);
       self.capaEras.appendChild(banda);
       return { era: e, el: banda, nombre: nombre };
     });
@@ -942,7 +948,7 @@
         b.el.style.width = Math.round(iz - ia) + 'px';
         b.el.style.height = '';
       }
-      b.nombre.hidden = (iz - ia) < 60 || self.compacto && (iz - ia) < 90;
+      b.nombre.hidden = (iz - ia) < 50 || self.compacto;
     });
 
     // --- Carriles ---
@@ -1122,28 +1128,54 @@
     var raiz = this.raiz = crear('div', 'cg-minimapa');
     raiz.setAttribute('aria-hidden', 'true');
     this.capa = crear('div', 'cg-minimapa-capa');
+    // Rectángulo de lo visible: se arrastra para moverse y se estira por los
+    // lados para acercar o alejar dejando fijo el otro extremo.
     this.ventana = crear('div', 'cg-minimapa-ventana');
+    this.asaIzquierda = crear('span', 'cg-mm-asa cg-mm-asa-izquierda');
+    this.asaDerecha = crear('span', 'cg-mm-asa cg-mm-asa-derecha');
+    this.ventana.appendChild(this.asaIzquierda);
+    this.ventana.appendChild(this.asaDerecha);
     raiz.appendChild(this.capa);
     raiz.appendChild(this.ventana);
     contenedor.appendChild(raiz);
     this.pintado = false;
 
-    var activo = false;
-    function mover(ev) {
+    var modo = null, desfase = 0;
+    function tiempoEn(ev) {
       var r = raiz.getBoundingClientRect();
       var e = self.extension();
-      var t = e[0] + (ev.clientX - r.left) / r.width * (e[1] - e[0]);
-      var span = eje.t1 - eje.t0;
-      eje.fijar(t - span / 2, t + span / 2);
+      return e[0] + limitar((ev.clientX - r.left) / r.width, 0, 1) * (e[1] - e[0]);
+    }
+    function aplicar(ev) {
+      var t = tiempoEn(ev);
+      var minimo = eje.limitesSpan().min;
+      if (modo === 'izquierda') eje.fijar(Math.min(t, eje.t1 - minimo), eje.t1);
+      else if (modo === 'derecha') eje.fijar(eje.t0, Math.max(t, eje.t0 + minimo));
+      else {
+        var span = eje.t1 - eje.t0;
+        eje.fijar(t - desfase, t - desfase + span);
+      }
     }
     raiz.addEventListener('pointerdown', function (ev) {
-      activo = true;
+      if (eje.animacion) { cancelAnimationFrame(eje.animacion); eje.animacion = null; }
+      var t = tiempoEn(ev);
+      if (ev.target === self.asaIzquierda) modo = 'izquierda';
+      else if (ev.target === self.asaDerecha) modo = 'derecha';
+      else if (ev.target === self.ventana) { modo = 'mover'; desfase = t - eje.t0; }
+      else {
+        // Fuera del rectángulo: salta a ese punto y sigue arrastrando desde ahí.
+        modo = 'mover';
+        desfase = (eje.t1 - eje.t0) / 2;
+        aplicar(ev);
+      }
+      raiz.classList.add('cg-mm-activo');
       try { raiz.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
-      mover(ev);
+      ev.preventDefault();
     });
-    raiz.addEventListener('pointermove', function (ev) { if (activo) mover(ev); });
-    raiz.addEventListener('pointerup', function () { activo = false; });
-    raiz.addEventListener('pointercancel', function () { activo = false; });
+    raiz.addEventListener('pointermove', function (ev) { if (modo) aplicar(ev); });
+    function soltar() { modo = null; raiz.classList.remove('cg-mm-activo'); }
+    raiz.addEventListener('pointerup', soltar);
+    raiz.addEventListener('pointercancel', soltar);
   }
 
   Minimapa.prototype.extension = function () {
@@ -1157,10 +1189,10 @@
     var total = e[1] - e[0];
     this.capa.textContent = '';
     m.eras.forEach(function (era, i) {
-      var b = crear('span', 'cg-mini-era' + (i % 2 ? ' cg-era-impar' : ''));
+      var b = crear('span', 'cg-mini-era');
+      b.style.setProperty('--cg-era', era.color);
       b.style.left = ((era.t0 - e[0]) / total * 100) + '%';
       b.style.width = ((Math.min(era.t1, e[1]) - era.t0) / total * 100) + '%';
-      if (era.color) b.style.background = era.color;
       self.capa.appendChild(b);
     });
     var n = m.carriles.length || 1;

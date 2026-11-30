@@ -15,8 +15,8 @@
   --cg-linea-fuerte: #c4c4bc;
   --cg-acento: #1f5fd1;
   --cg-acento-texto: #ffffff;
-  --cg-era-a: rgba(31, 95, 209, 0.045);
-  --cg-era-b: rgba(0, 0, 0, 0.0);
+  --cg-era-fondo: 11%;
+  --cg-era-franja: 42%;
   --cg-sombra: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.05);
   --cg-sombra-alta: 0 8px 30px rgba(0, 0, 0, 0.14);
   --cg-radio: 10px;
@@ -48,7 +48,8 @@
   --cg-linea-fuerte: #43464e;
   --cg-acento: #7fa6ff;
   --cg-acento-texto: #0d1526;
-  --cg-era-a: rgba(127, 166, 255, 0.06);
+  --cg-era-fondo: 13%;
+  --cg-era-franja: 40%;
   --cg-sombra: 0 1px 2px rgba(0, 0, 0, 0.4);
   --cg-sombra-alta: 0 10px 34px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
@@ -65,7 +66,8 @@
     --cg-linea-fuerte: #43464e;
     --cg-acento: #7fa6ff;
     --cg-acento-texto: #0d1526;
-    --cg-era-a: rgba(127, 166, 255, 0.06);
+    --cg-era-fondo: 13%;
+  --cg-era-franja: 40%;
     --cg-sombra: 0 1px 2px rgba(0, 0, 0, 0.4);
     --cg-sombra-alta: 0 10px 34px rgba(0, 0, 0, 0.55);
     color-scheme: dark;
@@ -205,25 +207,32 @@
 .cg-era {
   position: absolute;
   top: 26px; bottom: 0; left: 0;
-  background: var(--cg-era-a);
-  border-left: 1px dashed var(--cg-linea-fuerte);
+  background: color-mix(in srgb, var(--cg-era) var(--cg-era-fondo), transparent);
+  border-left: 2px solid color-mix(in srgb, var(--cg-era) 75%, transparent);
 }
-.cg-era-impar { background: var(--cg-era-b); }
+.cg-era-franja {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--cg-era) var(--cg-era-franja), var(--cg-superficie));
+  border-bottom: 1px solid color-mix(in srgb, var(--cg-era) 60%, transparent);
+}
 .cg-era-nombre {
-  position: sticky;
-  left: 8px;
-  display: inline-block;
-  max-width: calc(100% - 16px);
-  margin: 4px 8px 0;
+  min-width: 0;
+  margin: 0 8px;
   font-size: 11.5px;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cg-suave);
+  color: var(--cg-texto);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.cg-eje-compacto .cg-era-franja { height: 4px; border-bottom: 0; }
 
 /* Carriles */
 .cg-carril {
@@ -372,18 +381,18 @@
 .cg-minimapa {
   position: relative;
   flex: none;
-  height: 34px;
+  height: 38px;
   margin: 0 12px 10px;
   border-radius: 8px;
   background: var(--cg-superficie);
   border: 1px solid var(--cg-linea);
-  overflow: hidden;
+  overflow: visible;
   cursor: pointer;
   touch-action: none;
 }
+.cg-minimapa-capa { border-radius: 8px; overflow: hidden; }
 .cg-minimapa-capa { position: absolute; inset: 0; pointer-events: none; }
-.cg-mini-era { position: absolute; top: 0; bottom: 0; background: var(--cg-era-a); border-left: 1px dashed var(--cg-linea-fuerte); }
-.cg-mini-era.cg-era-impar { background: var(--cg-era-b); }
+.cg-mini-era { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--cg-era) calc(var(--cg-era-fondo) * 2), transparent); border-left: 1px solid color-mix(in srgb, var(--cg-era) 70%, transparent); }
 .cg-mini-hecho {
   position: absolute;
   width: 3px; height: 6px;
@@ -395,11 +404,30 @@
 .cg-minimapa-ventana {
   position: absolute;
   top: 2px; bottom: 2px;
-  min-width: 6px;
+  min-width: 24px;
   border: 2px solid var(--cg-acento);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--cg-acento) 10%, transparent);
-  pointer-events: none;
+  background: color-mix(in srgb, var(--cg-acento) 12%, transparent);
+  cursor: grab;
+}
+.cg-mm-activo .cg-minimapa-ventana { cursor: grabbing; }
+/* Asas para estirar: una barra visible y una zona amplia para el dedo. */
+.cg-mm-asa {
+  position: absolute;
+  top: -4px; bottom: -4px;
+  width: 22px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.cg-mm-asa-izquierda { left: -12px; }
+.cg-mm-asa-derecha { right: -12px; }
+.cg-mm-asa::after {
+  content: "";
+  position: absolute;
+  left: 8px; top: 7px; bottom: 7px;
+  width: 6px;
+  border-radius: 3px;
+  background: var(--cg-acento);
 }
 
 /* Vertical (móvil en vertical) */
@@ -407,9 +435,10 @@
 .cg-vertical .cg-marca { top: 0; left: 0; right: 0; padding: 0 8px 0 0; text-align: right; margin-top: -8px; }
 .cg-vertical .cg-marca::before { display: none; }
 .cg-vertical .cg-linea { top: 0; left: 62px; right: 0; bottom: auto; width: auto; height: 1px; }
-.cg-vertical .cg-era { top: 0; left: 62px; right: 0; bottom: auto; border-left: 0; border-top: 1px dashed var(--cg-linea-fuerte); }
-/* En vertical, el nombre de la era va girado en su propia franja, sin tapar tarjetas. */
-.cg-vertical .cg-era-nombre { position: sticky; top: 6px; left: auto; display: block; width: 18px; margin: 6px 0 0 2px; max-width: none; max-height: calc(100% - 12px); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10.5px; letter-spacing: 0.05em; }
+.cg-vertical .cg-era { top: 0; left: 62px; right: 0; bottom: auto; border-left: 0; border-top: 2px solid color-mix(in srgb, var(--cg-era) 75%, transparent); }
+/* En vertical, la franja de la era va a la izquierda, con el nombre girado. */
+.cg-vertical .cg-era-franja { top: 0; bottom: 0; left: 0; right: auto; width: 20px; height: auto; align-items: flex-start; justify-content: center; border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--cg-era) 60%, transparent); }
+.cg-vertical .cg-era-nombre { margin: 8px 0; max-height: calc(100% - 16px); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10.5px; letter-spacing: 0.05em; }
 .cg-vertical .cg-carril { top: 0; bottom: 0; left: 0; right: auto; border-top: 0; border-left: 1px solid var(--cg-linea); }
 .cg-vertical .cg-periodo { width: 5px; height: auto; }
 .cg-vertical .cg-hecho-titulo { -webkit-line-clamp: 3; }
