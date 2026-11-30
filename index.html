@@ -3,22 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cronografía · Las ideas evolutivas</title>
-<meta name="description" content="Cronografía: líneas de tiempo libres y sin servidor, con eje con zoom, presentación y lista. Ejemplo: la historia de las ideas evolutivas.">
+<title>Cronografía</title>
+<meta name="description" content="Cronografía: líneas de tiempo libres y sin servidor. Hazlas a mano o con IA, con eje con zoom, presentación y lista, y guárdalas en tu navegador.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cronografía">
-<meta property="og:title" content="Cronografía · Las ideas evolutivas">
-<meta property="og:description" content="Líneas de tiempo libres y sin servidor. Ejemplo: de Aristóteles a la genómica.">
+<meta property="og:title" content="Cronografía · Líneas de tiempo libres">
+<meta property="og:description" content="Líneas de tiempo libres, sin cuentas ni servidores: a mano o con IA.">
 <meta property="og:url" content="https://cronografia.github.io/">
 <meta property="og:locale" content="es_ES">
 <link rel="stylesheet" href="visor/visor.css">
-<style>html, body { margin: 0; height: 100%; } #cronografia { height: 100%; }</style>
+<link rel="stylesheet" href="app/app.css">
 </head>
 <body>
-<!-- Provisional (paso 1): enseña el visor con el ejemplo. La aplicación llegará en el paso 2. -->
-<div id="cronografia"></div>
-<script src="ejemplos/ideas-evolutivas/datos.js"></script>
+<div id="app" class="ap-raiz"></div>
+<noscript><p style="padding:20px">Cronografía necesita JavaScript.</p></noscript>
 <script src="visor/visor.js"></script>
-<script>Cronografia.montar(document.getElementById('cronografia'), window.CRONOGRAFIA, { base: 'ejemplos/ideas-evolutivas/' });</script>
+<script type="module" src="app/app.js"></script>
 </body>
 </html>

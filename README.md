@@ -3,7 +3,7 @@
 Aplicación web libre para hacer líneas de tiempo, a mano o con ayuda de una IA,
 y compartirlas sin depender de ningún servidor.
 
-> Estado: en desarrollo (paso 1 de 5: formato y visor). Lo publicado en https://cronografia.github.io es, por ahora, el visor con un ejemplo.
+> Estado: en desarrollo (paso 2 de 5: editor). Publicada en https://cronografia.github.io.
 
 ## Qué ofrece
 
@@ -27,7 +27,7 @@ y compartirlas sin depender de ningún servidor.
 | `herramientas/actualizar-ejemplos.mjs` | Copia el visor actual a cada ejemplo y rehace su `index.html`. |
 | `docs/formato.md` | Especificación del formato de los datos. |
 | `docs/adr/` | Registro de decisiones. |
-| `index.html` | Por ahora, el visor con el ejemplo; en el paso 2 será la aplicación. |
+| `index.html`, `app/` | La aplicación: tus líneas de tiempo y el editor, con vista previa en vivo. |
 
 ## Probarlo en local
 

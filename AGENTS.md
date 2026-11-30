@@ -5,8 +5,8 @@ Vale para cualquier asistente. `CLAUDE.md` y `GEMINI.md` remiten aquí.
 Aplicación web para hacer líneas de tiempo, sin servidor. Se construye por
 pasos acordados con Juanjo:
 
-1. Formato y visor (eje y presentación), con un ejemplo. **Hecho, pendiente de su visto bueno.**
-2. Editor (a mano y para retocar lo que haga una IA).
+1. Formato y visor (eje, presentación y lista), con un ejemplo. **Hecho y publicado.**
+2. Editor (a mano y para retocar lo que haga una IA), con estilos de serie y retoques. **Hecho, pendiente de su revisión.**
 3. Paquete zip y compartir (enlace, paquete, incrustar, PNG y PDF).
 4. «Hacer con IA»: el botón copia «Lee https://cronografia.github.io/ia y hazme
    una línea de tiempo sobre:», y la página `/ia` explica el formato y qué
@@ -15,9 +15,15 @@ pasos acordados con Juanjo:
    Imágenes buscadas por la app en Wikimedia Commons.
 5. Idiomas, accesibilidad, pruebas automáticas y publicación.
 
-Propuesto y pendiente de decidir: estilos de serie (Claro, Pizarra,
-Pergamino, Cuaderno, Alto contraste), retoque del estilo propio en el editor y
-un `estilo.css` editable dentro del paquete.
+Pendiente para el paso 3: un `estilo.css` editable dentro del paquete.
+
+## Piezas
+
+- `visor/`: el visor (script clásico) y su CSS; va dentro de cada paquete.
+- `app/`: la aplicación (módulos ES): `app.js` (inicio y editor),
+  `almacen.js` (IndexedDB), `imagenes.js` (reducir imágenes), `textos.js`
+  (de momento solo en castellano; se traduce en el paso 5), `app.css`.
+- `index.html`: la aplicación. El ejemplo se ve en `ejemplos/ideas-evolutivas/`.
 
 ## Reglas
 
@@ -35,7 +41,10 @@ un `estilo.css` editable dentro del paquete.
 - **Cinco idiomas** (es, ca, gl, eu, en) en todo lo que ve el lector. Los
   textos del visor están en `TEXTOS`, en `visor.js`.
 - **Estilos por variables:** todo color y medida del visor es una variable
-  `--cg-…` en `visor.css`.
+  `--cg-…` en `visor.css` (ADR 7).
+- **La vista previa del editor es el visor de verdad** (`enDireccion: false`,
+  `resolverMedia`, `actualizar`, `mostrar`): no hay un segundo dibujo.
+- **Imágenes en IndexedDB como bytes**, no como Blob (ADR 9).
 - **El contenido de un ejemplo lo valida un agente experto independiente**
   antes de darlo por bueno; las imágenes, solo de Wikimedia Commons con
   licencia libre, autoría y enlace.

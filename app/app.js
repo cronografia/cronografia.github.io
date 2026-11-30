@@ -1,0 +1,1021 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Cronografía · la aplicación: inicio (tus líneas de tiempo) y editor.
+// La vista previa del editor es el propio visor (visor/visor.js), el mismo
+// que va dentro de cada paquete.
+
+import * as almacen from './almacen.js';
+import { reducirImagen, tamanoLegible } from './imagenes.js';
+import { T, MESES } from './textos.js';
+
+const C = window.Cronografia;
+const I = C._interno;
+const raiz = document.getElementById('app');
+
+/* ========================================================================
+ * Utilidades
+ * ====================================================================== */
+function el(etiqueta, atributos, ...hijos) {
+  const e = document.createElement(etiqueta);
+  for (const [k, v] of Object.entries(atributos || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'clase') e.className = v;
+    else if (k === 'texto') e.textContent = v;
+    else if (k.startsWith('al') && typeof v === 'function') e.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const h of hijos.flat()) if (h != null && h !== false) e.append(h.nodeType ? h : String(h));
+  return e;
+}
+
+// Iconos de Lucide (ISC).
+const ICONOS = {
+  mas: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  atras: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  deshacer: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  rehacer: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+  papelera: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  copiar: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  imagen: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+  enlace: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  arriba: '<path d="m18 15-6-6-6 6"/>',
+  abajo: '<path d="m6 9 6 6 6-6"/>',
+  cerrar: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  ojo: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+  lapiz: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  aviso: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+};
+function icono(nombre) {
+  return el('span', { clase: 'ap-icono', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONOS[nombre] + '</svg>' });
+}
+function botonIcono(nombre, rotulo, accion, clase) {
+  return el('button', { type: 'button', clase: 'ap-boton-icono ' + (clase || ''), title: rotulo, 'aria-label': rotulo, alclick: accion }, icono(nombre));
+}
+
+function slug(t) {
+  return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hecho';
+}
+function sinTildes(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+function clonar(o) { return JSON.parse(JSON.stringify(o)); }
+
+function fechaRelativa(ms) {
+  const d = new Date(ms), hoy = new Date();
+  const mismoDia = d.toDateString() === hoy.toDateString();
+  const hora = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  if (mismoDia) return 'hoy a las ' + hora;
+  const opciones = { day: 'numeric', month: 'long' };
+  if (d.getFullYear() !== hoy.getFullYear()) opciones.year = 'numeric';
+  return 'el ' + d.toLocaleDateString('es-ES', opciones);
+}
+
+/* Avisos que aparecen abajo y se cierran al tocarlos (o solos, a los 7 s). */
+let avisoActual = null;
+function avisar(texto, accion) {
+  if (avisoActual) avisoActual.remove();
+  const caja = el('div', { clase: 'ap-aviso', role: 'status', title: T.cerrarAviso },
+    el('span', { texto }));
+  if (accion) {
+    caja.append(el('button', {
+      type: 'button', clase: 'ap-aviso-accion', texto: accion.rotulo,
+      alclick: (ev) => { ev.stopPropagation(); caja.remove(); accion.hacer(); }
+    }));
+  }
+  caja.addEventListener('click', () => caja.remove());
+  document.body.append(caja);
+  avisoActual = caja;
+  setTimeout(() => { if (caja.isConnected) caja.remove(); }, 7000);
+}
+
+/* ========================================================================
+ * Datos: línea nueva y lectura de un datos.js
+ * ====================================================================== */
+const COLORES_TEMA = ['#3b82f6', '#e4572e', '#17a398', '#9b5de5', '#e09f1f', '#d81159', '#5c946e', '#8d6a9f'];
+const COLORES_ERA = ['#c2a36b', '#a08cc0', '#9aa36b', '#c48a8a', '#8a9bb0', '#a8917e'];
+
+function lineaNueva() {
+  return {
+    formato: 'cronografia', version: 1, idioma: 'es',
+    titulo: T.sinTitulo, descripcion: '', autoria: '', licencia: 'CC BY-SA 4.0',
+    carriles: [{ id: 'general', nombre: 'General', color: COLORES_TEMA[0] }],
+    eras: [], hechos: []
+  };
+}
+
+/* El contenido de un datos.js: «window.CRONOGRAFIA = { … };» */
+function leerDatosJs(texto) {
+  const inicio = texto.indexOf('{');
+  const fin = texto.lastIndexOf('}');
+  if (inicio < 0 || fin < inicio) throw new Error('formato');
+  const datos = JSON.parse(texto.slice(inicio, fin + 1));
+  if (datos.formato !== 'cronografia' || !Array.isArray(datos.hechos)) throw new Error('formato');
+  return datos;
+}
+
+/* ========================================================================
+ * Rutas: #/ (inicio) y #/editar/<id>
+ * ====================================================================== */
+function ir() {
+  const m = /^#\/editar\/([\w-]+)/.exec(location.hash);
+  if (editor) { editor.cerrar(); editor = null; }
+  if (m) abrirEditor(m[1]);
+  else mostrarInicio();
+}
+window.addEventListener('hashchange', ir);
+
+/* ========================================================================
+ * Inicio
+ * ====================================================================== */
+async function mostrarInicio() {
+  document.title = T.app;
+  raiz.className = 'ap-raiz ap-raiz-inicio';
+  raiz.textContent = '';
+  const lista = el('div', { clase: 'ap-tarjetas' });
+  raiz.append(
+    el('header', { clase: 'ap-cabecera-inicio' },
+      el('div', { clase: 'ap-marca' }, marca(), el('span', { texto: T.app }))),
+    el('main', { clase: 'ap-inicio' },
+      el('section', { clase: 'ap-portada' },
+        el('h1', { texto: T.lema }),
+        el('p', { texto: T.presentacion }),
+        el('div', { clase: 'ap-portada-botones' },
+          el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: crearLinea }, icono('mas'), T.nueva),
+          el('a', { clase: 'ap-boton', href: 'ejemplos/ideas-evolutivas/' }, icono('ojo'), T.verEjemplo),
+          el('button', { type: 'button', clase: 'ap-boton', alclick: copiarEjemplo }, icono('copiar'), T.copiarEjemplo))),
+      el('section', { clase: 'ap-mias' },
+        el('h2', { texto: T.tuyas }),
+        el('p', { clase: 'ap-nota', texto: T.soloAqui }),
+        lista)),
+    el('footer', { clase: 'ap-pie' },
+      el('p', {}, '© 2026 ', el('a', { href: 'https://bilateria.org', texto: 'Juan José de Haro' }),
+        ' · Código: ', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'AGPL v3' }),
+        ' · Contenidos: CC BY-SA 4.0'),
+      el('p', { texto: T.avisoIA })));
+  await pintarLineas(lista);
+}
+
+function marca() {
+  return el('span', { clase: 'ap-logo', html: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="15" width="26" height="2" rx="1" fill="currentColor" opacity=".35"/><rect x="5" y="8" width="11" height="5" rx="2" fill="#3b82f6"/><rect x="14" y="19" width="13" height="5" rx="2" fill="#e4572e"/><circle cx="7" cy="16" r="2.6" fill="#17a398"/><circle cx="23" cy="16" r="2.6" fill="#3b82f6"/></svg>' });
+}
+
+async function pintarLineas(lista) {
+  const lineas = await almacen.listarLineas();
+  lista.textContent = '';
+  if (!lineas.length) {
+    lista.append(el('p', { clase: 'ap-vacio', texto: T.ningunaTodavia }));
+    return;
+  }
+  for (const l of lineas) {
+    const d = l.datos;
+    const tarjeta = el('article', { clase: 'ap-tarjeta' },
+      el('a', { clase: 'ap-tarjeta-enlace', href: '#/editar/' + l.id },
+        el('h3', { texto: d.titulo || T.sinTitulo }),
+        el('p', { texto: T.hechos((d.hechos || []).length) + ' · ' + T.modificada(fechaRelativa(l.modificada)) })),
+      el('div', { clase: 'ap-tarjeta-acciones' },
+        botonIcono('copiar', T.duplicar + ' «' + (d.titulo || T.sinTitulo) + '»', () => duplicarLinea(l.id, lista)),
+        botonIcono('papelera', T.borrar + ' «' + (d.titulo || T.sinTitulo) + '»', () => borrarLinea(l, lista))));
+    lista.append(tarjeta);
+  }
+}
+
+async function crearLinea() {
+  const id = almacen.nuevoId();
+  await almacen.guardarLinea(id, lineaNueva());
+  location.hash = '#/editar/' + id;
+}
+
+async function duplicarLinea(id, lista) {
+  const l = await almacen.leerLinea(id);
+  const nuevo = almacen.nuevoId();
+  const datos = clonar(l.datos);
+  datos.titulo = T.copia(datos.titulo || T.sinTitulo);
+  for (const m of await almacen.listarMedios(id)) await almacen.guardarMedio(nuevo, m.ruta, m.blob);
+  await almacen.guardarLinea(nuevo, datos);
+  await pintarLineas(lista);
+}
+
+async function borrarLinea(l, lista) {
+  // Se guarda una copia en memoria para poder deshacer el borrado.
+  const medios = await almacen.listarMedios(l.id);
+  await almacen.borrarLinea(l.id);
+  await pintarLineas(lista);
+  avisar(T.borrada(l.datos.titulo || T.sinTitulo), {
+    rotulo: T.deshacer,
+    hacer: async () => {
+      for (const m of medios) await almacen.guardarMedio(l.id, m.ruta, m.blob);
+      await almacen.guardarLinea(l.id, l.datos);
+      await pintarLineas(lista);
+    }
+  });
+}
+
+async function copiarEjemplo() {
+  avisar(T.cargandoEjemplo);
+  try {
+    const base = 'ejemplos/ideas-evolutivas/';
+    const datos = leerDatosJs(await (await fetch(base + 'datos.js')).text());
+    const id = almacen.nuevoId();
+    for (const h of datos.hechos) {
+      const src = h.imagen && h.imagen.src;
+      if (src && !/^https?:/i.test(src)) {
+        const blob = await (await fetch(base + src)).blob();
+        await almacen.guardarMedio(id, src, blob);
+      }
+    }
+    datos.titulo = T.copia(datos.titulo);
+    await almacen.guardarLinea(id, datos);
+    if (avisoActual) avisoActual.remove();
+    location.hash = '#/editar/' + id;
+  } catch (e) {
+    avisar(T.error + ((e && e.message) || e));
+  }
+}
+
+/* ========================================================================
+ * Editor
+ * ====================================================================== */
+let editor = null;
+
+async function abrirEditor(id) {
+  const registro = await almacen.leerLinea(id);
+  if (!registro) {
+    raiz.textContent = '';
+    raiz.append(el('p', { clase: 'ap-vacio', texto: T.noExiste }), el('a', { href: '#/', clase: 'ap-boton', texto: T.volver }));
+    return;
+  }
+  const medios = new Map();
+  for (const m of await almacen.listarMedios(id)) medios.set(m.ruta, URL.createObjectURL(m.blob));
+  editor = new Editor(id, registro.datos, medios);
+}
+
+class Editor {
+  constructor(id, datos, medios) {
+    this.id = id;
+    this.datos = datos;
+    this.medios = medios; // ruta → dirección temporal del navegador
+    this.historial = [];
+    this.futuro = [];
+    this.ultimoCambio = { clave: null, momento: 0 };
+    const guardado = JSON.parse(localStorage.getItem('cronografia-editor-' + id) || '{}');
+    this.pestana = guardado.pestana || 'hechos';
+    this.seleccion = guardado.seleccion || null;
+    this.estadoPrevia = guardado.previa || null;
+    this.modoMovil = guardado.modoMovil || 'editar';
+    this.busqueda = '';
+    this.construir();
+  }
+
+  cerrar() {
+    clearTimeout(this.temporizadorGuardar);
+    if (this.pendienteGuardar) this.guardarYa();
+    document.removeEventListener('keydown', this.alTeclear);
+    for (const u of this.medios.values()) URL.revokeObjectURL(u);
+  }
+
+  /* --- Estructura de la pantalla --- */
+  construir() {
+    document.title = (this.datos.titulo || T.sinTitulo) + ' · ' + T.app;
+    raiz.className = 'ap-raiz ap-raiz-editor';
+    raiz.textContent = '';
+    this.estadoGuardado = el('span', { clase: 'ap-guardado', texto: T.guardado, 'aria-live': 'polite' });
+    this.botonDeshacer = botonIcono('deshacer', T.deshacer + ' (Ctrl+Z)', () => this.deshacer());
+    this.botonRehacer = botonIcono('rehacer', T.rehacer + ' (Ctrl+Mayús+Z)', () => this.rehacer());
+    this.campoTitulo = el('input', {
+      clase: 'ap-titulo', type: 'text', value: this.datos.titulo, 'aria-label': T.tituloLinea,
+      alinput: (ev) => this.cambiar('titulo', (d) => { d.titulo = ev.target.value; }, { sinPintar: true })
+    });
+    this.botonesModo = el('div', { clase: 'ap-modo-movil', role: 'tablist' },
+      el('button', { type: 'button', 'data-modo': 'editar', alclick: () => this.cambiarModoMovil('editar') }, icono('lapiz'), T.verEditar),
+      el('button', { type: 'button', 'data-modo': 'ver', alclick: () => this.cambiarModoMovil('ver') }, icono('ojo'), T.verPrevia));
+    const barra = el('header', { clase: 'ap-barra' },
+      el('a', { clase: 'ap-boton-icono', href: '#/', title: T.volver, 'aria-label': T.volver }, icono('atras')),
+      this.campoTitulo,
+      this.estadoGuardado,
+      el('div', { clase: 'ap-barra-acciones' }, this.botonDeshacer, this.botonRehacer),
+      this.botonesModo);
+
+    this.pestanas = el('nav', { clase: 'ap-pestanas', role: 'tablist' });
+    for (const [clave, rotulo] of [['hechos', T.pestanaHechos], ['temas', T.pestanaTemas], ['estilo', T.pestanaEstilo], ['datos', T.pestanaDatos]]) {
+      this.pestanas.append(el('button', { type: 'button', role: 'tab', 'data-pestana': clave, texto: rotulo, alclick: () => this.cambiarPestana(clave) }));
+    }
+    this.contenido = el('div', { clase: 'ap-panel-contenido' });
+    this.lateral = el('aside', { clase: 'ap-lateral' }, this.pestanas, this.contenido);
+    this.contenedorPrevia = el('div', { clase: 'ap-visor' });
+    this.previa = el('section', { clase: 'ap-previa', 'aria-label': T.previa }, this.contenedorPrevia);
+    this.cuerpo = el('div', { clase: 'ap-cuerpo' }, this.lateral, this.previa);
+    raiz.append(barra, this.cuerpo);
+
+    this.visor = C.montar(this.contenedorPrevia, this.datos, {
+      enDireccion: false,
+      estado: this.estadoPrevia || undefined,
+      resolverMedia: (ruta) => this.medios.get(ruta),
+      alCambiarEstado: (e) => { this.estadoPrevia = e; this.recordar(); },
+      alAbrirHecho: (id) => { if (id !== this.seleccion) this.seleccionar(id, { desdePrevia: true }); }
+    });
+
+    this.alTeclear = (ev) => {
+      const enCampo = ev.target.closest && ev.target.closest('input, textarea, select, [contenteditable]');
+      if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !enCampo) {
+        ev.preventDefault();
+        if (ev.shiftKey) this.rehacer(); else this.deshacer();
+      } else if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'y' && !enCampo) {
+        ev.preventDefault(); this.rehacer();
+      }
+    };
+    document.addEventListener('keydown', this.alTeclear);
+    this.cambiarModoMovil(this.modoMovil, true);
+    this.cambiarPestana(this.pestana);
+    this.actualizarBotonesHistorial();
+  }
+
+  recordar() {
+    localStorage.setItem('cronografia-editor-' + this.id, JSON.stringify({
+      pestana: this.pestana, seleccion: this.seleccion, previa: this.estadoPrevia, modoMovil: this.modoMovil
+    }));
+  }
+
+  cambiarModoMovil(modo, inicial) {
+    this.modoMovil = modo;
+    raiz.dataset.modo = modo;
+    this.botonesModo.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
+    if (!inicial) this.recordar();
+  }
+
+  cambiarPestana(clave) {
+    this.pestana = clave;
+    this.pestanas.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pestana === clave)));
+    this.pintar();
+    this.recordar();
+  }
+
+  /* --- Cambios, guardado e historial --- */
+  /*
+   * Todo cambio pasa por aquí. «clave» agrupa los cambios seguidos del mismo
+   * campo (escribir una palabra) en un solo paso de deshacer.
+   */
+  cambiar(clave, fn, opciones = {}) {
+    const ahora = Date.now();
+    const agrupar = clave && clave === this.ultimoCambio.clave && ahora - this.ultimoCambio.momento < 1200;
+    if (!agrupar) {
+      this.historial.push(JSON.stringify(this.datos));
+      if (this.historial.length > 200) this.historial.shift();
+      this.futuro = [];
+    }
+    this.ultimoCambio = { clave, momento: ahora };
+    fn(this.datos);
+    this.trasCambio(opciones);
+  }
+
+  trasCambio(opciones = {}) {
+    this.actualizarBotonesHistorial();
+    this.programarGuardado();
+    this.programarPrevia();
+    if (!opciones.sinPintar) this.pintar();
+    document.title = (this.datos.titulo || T.sinTitulo) + ' · ' + T.app;
+  }
+
+  deshacer() {
+    if (!this.historial.length) return;
+    this.futuro.push(JSON.stringify(this.datos));
+    this.datos = JSON.parse(this.historial.pop());
+    this.ultimoCambio = { clave: null, momento: 0 };
+    this.campoTitulo.value = this.datos.titulo;
+    this.trasCambio();
+  }
+
+  rehacer() {
+    if (!this.futuro.length) return;
+    this.historial.push(JSON.stringify(this.datos));
+    this.datos = JSON.parse(this.futuro.pop());
+    this.ultimoCambio = { clave: null, momento: 0 };
+    this.campoTitulo.value = this.datos.titulo;
+    this.trasCambio();
+  }
+
+  actualizarBotonesHistorial() {
+    this.botonDeshacer.disabled = !this.historial.length;
+    this.botonRehacer.disabled = !this.futuro.length;
+  }
+
+  programarGuardado() {
+    this.pendienteGuardar = true;
+    this.estadoGuardado.textContent = T.guardando;
+    clearTimeout(this.temporizadorGuardar);
+    this.temporizadorGuardar = setTimeout(() => this.guardarYa(), 500);
+  }
+
+  async guardarYa() {
+    this.pendienteGuardar = false;
+    try {
+      await almacen.guardarLinea(this.id, this.datos);
+      this.estadoGuardado.textContent = T.guardado;
+    } catch (e) {
+      this.estadoGuardado.textContent = T.error + ((e && e.message) || e);
+    }
+  }
+
+  programarPrevia() {
+    clearTimeout(this.temporizadorPrevia);
+    this.temporizadorPrevia = setTimeout(() => {
+      this.visor.actualizar(this.datos);
+      // La vista previa sigue al hecho que se está editando en cuanto tiene fecha.
+      if (this.seleccion && this.visor.seleccion !== this.seleccion) this.visor.mostrar(this.seleccion);
+    }, 250);
+  }
+
+  /* --- Selección de un hecho --- */
+  seleccionar(id, opciones = {}) {
+    this.seleccion = this.seleccion === id && !opciones.desdePrevia ? null : id;
+    this.recordar();
+    if (this.pestana !== 'hechos') { this.pestana = 'hechos'; this.cambiarPestana('hechos'); } else this.pintar();
+    if (this.seleccion && !opciones.desdePrevia) {
+      clearTimeout(this.temporizadorPrevia);
+      this.visor.actualizar(this.datos);
+      this.visor.mostrar(this.seleccion);
+    }
+    const fila = this.contenido.querySelector('.ap-hecho-abierto');
+    if (fila) fila.scrollIntoView({ block: 'nearest' });
+  }
+
+  /* --- Pintar el panel de la izquierda --- */
+  pintar() {
+    const desplazamiento = this.contenido.scrollTop;
+    const foco = document.activeElement && this.contenido.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
+    this.contenido.textContent = '';
+    if (this.pestana === 'hechos') this.pintarHechos();
+    else if (this.pestana === 'temas') this.pintarTemas();
+    else if (this.pestana === 'estilo') this.pintarEstilo();
+    else this.pintarDatos();
+    this.contenido.scrollTop = desplazamiento;
+    if (foco) {
+      const f = this.contenido.querySelector('[data-foco="' + foco + '"]');
+      if (f) f.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- Hechos ---------- */
+  pintarHechos() {
+    const d = this.datos;
+    const buscar = el('input', {
+      type: 'search', clase: 'ap-buscar', placeholder: T.buscarHechos, 'aria-label': T.buscarHechos,
+      value: this.busqueda, 'data-foco': 'buscar',
+      alinput: (ev) => { this.busqueda = ev.target.value; this.pintar(); }
+    });
+    this.contenido.append(el('div', { clase: 'ap-herramientas' },
+      el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: () => this.anadirHecho() }, icono('mas'), T.anadirHecho),
+      buscar));
+
+    if (!d.hechos.length) {
+      this.contenido.append(el('p', { clase: 'ap-vacio', texto: T.sinHechos }));
+      return;
+    }
+    const q = sinTildes(this.busqueda.trim());
+    const ordenados = d.hechos.map((h, i) => ({ h, i, f: I.leerFecha(h.inicio) }))
+      .filter(({ h }) => !q || sinTildes(h.titulo + ' ' + h.texto).includes(q))
+      .sort((a, b) => (a.f ? a.f.inicio : Infinity) - (b.f ? b.f.inicio : Infinity) || a.i - b.i);
+    if (!ordenados.length) {
+      this.contenido.append(el('p', { clase: 'ap-vacio', texto: T.sinResultados }));
+      return;
+    }
+    const lista = el('ol', { clase: 'ap-hechos' });
+    for (const { h, f } of ordenados) {
+      const carril = d.carriles.find((c) => c.id === h.carril) || d.carriles[0];
+      const abierto = h.id === this.seleccion;
+      const avisos = [];
+      if (!f) avisos.push(T.faltaFecha);
+      if (!(h.fuentes || []).some((x) => x.url)) avisos.push(T.sinFuente);
+      const fila = el('li', { clase: 'ap-hecho' + (abierto ? ' ap-hecho-abierto' : '') });
+      fila.style.setProperty('--ap-color', carril ? carril.color : '#888');
+      fila.append(el('button', {
+        type: 'button', clase: 'ap-hecho-cabeza', 'aria-expanded': String(abierto),
+        alclick: () => this.seleccionar(h.id)
+      },
+        el('span', { clase: 'ap-hecho-fecha', texto: f ? this.fechaCorta(h, f) : T.faltaFecha }),
+        el('span', { clase: 'ap-hecho-titulo', texto: h.titulo || T.faltaTitulo }),
+        avisos.length ? el('span', { clase: 'ap-hecho-aviso', title: avisos.join(' · '), 'aria-label': avisos.join(' · ') }, icono('aviso')) : null));
+      if (abierto) fila.append(this.formularioHecho(h));
+      lista.append(fila);
+    }
+    this.contenido.append(lista);
+  }
+
+  /* Fecha y avisos de la fila de un hecho, sin volver a pintar el formulario. */
+  refrescarCabeza(id) {
+    const h = this.buscarHecho(id);
+    const cab = this.contenido.querySelector('.ap-hecho-abierto .ap-hecho-cabeza');
+    if (!h || !cab) return;
+    const f = I.leerFecha(h.inicio);
+    cab.querySelector('.ap-hecho-fecha').textContent = f ? this.fechaCorta(h, f) : T.faltaFecha;
+    const avisos = [];
+    if (!f) avisos.push(T.faltaFecha);
+    if (!(h.fuentes || []).some((x) => x.url)) avisos.push(T.sinFuente);
+    let icono_ = cab.querySelector('.ap-hecho-aviso');
+    if (avisos.length && !icono_) { icono_ = el('span', { clase: 'ap-hecho-aviso' }, icono('aviso')); cab.append(icono_); }
+    if (!avisos.length && icono_) icono_.remove();
+    if (icono_ && avisos.length) { icono_.title = avisos.join(' · '); icono_.setAttribute('aria-label', avisos.join(' · ')); }
+  }
+
+  fechaCorta(h, f) {
+    const Tv = I.textosPara(this.datos.idioma);
+    let t = I.textoFecha(f, Tv);
+    const ff = I.leerFecha(h.fin);
+    if (ff) t += ' – ' + I.textoFecha(ff, Tv);
+    return h.aprox ? Tv.aprox(t) : t;
+  }
+
+  anadirHecho() {
+    const id = 'hecho-' + almacen.nuevoId();
+    this.busqueda = '';
+    this.cambiar(null, (d) => {
+      d.hechos.push({ id, titulo: '', inicio: '', carril: (d.carriles[0] || {}).id, importancia: 2, texto: '', fuentes: [] });
+    }, { sinPintar: true });
+    this.seleccion = id;
+    this.recordar();
+    this.pintar();
+    const t = this.contenido.querySelector('[data-foco="titulo-' + id + '"]');
+    if (t) { t.focus(); t.scrollIntoView({ block: 'center' }); }
+  }
+
+  buscarHecho(id) { return this.datos.hechos.find((h) => h.id === id); }
+
+  formularioHecho(h) {
+    const id = h.id;
+    const editar = (clave, fn, opciones) => {
+      this.cambiar(id + ':' + clave, (d) => {
+        const x = d.hechos.find((y) => y.id === id); if (x) fn(x);
+      }, Object.assign({ sinPintar: true }, opciones));
+      this.refrescarCabeza(id);
+    };
+    const f = el('div', { clase: 'ap-formulario' });
+
+    // Título
+    f.append(campo(T.titulo, el('input', {
+      type: 'text', value: h.titulo, 'data-foco': 'titulo-' + id,
+      alinput: (ev) => {
+        editar('titulo', (x) => { x.titulo = ev.target.value; });
+        const cab = ev.target.closest('.ap-hecho').querySelector('.ap-hecho-titulo');
+        cab.textContent = ev.target.value || T.faltaTitulo;
+      }
+    })));
+
+    // Fecha, aproximada y periodo
+    f.append(campo(T.fecha, campoFecha(h.inicio, 'inicio-' + id, (v) => editar('inicio', (x) => { x.inicio = v; }))));
+    const filaChecks = el('div', { clase: 'ap-fila' },
+      casilla(T.aproximada, !!h.aprox, (v) => editar('aprox', (x) => { if (v) x.aprox = true; else delete x.aprox; })),
+      casilla(T.esPeriodo, h.fin != null, (v) => editar('periodo', (x) => {
+        if (v) x.fin = x.fin || x.inicio || ''; else delete x.fin;
+      }, { sinPintar: false })));
+    f.append(filaChecks);
+    if (h.fin != null) {
+      f.append(campo(T.fin, campoFecha(h.fin, 'fin-' + id, (v) => editar('fin', (x) => { x.fin = v; }))));
+    }
+
+    // Tema
+    const selTema = el('select', {
+      'data-foco': 'tema-' + id,
+      alchange: (ev) => {
+        if (ev.target.value === '__nuevo') {
+          const nuevo = { id: 'tema-' + almacen.nuevoId(), nombre: 'Tema ' + (this.datos.carriles.length + 1), color: COLORES_TEMA[this.datos.carriles.length % COLORES_TEMA.length] };
+          this.cambiar(null, (d) => { d.carriles.push(nuevo); d.hechos.find((y) => y.id === id).carril = nuevo.id; });
+          avisar(T.temaCreado, { rotulo: T.irAhi, hacer: () => this.cambiarPestana('temas') });
+        } else {
+          editar('tema', (x) => { x.carril = ev.target.value; }, { sinPintar: false });
+        }
+      }
+    });
+    for (const c of this.datos.carriles) selTema.append(el('option', { value: c.id, texto: c.nombre || '—', selected: c.id === h.carril }));
+    selTema.append(el('option', { value: '__nuevo', texto: T.temaNuevo }));
+    f.append(campo(T.tema, selTema));
+
+    // Importancia
+    const imp = el('div', { clase: 'ap-segmentos', role: 'radiogroup', 'aria-label': T.importancia });
+    T.importancias.forEach((nombre, i) => {
+      imp.append(el('button', {
+        type: 'button', role: 'radio', 'aria-checked': String((h.importancia || 2) === i + 1), texto: nombre,
+        alclick: () => editar('importancia', (x) => { x.importancia = i + 1; }, { sinPintar: false })
+      }));
+    });
+    f.append(campo(T.importancia, imp, T.ayudaImportancia));
+
+    // Texto con botones de formato
+    const area = el('textarea', {
+      rows: '6', 'data-foco': 'texto-' + id,
+      alinput: (ev) => editar('texto', (x) => { x.texto = ev.target.value; })
+    });
+    area.value = h.texto || '';
+    const envolver = (antes, despues, marcador) => {
+      const a = area.selectionStart, b = area.selectionEnd;
+      const sel = area.value.slice(a, b) || marcador;
+      area.setRangeText(antes + sel + despues, a, b, 'end');
+      if (!area.value.slice(a, b + antes.length + despues.length)) return;
+      area.dispatchEvent(new Event('input'));
+      area.focus();
+    };
+    f.append(campo(T.texto, el('div', { clase: 'ap-texto' },
+      el('div', { clase: 'ap-texto-barra' },
+        el('button', { type: 'button', title: T.negrita, 'aria-label': T.negrita, html: '<b>N</b>', alclick: () => envolver('**', '**', 'texto') }),
+        el('button', { type: 'button', title: T.cursiva, 'aria-label': T.cursiva, html: '<i>C</i>', alclick: () => envolver('*', '*', 'texto') }),
+        el('button', { type: 'button', title: T.enlace, 'aria-label': T.enlace, alclick: () => envolver('[', '](https://)', 'texto') }, icono('enlace'))),
+      area)));
+
+    // Imagen
+    f.append(this.campoImagen(h, editar));
+
+    // Vídeo
+    f.append(campo(T.video, el('input', {
+      type: 'url', value: h.video || '', placeholder: 'https://…', 'data-foco': 'video-' + id,
+      alinput: (ev) => editar('video', (x) => { if (ev.target.value) x.video = ev.target.value; else delete x.video; })
+    })));
+
+    // Fuentes
+    const fuentes = el('div', { clase: 'ap-fuentes' });
+    (h.fuentes || []).forEach((fu, i) => {
+      fuentes.append(el('div', { clase: 'ap-fuente' },
+        el('input', { type: 'text', value: fu.titulo || '', placeholder: T.tituloFuente, 'aria-label': T.tituloFuente, 'data-foco': 'ft-' + id + '-' + i, alinput: (ev) => editar('ft' + i, (x) => { x.fuentes[i].titulo = ev.target.value; }) }),
+        el('input', { type: 'url', value: fu.url || '', placeholder: T.direccion, 'aria-label': T.direccion, 'data-foco': 'fu-' + id + '-' + i, alinput: (ev) => editar('fu' + i, (x) => { x.fuentes[i].url = ev.target.value; }) }),
+        botonIcono('cerrar', T.quitar, () => editar(null, (x) => { x.fuentes.splice(i, 1); }, { sinPintar: false }))));
+    });
+    fuentes.append(el('button', {
+      type: 'button', clase: 'ap-boton ap-boton-pequeno',
+      alclick: () => {
+        editar(null, (x) => { x.fuentes = x.fuentes || []; x.fuentes.push({ titulo: '', url: '' }); }, { sinPintar: false });
+        const n = this.buscarHecho(id).fuentes.length - 1;
+        const c = this.contenido.querySelector('[data-foco="ft-' + id + '-' + n + '"]');
+        if (c) c.focus();
+      }
+    }, icono('mas'), T.anadirFuente));
+    f.append(campo(T.fuentes, fuentes));
+
+    // Duplicar y eliminar
+    f.append(el('div', { clase: 'ap-fila ap-fila-final' },
+      el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => this.duplicarHecho(id) }, icono('copiar'), T.duplicarHecho),
+      el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno ap-peligro', alclick: () => this.eliminarHecho(id) }, icono('papelera'), T.eliminarHecho)));
+    return f;
+  }
+
+  campoImagen(h, editar) {
+    const id = h.id;
+    const caja = el('div', { clase: 'ap-imagen' });
+    const entrada = el('input', {
+      type: 'file', accept: 'image/*', hidden: true,
+      alchange: async (ev) => {
+        const archivo = ev.target.files[0];
+        if (!archivo) return;
+        try {
+          const r = await reducirImagen(archivo);
+          const ruta = 'media/' + slug(h.titulo || archivo.name) + '-' + almacen.nuevoId().slice(-4) + '.' + r.extension;
+          await almacen.guardarMedio(this.id, ruta, r.blob);
+          this.medios.set(ruta, URL.createObjectURL(r.blob));
+          editar(null, (x) => { x.imagen = Object.assign({}, x.imagen || {}, { src: ruta }); }, { sinPintar: false });
+          avisar(T.reducida(r.ancho, r.alto, tamanoLegible(r.blob.size)));
+        } catch (e) {
+          avisar(T.noSeLeeImagen);
+        }
+      }
+    });
+    caja.append(entrada);
+    const img = h.imagen;
+    if (img && img.src) {
+      const src = /^https?:/i.test(img.src) ? img.src : this.medios.get(img.src);
+      caja.append(el('div', { clase: 'ap-imagen-muestra' },
+        src ? el('img', { src, alt: img.alt || '' }) : null,
+        el('div', { clase: 'ap-fila' },
+          el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => entrada.click() }, icono('imagen'), T.cambiarImagen),
+          el('button', {
+            type: 'button', clase: 'ap-boton ap-boton-pequeno',
+            alclick: () => editar(null, (x) => { delete x.imagen; }, { sinPintar: false })
+          }, icono('cerrar'), T.quitarImagen))));
+      if (/^https?:/i.test(img.src)) {
+        caja.append(campo(T.direccionImagen, el('input', {
+          type: 'url', value: img.src, 'data-foco': 'isrc-' + id,
+          alinput: (ev) => editar('isrc', (x) => { x.imagen.src = ev.target.value; })
+        })));
+      }
+      for (const [clave, rotulo] of [['alt', T.descripcionImagen], ['autor', T.autoria], ['licencia', T.licencia], ['fuente', T.paginaOrigen]]) {
+        caja.append(campo(rotulo, el('input', {
+          type: clave === 'fuente' ? 'url' : 'text', value: img[clave] || '', 'data-foco': 'i' + clave + '-' + id,
+          alinput: (ev) => editar('i' + clave, (x) => { x.imagen[clave] = ev.target.value; })
+        })));
+      }
+    } else {
+      caja.append(el('div', { clase: 'ap-fila' },
+        el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => entrada.click() }, icono('imagen'), T.subirImagen),
+        el('button', {
+          type: 'button', clase: 'ap-boton ap-boton-pequeno',
+          alclick: () => editar(null, (x) => { x.imagen = { src: 'https://' }; }, { sinPintar: false })
+        }, icono('enlace'), T.usarDireccion)));
+    }
+    return campo(T.imagen, caja);
+  }
+
+  duplicarHecho(id) {
+    const nuevo = 'hecho-' + almacen.nuevoId();
+    this.cambiar(null, (d) => {
+      const i = d.hechos.findIndex((x) => x.id === id);
+      const copia = clonar(d.hechos[i]);
+      copia.id = nuevo;
+      copia.titulo = T.copia(copia.titulo || '');
+      d.hechos.splice(i + 1, 0, copia);
+    }, { sinPintar: true });
+    this.seleccion = nuevo;
+    this.recordar();
+    this.pintar();
+  }
+
+  eliminarHecho(id) {
+    this.cambiar(null, (d) => { d.hechos = d.hechos.filter((x) => x.id !== id); }, { sinPintar: true });
+    if (this.seleccion === id) this.seleccion = null;
+    this.recordar();
+    this.pintar();
+    avisar(T.hechoEliminado, { rotulo: T.deshacer, hacer: () => this.deshacer() });
+  }
+
+  /* ---------- Temas y eras ---------- */
+  pintarTemas() {
+    const d = this.datos;
+    const temas = el('section', { clase: 'ap-seccion' }, el('h2', { texto: T.temas }), el('p', { clase: 'ap-nota', texto: T.ayudaTemas }));
+    d.carriles.forEach((c, i) => {
+      const usados = d.hechos.filter((h) => h.carril === c.id).length;
+      temas.append(el('div', { clase: 'ap-fila-edicion' },
+        selectorColor(c.color, T.colorTema, (v) => this.cambiar('color-' + c.id, (dd) => { dd.carriles[i].color = v; })),
+        el('input', {
+          type: 'text', value: c.nombre, 'aria-label': T.nombreTema, 'data-foco': 'tema-' + c.id,
+          alinput: (ev) => this.cambiar('nombre-' + c.id, (dd) => { dd.carriles[i].nombre = ev.target.value; }, { sinPintar: true })
+        }),
+        el('span', { clase: 'ap-contador', texto: T.hechos(usados) }),
+        botonIcono('arriba', T.subir, () => this.moverTema(i, -1)),
+        botonIcono('abajo', T.bajar, () => this.moverTema(i, 1)),
+        d.carriles.length > 1 ? botonIcono('papelera', T.quitarTema, () => this.quitarTema(i)) : null));
+    });
+    temas.append(el('button', {
+      type: 'button', clase: 'ap-boton ap-boton-pequeno',
+      alclick: () => this.cambiar(null, (dd) => dd.carriles.push({ id: 'tema-' + almacen.nuevoId(), nombre: 'Tema ' + (dd.carriles.length + 1), color: COLORES_TEMA[dd.carriles.length % COLORES_TEMA.length] }))
+    }, icono('mas'), T.anadirTema));
+
+    const eras = el('section', { clase: 'ap-seccion' }, el('h2', { texto: T.eras }), el('p', { clase: 'ap-nota', texto: T.ayudaEras }));
+    (d.eras || []).forEach((e, i) => {
+      eras.append(el('div', { clase: 'ap-era' },
+        el('div', { clase: 'ap-fila-edicion' },
+          selectorColor(e.color || COLORES_ERA[i % COLORES_ERA.length], T.colorTema, (v) => this.cambiar('ecolor-' + i, (dd) => { dd.eras[i].color = v; })),
+          el('input', {
+            type: 'text', value: e.nombre, 'aria-label': T.nombreEra, 'data-foco': 'era-' + i,
+            alinput: (ev) => this.cambiar('enombre-' + i, (dd) => { dd.eras[i].nombre = ev.target.value; }, { sinPintar: true })
+          }),
+          botonIcono('papelera', T.quitarEra, () => this.cambiar(null, (dd) => { dd.eras.splice(i, 1); }))),
+        campo(T.desde, campoFecha(e.inicio, 'einicio-' + i, (v) => this.cambiar('einicio-' + i, (dd) => { dd.eras[i].inicio = v; }, { sinPintar: true }))),
+        e.fin != null
+          ? campo(T.fin, campoFecha(e.fin, 'efin-' + i, (v) => this.cambiar('efin-' + i, (dd) => { dd.eras[i].fin = v; }, { sinPintar: true })))
+          : null,
+        casilla(T.hastaHoy, e.fin == null, (v) => this.cambiar(null, (dd) => { if (v) delete dd.eras[i].fin; else dd.eras[i].fin = dd.eras[i].inicio || ''; }))));
+    });
+    eras.append(el('button', {
+      type: 'button', clase: 'ap-boton ap-boton-pequeno',
+      alclick: () => this.cambiar(null, (dd) => {
+        dd.eras = dd.eras || [];
+        dd.eras.push({ id: 'era-' + almacen.nuevoId(), nombre: 'Era ' + (dd.eras.length + 1), inicio: '', fin: '', color: COLORES_ERA[dd.eras.length % COLORES_ERA.length] });
+      })
+    }, icono('mas'), T.anadirEra));
+    this.contenido.append(temas, eras);
+  }
+
+  moverTema(i, paso) {
+    const j = i + paso;
+    if (j < 0 || j >= this.datos.carriles.length) return;
+    this.cambiar(null, (d) => { const [c] = d.carriles.splice(i, 1); d.carriles.splice(j, 0, c); });
+  }
+
+  quitarTema(i) {
+    const quitado = this.datos.carriles[i];
+    const destino = this.datos.carriles[i === 0 ? 1 : 0];
+    this.cambiar(null, (d) => {
+      d.hechos.forEach((h) => { if (h.carril === quitado.id) h.carril = destino.id; });
+      d.carriles.splice(i, 1);
+    });
+    avisar(T.temaQuitado(destino.nombre), { rotulo: T.deshacer, hacer: () => this.deshacer() });
+  }
+
+  /* ---------- Estilo ---------- */
+  pintarEstilo() {
+    const d = this.datos;
+    const estilo = d.estilo || {};
+    const base = estilo.base || 'claro';
+    const editarEstilo = (clave, fn, opciones) => this.cambiar('estilo-' + clave, (dd) => {
+      dd.estilo = dd.estilo || {};
+      fn(dd.estilo);
+      if (dd.estilo.colores && !Object.keys(dd.estilo.colores).length) delete dd.estilo.colores;
+    }, opciones);
+
+    const muestras = el('div', { clase: 'ap-estilos' });
+    for (const [clave, nombre] of Object.entries(T.estilos)) {
+      muestras.append(el('button', {
+        type: 'button', clase: 'ap-estilo', 'data-estilo': clave, 'aria-pressed': String(base === clave),
+        alclick: () => editarEstilo('base', (e) => { e.base = clave; })
+      },
+        el('span', { clase: 'ap-estilo-muestra' },
+          el('span', { clase: 'ap-estilo-franja' }),
+          el('span', { clase: 'ap-estilo-tarjeta' }, el('span'), el('span'))),
+        el('span', { clase: 'ap-estilo-nombre', texto: nombre })));
+    }
+    const seccionBase = el('section', { clase: 'ap-seccion' }, el('h2', { texto: T.estiloDeSerie }), muestras);
+    if (base === 'claro') seccionBase.append(el('p', { clase: 'ap-nota', texto: T.ayudaClaro }));
+
+    // Colores de serie del estilo elegido, leídos del propio visor.
+    const calculado = getComputedStyle(this.contenedorPrevia);
+    const deSerie = (variable) => {
+      const prueba = document.createElement('div');
+      prueba.className = 'cg-raiz';
+      if (base !== 'claro') prueba.dataset.estilo = base;
+      prueba.style.display = 'none';
+      document.body.append(prueba);
+      const v = getComputedStyle(prueba).getPropertyValue(variable).trim();
+      prueba.remove();
+      return aHex(v) || aHex(calculado.getPropertyValue(variable).trim()) || '#888888';
+    };
+    const retoques = el('section', { clase: 'ap-seccion' }, el('h2', { texto: T.retoques }));
+    const colores = estilo.colores || {};
+    for (const [clave, rotulo] of Object.entries(T.colores)) {
+      const variable = { fondo: '--cg-fondo', superficie: '--cg-superficie', texto: '--cg-texto', acento: '--cg-acento' }[clave];
+      const serie = deSerie(variable);
+      retoques.append(el('div', { clase: 'ap-fila-edicion' },
+        selectorColor(colores[clave] || serie, rotulo, (v) => editarEstilo('c' + clave, (e) => { e.colores = e.colores || {}; e.colores[clave] = v; }, { sinPintar: true })),
+        el('span', { clase: 'ap-etiqueta', texto: rotulo }),
+        colores[clave]
+          ? el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', title: T.volverDeSerie(serie), alclick: () => editarEstilo(null, (e) => { delete e.colores[clave]; }) }, T.deSerie)
+          : el('span', { clase: 'ap-nota', texto: T.deSerie })));
+    }
+
+    const tipos = el('div', { clase: 'ap-segmentos ap-segmentos-anchos', role: 'radiogroup', 'aria-label': T.tipografia });
+    for (const [clave, nombre] of Object.entries(T.fuentesTipo)) {
+      tipos.append(el('button', {
+        type: 'button', role: 'radio', 'aria-checked': String((estilo.fuente || null) === clave), 'data-fuente': clave,
+        alclick: () => editarEstilo('fuente', (e) => { if (e.fuente === clave) delete e.fuente; else e.fuente = clave; })
+      }, el('span', { clase: 'ap-aa', texto: 'Aa' }), nombre));
+    }
+    const esquinas = el('div', { clase: 'ap-segmentos ap-segmentos-anchos', role: 'radiogroup', 'aria-label': T.esquinas });
+    for (const [clave, nombre] of Object.entries(T.esquinasTipo)) {
+      esquinas.append(el('button', {
+        type: 'button', role: 'radio', 'aria-checked': String((estilo.esquinas || null) === clave), 'data-esquinas': clave,
+        alclick: () => editarEstilo('esquinas', (e) => { if (e.esquinas === clave) delete e.esquinas; else e.esquinas = clave; })
+      }, el('span', { clase: 'ap-esquina' }), nombre));
+    }
+    retoques.append(campo(T.tipografia, tipos), campo(T.esquinas, esquinas));
+    if (estilo.colores || estilo.fuente || estilo.esquinas) {
+      retoques.append(el('button', {
+        type: 'button', clase: 'ap-boton ap-boton-pequeno',
+        alclick: () => editarEstilo(null, (e) => { delete e.colores; delete e.fuente; delete e.esquinas; })
+      }, T.quitarRetoques));
+    }
+    this.contenido.append(seccionBase, retoques);
+  }
+
+  /* ---------- Datos generales ---------- */
+  pintarDatos() {
+    const d = this.datos;
+    const s = el('section', { clase: 'ap-seccion' });
+    s.append(campo(T.tituloLinea, el('input', {
+      type: 'text', value: d.titulo, 'data-foco': 'dtitulo',
+      alinput: (ev) => { this.cambiar('titulo', (dd) => { dd.titulo = ev.target.value; }, { sinPintar: true }); this.campoTitulo.value = ev.target.value; }
+    })));
+    const desc = el('textarea', { rows: '3', 'data-foco': 'ddesc', alinput: (ev) => this.cambiar('desc', (dd) => { dd.descripcion = ev.target.value; }, { sinPintar: true }) });
+    desc.value = d.descripcion || '';
+    s.append(campo(T.descripcion, desc));
+    s.append(campo(T.autoria, el('input', {
+      type: 'text', value: d.autoria || '', 'data-foco': 'dautoria',
+      alinput: (ev) => this.cambiar('autoria', (dd) => { dd.autoria = ev.target.value; }, { sinPintar: true })
+    })));
+
+    const licencias = ['CC BY-SA 4.0', 'CC BY 4.0', 'CC BY-NC-SA 4.0', 'CC0 1.0'];
+    const esOtra = d.licencia && !licencias.includes(d.licencia);
+    const sel = el('select', {
+      'data-foco': 'dlic',
+      alchange: (ev) => this.cambiar(null, (dd) => { dd.licencia = ev.target.value === '__otra' ? (esOtra ? dd.licencia : '') : ev.target.value; if (ev.target.value === '__otra') this.licenciaOtra = true; })
+    });
+    for (const l of licencias) sel.append(el('option', { value: l, texto: l, selected: d.licencia === l }));
+    sel.append(el('option', { value: '__otra', texto: T.otraLicencia, selected: esOtra || this.licenciaOtra }));
+    s.append(campo(T.licencia, sel));
+    if (esOtra || this.licenciaOtra) {
+      s.append(el('input', {
+        type: 'text', value: d.licencia || '', 'aria-label': T.licencia, 'data-foco': 'dlicotra',
+        alinput: (ev) => this.cambiar('licotra', (dd) => { dd.licencia = ev.target.value; }, { sinPintar: true })
+      }));
+    }
+
+    const idioma = el('select', { alchange: (ev) => this.cambiar(null, (dd) => { dd.idioma = ev.target.value; }) });
+    for (const [c, n] of Object.entries(T.idiomas)) idioma.append(el('option', { value: c, texto: n, selected: (d.idioma || 'es') === c }));
+    s.append(campo(T.idioma, idioma, T.ayudaIdioma));
+
+    // Lo que se ve al abrir
+    const Tv = I.textosPara(d.idioma);
+    const vista = el('div', { clase: 'ap-vista-inicial' });
+    vista.append(casilla(T.todaLaLinea, !d.vistaInicial, (v) => {
+      if (v) this.cambiar(null, (dd) => { delete dd.vistaInicial; });
+      else this.fijarVistaInicial();
+    }));
+    if (d.vistaInicial) {
+      const a = I.leerFecha(d.vistaInicial.desde), b = I.leerFecha(d.vistaInicial.hasta);
+      if (a && b) vista.append(el('p', { clase: 'ap-nota', texto: T.zona(I.textoFecha(a, Tv), I.textoFecha(b, Tv)) }));
+    }
+    vista.append(el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => this.fijarVistaInicial() }, icono('ojo'), T.usarLoQueSeVe));
+    vista.append(el('p', { clase: 'ap-nota', texto: T.ayudaZona }));
+    s.append(campo(T.vistaInicial, vista));
+    this.contenido.append(s);
+  }
+
+  fijarVistaInicial() {
+    const e = this.visor.estado();
+    if (!e.ver) return;
+    const aTexto = (t) => {
+      const f = I.deDecimal(t);
+      const anio = f.astro < 1 ? f.astro - 1 : f.astro; // a año histórico
+      return String(anio);
+    };
+    this.cambiar(null, (d) => { d.vistaInicial = { desde: aTexto(e.ver[0]), hasta: aTexto(e.ver[1]) }; });
+  }
+}
+
+/* ========================================================================
+ * Piezas de formulario
+ * ====================================================================== */
+function campo(rotulo, control, ayuda) {
+  const idCampo = 'c' + Math.random().toString(36).slice(2, 8);
+  if (control.matches && control.matches('input, select, textarea')) control.id = idCampo;
+  return el('div', { clase: 'ap-campo' },
+    el(control.matches && control.matches('input, select, textarea') ? 'label' : 'span', { clase: 'ap-rotulo', for: control.id ? idCampo : null, texto: rotulo }),
+    control,
+    ayuda ? el('p', { clase: 'ap-ayuda', texto: ayuda }) : null);
+}
+
+function casilla(rotulo, marcada, alCambiar) {
+  const c = el('input', { type: 'checkbox', alchange: (ev) => alCambiar(ev.target.checked) });
+  c.checked = marcada;
+  return el('label', { clase: 'ap-casilla' }, c, el('span', { texto: rotulo }));
+}
+
+function selectorColor(valor, rotulo, alCambiar) {
+  const entrada = el('input', { type: 'color', value: aHex(valor) || '#888888', 'aria-label': rotulo, title: rotulo });
+  entrada.addEventListener('input', (ev) => alCambiar(ev.target.value));
+  return el('span', { clase: 'ap-color' }, entrada);
+}
+
+function aHex(v) {
+  if (/^#[0-9a-f]{6}$/i.test(v)) return v.toLowerCase();
+  if (/^#[0-9a-f]{3}$/i.test(v)) return '#' + v.slice(1).split('').map((c) => c + c).join('').toLowerCase();
+  const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(v);
+  if (m) return '#' + [m[1], m[2], m[3]].map((n) => (+n).toString(16).padStart(2, '0')).join('');
+  return null;
+}
+
+/*
+ * Fecha como la escriben los historiadores (ADR 3), con controles que no
+ * dejan escribirla mal: cantidad, «d. C. / a. C. / millones de años», mes y día.
+ */
+function campoFecha(valor, clave, alCambiar) {
+  const m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2}))?)?\s*$/.exec(valor || '');
+  let anio = m ? parseInt(m[1], 10) : null;
+  let modo = anio == null || anio > 0 ? 'dc' : (anio <= -100000 ? 'ma' : 'ac');
+  const cantidad = anio == null ? '' : (modo === 'dc' ? anio : modo === 'ac' ? -anio : String(-anio / 1e6).replace('.', ','));
+  const caja = el('div', { clase: 'ap-fecha' });
+  const numero = el('input', { type: 'text', inputmode: 'decimal', value: cantidad, 'aria-label': T.anio, placeholder: T.anio, 'data-foco': clave + '-n', clase: 'ap-fecha-anio' });
+  const era = el('select', { 'aria-label': T.anio + ' (' + T.dC + ' / ' + T.aC + ')' },
+    el('option', { value: 'dc', texto: T.dC, selected: modo === 'dc' }),
+    el('option', { value: 'ac', texto: T.aC, selected: modo === 'ac' }),
+    el('option', { value: 'ma', texto: T.millones, selected: modo === 'ma' }));
+  const mes = el('select', { 'aria-label': T.mes, 'data-foco': clave + '-m' }, el('option', { value: '', texto: T.sinMes }));
+  MESES.forEach((n, i) => mes.append(el('option', { value: String(i + 1), texto: n, selected: m && +m[2] === i + 1 })));
+  const dia = el('select', { 'aria-label': T.dia, 'data-foco': clave + '-d' }, el('option', { value: '', texto: T.sinDia }));
+  for (let i = 1; i <= 31; i++) dia.append(el('option', { value: String(i), texto: String(i), selected: m && +m[3] === i }));
+
+  const ajustar = () => {
+    const dc = era.value === 'dc';
+    mes.hidden = !dc;
+    dia.hidden = !dc || !mes.value;
+  };
+  const emitir = () => {
+    ajustar();
+    const n = numero.value.trim().replace(',', '.');
+    let texto = '';
+    if (n && !isNaN(+n) && +n > 0) {
+      if (era.value === 'ma') texto = String(-Math.round(+n * 1e6));
+      else if (era.value === 'ac') texto = String(-Math.round(+n));
+      else {
+        texto = String(Math.round(+n));
+        if (mes.value) {
+          texto += '-' + mes.value.padStart(2, '0');
+          if (dia.value) texto += '-' + dia.value.padStart(2, '0');
+        }
+      }
+    }
+    caja.classList.toggle('ap-fecha-mal', !!n && !texto);
+    alCambiar(texto);
+  };
+  numero.addEventListener('input', emitir);
+  era.addEventListener('change', emitir);
+  mes.addEventListener('change', emitir);
+  dia.addEventListener('change', emitir);
+  ajustar();
+  caja.append(numero, era, mes, dia);
+  return caja;
+}
+
+ir();

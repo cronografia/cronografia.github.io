@@ -35,6 +35,7 @@ nombre.zip
 | `autoria` | no | Quién la ha hecho. |
 | `licencia` | no | Licencia del contenido, por ejemplo `"CC BY-SA 4.0"`. |
 | `vistaInicial` | no | `{ "desde": fecha, "hasta": fecha }`: lo que se ve al abrir. Si falta, se ve toda la línea. |
+| `estilo` | no | Aspecto: `{ "base", "colores", "fuente", "esquinas" }` (ver abajo). |
 | `carriles` | no | Temas en los que se reparten los hechos (filas del eje). |
 | `eras` | no | Periodos de fondo (bandas con nombre). |
 | `hechos` | sí | Lista de hechos. |
@@ -88,6 +89,21 @@ Sin `fin`, llega hasta hoy. `color` es opcional.
 | `fuentes` | no | Lista de `{ "titulo", "url" }`. |
 
 Un hecho con una fecha que no se puede leer no se muestra.
+
+## Estilo
+
+```json
+{ "base": "pergamino", "colores": { "acento": "#9a4519" }, "fuente": "serif", "esquinas": "suaves" }
+```
+
+| Campo | Valores |
+|---|---|
+| `base` | `claro` (de serie; sigue el tema del sistema), `pizarra`, `pergamino`, `cuaderno`, `contraste` |
+| `colores` | `fondo`, `superficie` (tarjetas), `texto`, `acento`: colores `#rrggbb` que sustituyen a los del estilo |
+| `fuente` | `sans`, `serif`, `redondeada`, `mono` |
+| `esquinas` | `rectas`, `suaves`, `redondas` |
+
+Todo es voluntario ([ADR 7](adr/0007-los-estilos-son-juegos-de-variables-con-retoques-encima.md)).
 
 ## Estado en la dirección
 

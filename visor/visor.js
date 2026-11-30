@@ -758,8 +758,11 @@
     }
 
     this.escucharEntrada();
+    // Se mide en el fotograma siguiente: dibujar puede cambiar el alto (la
+    // leyenda) y hacerlo dentro del aviso de tamaño provoca un bucle.
     this.observador = typeof ResizeObserver === 'function' ? new ResizeObserver(function () {
-      self.medir(); self.dibujar();
+      cancelAnimationFrame(self.medidaPendiente);
+      self.medidaPendiente = requestAnimationFrame(function () { self.medir(); self.dibujar(); });
     }) : null;
     if (this.observador) this.observador.observe(raiz);
     else window.addEventListener('resize', function () { self.medir(); self.dibujar(); });

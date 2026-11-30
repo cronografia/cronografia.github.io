@@ -18,7 +18,7 @@ function abrir() {
       }
     };
     peticion.onsuccess = () => resolver(peticion.result);
-    peticion.onerror = () => rechazar(peticion.error);
+    peticion.onerror = () => rechazar(peticion.error || new Error('IndexedDB'));
   });
   return conexion;
 }
@@ -28,8 +28,8 @@ function operar(almacen, modo, accion) {
     const tx = db.transaction(almacen, modo);
     const resultado = accion(tx.objectStore(almacen));
     tx.oncomplete = () => resolver(resultado && 'result' in resultado ? resultado.result : resultado);
-    tx.onerror = () => rechazar(tx.error);
-    tx.onabort = () => rechazar(tx.error);
+    tx.onerror = () => rechazar(tx.error || new Error('IndexedDB'));
+    tx.onabort = () => rechazar(tx.error || new Error('IndexedDB'));
   }));
 }
 
@@ -55,12 +55,16 @@ export function borrarLinea(id) {
   ]);
 }
 
+// Las imágenes se guardan como bytes y no como Blob: Safari en ventana privada
+// no deja guardar Blob en IndexedDB (ADR 9).
 export function listarMedios(id) {
-  return operar('medios', 'readonly', (s) => s.index('porLinea').getAll(id));
+  return operar('medios', 'readonly', (s) => s.index('porLinea').getAll(id))
+    .then((medios) => medios.map((m) => ({ clave: m.clave, id: m.id, ruta: m.ruta, blob: new Blob([m.bytes], { type: m.tipo }) })));
 }
 
-export function guardarMedio(id, ruta, blob) {
-  return operar('medios', 'readwrite', (s) => s.put({ clave: id + '/' + ruta, id, ruta, blob }));
+export async function guardarMedio(id, ruta, blob) {
+  const bytes = await blob.arrayBuffer();
+  return operar('medios', 'readwrite', (s) => s.put({ clave: id + '/' + ruta, id, ruta, bytes, tipo: blob.type || 'application/octet-stream' }));
 }
 
 export function borrarMedio(id, ruta) {

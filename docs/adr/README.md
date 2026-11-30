@@ -8,6 +8,9 @@
 | [4](0004-el-visor-habla-el-idioma-del-contenido.md) | El visor habla el idioma del contenido | aceptado |
 | [5](0005-la-ia-crea-las-lineas-desde-instrucciones-publicadas-sin-api.md) | La IA crea las líneas desde instrucciones publicadas, sin API | aceptado |
 | [6](0006-el-eje-reparte-los-hechos-por-importancia-segun-el-zoom.md) | El eje reparte los hechos por importancia según el zoom | aceptado |
+| [7](0007-los-estilos-son-juegos-de-variables-con-retoques-encima.md) | Los estilos son juegos de variables, con retoques encima | aceptado |
+| [8](0008-la-presentacion-ocupa-toda-la-pantalla-y-se-sale-con-escape.md) | La presentación ocupa toda la pantalla y se sale con Escape | aceptado |
+| [9](0009-el-editor-guarda-en-el-navegador-y-las-imagenes-como-bytes.md) | El editor guarda en el navegador, y las imágenes como bytes | aceptado |
 
 Para añadir una: `nuevo-adr "Título de la decisión"` desde la raíz del
 repositorio, que copia [la plantilla](0000-plantilla.md) con el número siguiente,
