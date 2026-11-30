@@ -473,6 +473,11 @@ class Editor {
     });
 
     this.alTeclear = (ev) => {
+      if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && ev.key.toLowerCase() === 's') {
+        ev.preventDefault();
+        this.descargarPaquete();
+        return;
+      }
       const enCampo = ev.target.closest && ev.target.closest('input, textarea, select, [contenteditable]');
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z' && !enCampo) {
         ev.preventDefault();
@@ -618,9 +623,9 @@ class Editor {
     const fuera = this.datos.hechos.filter((h) => h.imagen && h.imagen.src && !/^https?:/i.test(h.imagen.src) &&
       !/^https:\/\/commons\.wikimedia\.org\/wiki\/(File|Archivo):/i.test(h.imagen.fuente || '')).length;
     const menu = el('div', { clase: 'ap-menu', role: 'menu' },
+      opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
       opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace(), fuera ? T.fotosFuera(fuera) : null),
       navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
-      opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
       opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()),
       opcion('imagen', T.imagenPNG, T.imagenPNGAyuda, () => this.visor.guardarImagen()),
       opcion('imprimir', T.imprimir, T.imprimirAyuda, () => { clearTimeout(this.temporizadorPrevia); this.visor.actualizar(this.datos); this.visor.imprimir(); }));

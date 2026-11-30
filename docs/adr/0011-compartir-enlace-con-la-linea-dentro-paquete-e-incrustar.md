@@ -9,9 +9,13 @@ consigo. Juanjo pidió todas las formas de compartir juntas en un solo botón.
 
 ## Decisión
 
-- **Un botón «Compartir»** en el editor con: copiar el enlace para verla,
-  enviarlo con el menú del dispositivo (si lo hay), descargar el paquete y
-  copiar el código para incrustarla.
+- **Un botón «Guardar o compartir»** en el editor con, por este orden: guardar
+  en el disco (el paquete .zip, también con Ctrl+S), copiar el enlace para verla
+  (diciendo antes qué imágenes viajan y cuántas fotos propias se quedan fuera),
+  enviarlo con el menú del dispositivo (si lo hay), copiar el código para
+  incrustarla, la imagen PNG y el PDF. Se llamaba «Compartir», pero Juanjo no
+  encontró dónde guardar en el disco (30-11-2026); por eso el nuevo nombre, el
+  orden y el atajo.
 - **Enlace:** `https://cronografia.github.io/ver/#d=` + el contenido comprimido
   con `deflate-raw` (`CompressionStream`) en base64 para direcciones. Va detrás
   de `#`, así que no llega a ningún servidor. Puede llevar el JSON de la línea o
