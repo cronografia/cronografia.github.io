@@ -333,3 +333,5 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ap-cuerpo, .ap-previa, .ap-visor { display: block !important; height: auto !important; }
   .ap-raiz-editor[data-modo="editar"] .ap-previa { display: block !important; }
 }
+.ap-menu-opcion small.ap-menu-aviso { margin-top: 4px; color: #b26b00; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .ap-menu-opcion small.ap-menu-aviso { color: #f0b25a; } }

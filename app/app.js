@@ -609,12 +609,16 @@ class Editor {
   /* --- Compartir: un solo botón con todas las formas (ADR 11) --- */
   alternarMenuCompartir() {
     if (this.menuCompartir) { this.cerrarMenuCompartir(); return; }
-    const opcion = (icon, rotulo, ayuda, accion) => el('button', {
+    const opcion = (icon, rotulo, ayuda, accion, aviso) => el('button', {
       type: 'button', role: 'menuitem', clase: 'ap-menu-opcion',
       alclick: () => { this.cerrarMenuCompartir(); accion(); }
-    }, icono(icon), el('span', {}, el('strong', { texto: rotulo }), el('small', { texto: ayuda })));
+    }, icono(icon), el('span', {}, el('strong', { texto: rotulo }), el('small', { texto: ayuda }),
+      aviso ? el('small', { clase: 'ap-menu-aviso', texto: aviso }) : null));
+    // Cuántas fotos subidas desde el equipo se quedarían fuera del enlace (ADR 11).
+    const fuera = this.datos.hechos.filter((h) => h.imagen && h.imagen.src && !/^https?:/i.test(h.imagen.src) &&
+      !/^https:\/\/commons\.wikimedia\.org\/wiki\/(File|Archivo):/i.test(h.imagen.fuente || '')).length;
     const menu = el('div', { clase: 'ap-menu', role: 'menu' },
-      opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace()),
+      opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace(), fuera ? T.fotosFuera(fuera) : null),
       navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
       opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
       opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()),
