@@ -1,0 +1,54 @@
+# Cronografía: instrucciones para agentes
+
+Vale para cualquier asistente. `CLAUDE.md` y `GEMINI.md` remiten aquí.
+
+Aplicación web para hacer líneas de tiempo, sin servidor. Se construye por
+pasos acordados con Juanjo:
+
+1. Formato y visor (eje y presentación), con un ejemplo. **Hecho, pendiente de su visto bueno.**
+2. Editor (a mano y para retocar lo que haga una IA).
+3. Paquete zip y compartir (enlace, paquete, incrustar, PNG y PDF).
+4. «Hacer con IA»: el botón copia «Lee https://cronografia.github.io/ia y hazme
+   una línea de tiempo sobre:», y la página `/ia` explica el formato y qué
+   entregar según la IA (agente con archivos: el paquete; chat con código: el
+   enlace o el zip; chat sin código: texto para pegar). Sin API ni skill.
+   Imágenes buscadas por la app en Wikimedia Commons.
+5. Idiomas, accesibilidad, pruebas automáticas y publicación.
+
+Propuesto y pendiente de decidir: estilos de serie (Claro, Pizarra,
+Pergamino, Cuaderno, Alto contraste), retoque del estilo propio en el editor y
+un `estilo.css` editable dentro del paquete.
+
+## Reglas
+
+- **Sin servidor y sin recoger datos.** Nada de analítica ni de servicios de
+  terceros en el visor; los vídeos se enlazan, no se incrustan.
+- **El visor (`visor/visor.js`) es un script clásico**, sin módulos ni
+  dependencias, porque se abre desde `file://` dentro del paquete (ADR 2). No
+  le añadas `import`, `fetch` de archivos locales ni librerías.
+- **Compatibilidad hacia atrás.** Cada paquete lleva su propio visor; un
+  visor nuevo tiene que seguir leyendo los datos de versiones anteriores del
+  formato (`docs/formato.md`). Si el formato cambia, sube `version` y
+  documenta la conversión.
+- **Fechas:** ver ADR 3. En los datos, años históricos (`-350` = 350 a. C.);
+  por dentro, años astronómicos decimales. No hay horas.
+- **Cinco idiomas** (es, ca, gl, eu, en) en todo lo que ve el lector. Los
+  textos del visor están en `TEXTOS`, en `visor.js`.
+- **Estilos por variables:** todo color y medida del visor es una variable
+  `--cg-…` en `visor.css`.
+- **El contenido de un ejemplo lo valida un agente experto independiente**
+  antes de darlo por bueno; las imágenes, solo de Wikimedia Commons con
+  licencia libre, autoría y enlace.
+- Tras tocar el visor: `node herramientas/actualizar-ejemplos.mjs` (copia el
+  visor a los ejemplos) y probar con `probar-web` en Chromium, Firefox y
+  WebKit, escritorio y móvil, temas claro y oscuro.
+
+## Probar
+
+```bash
+python3 -m http.server 8766        # http://localhost:8766/
+probar-web "http://localhost:8766/#vista=presentacion&h=origen" -d escritorio,movil -t ambos
+```
+
+Direcciones útiles: `#vista=eje`, `#vista=presentacion`, `#vista=lista`,
+`#h=<id>` (abre un hecho).

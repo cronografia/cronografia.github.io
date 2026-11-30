@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cronografía</title>
+<link rel="stylesheet" href="visor/visor.css">
+<style>html, body { margin: 0; height: 100%; } #cronografia { height: 100%; }</style>
+</head>
+<body>
+<!-- Provisional (paso 1): enseña el visor con el ejemplo. La aplicación llegará en el paso 2. -->
+<div id="cronografia"></div>
+<script src="ejemplos/ideas-evolutivas/datos.js"></script>
+<script src="visor/visor.js"></script>
+<script>Cronografia.montar(document.getElementById('cronografia'), window.CRONOGRAFIA, { base: 'ejemplos/ideas-evolutivas/' });</script>
+</body>
+</html>

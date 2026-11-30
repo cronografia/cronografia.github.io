@@ -1,0 +1,39 @@
+# 5. La IA crea las líneas desde instrucciones publicadas, sin API
+
+Fecha: 2026-11-30 · Estado: aceptado
+
+## Contexto
+
+Juanjo quiere pedir a cualquier IA «una línea de tiempo sobre las ideas
+evolutivas» sin saber nada del formato, y también que un agente con acceso a sus
+archivos la haga sin copiar y pegar. Descartó un skill porque se carga en cada
+sesión y propuso un botón que copie la dirección de unas instrucciones mínimas
+publicadas en GitHub.
+
+## Decisión
+
+- Botón «Hacer con IA»: copia «Lee https://cronografia.github.io/ia y hazme una
+  línea de tiempo sobre:», y la persona termina la frase en la IA que quiera.
+- La página `/ia` explica el formato y qué entregar según lo que la IA pueda
+  hacer: un agente con archivos monta el paquete y lo abre; un chat que ejecuta
+  código da el enlace o el zip; un chat sin código da el texto, que se pega con
+  «Pegar respuesta de la IA».
+- El importador es tolerante y dice qué línea falla. Las imágenes las busca la
+  aplicación en Wikimedia Commons a partir de lo que sugiera la IA. Los hechos
+  sin fuente se marcan.
+
+## Alternativas descartadas
+
+- **API de un proveedor de IA**: con la clave de Juanjo sería un gasto
+  recurrente; con la de cada usuario, un paso que el profesorado corriente no
+  dará.
+- **Formulario con tema, nivel y número de hechos**: Juanjo no conoce esos datos
+  de antemano; los decide la IA.
+- **Skill para los agentes**: ocupa contexto en cada sesión y solo sirve en su
+  equipo.
+- **Conector MCP**: exige un servidor.
+
+## Consecuencias
+
+- La página `/ia` es parte del producto: cambia con el formato y va en los cinco
+  idiomas.

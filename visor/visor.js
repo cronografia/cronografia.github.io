@@ -1,0 +1,1822 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/*
+ * Cronografía · visor de líneas de tiempo.
+ *
+ * Este archivo va dentro de cada paquete y también lo usa la aplicación.
+ * Está escrito como script clásico (sin módulos) porque el paquete tiene que
+ * abrirse con doble clic desde el disco (file://), donde Chrome no carga
+ * módulos ni deja leer archivos .json sueltos (ADR 2).
+ *
+ * Uso:  Cronografia.montar(elemento, window.CRONOGRAFIA)
+ */
+(function () {
+  'use strict';
+
+  var VERSION = '0.1.0';
+  var WEB = 'https://cronografia.github.io/';
+
+  /* ======================================================================
+   * Textos de la interfaz del visor, en los cinco idiomas.
+   * El visor habla el idioma del contenido (campo «idioma» de los datos),
+   * para que fechas, botones y texto no se mezclen (ADR 4).
+   * ==================================================================== */
+  var TEXTOS = {
+    es: {
+      locale: 'es-ES', eje: 'Eje', presentacion: 'Presentación', lista: 'Lista',
+      verTodo: 'Ver toda la línea', acercar: 'Acercar', alejar: 'Alejar',
+      cerrar: 'Cerrar', anterior: 'Anterior', siguiente: 'Siguiente', empezar: 'Empezar',
+      portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', informacion: 'Información y créditos',
+      autoria: 'Autoría', licencia: 'Licencia', creditosImagenes: 'Imágenes',
+      temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
+      hechos: function (n) { return n === 1 ? '1 hecho' : n + ' hechos'; },
+      aprox: function (t) { return 'hacia ' + t; },
+      aC: function (n) { return n + ' a. C.'; },
+      haceAnios: function (n) { return 'hace ' + n + ' años'; },
+      haceMillones: function (n) { return 'hace ' + n + ' millones de años'; },
+      hoy: 'hoy', unidadMa: 'Ma: millones de años · ka: miles de años',
+      ocultoPulsa: function (t) { return t + ' (pulsa para acercar)'; },
+      abrirHecho: 'Ver el hecho', ejeAyuda: 'Línea de tiempo. Arrastra para moverte; rueda o pellizco para acercar.',
+      hechoCon: 'Hecho con', programaDe: 'programa de',
+      avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
+      codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
+      datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
+      carriles: 'Temas', imagen: 'Imagen'
+    },
+    ca: {
+      locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
+      verTodo: 'Veure tota la línia', acercar: 'Apropar', alejar: 'Allunyar',
+      cerrar: 'Tancar', anterior: 'Anterior', siguiente: 'Següent', empezar: 'Començar',
+      portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', informacion: 'Informació i crèdits',
+      autoria: 'Autoria', licencia: 'Llicència', creditosImagenes: 'Imatges',
+      temaOscuro: 'Canviar a tema fosc', temaClaro: 'Canviar a tema clar',
+      hechos: function (n) { return n === 1 ? '1 fet' : n + ' fets'; },
+      aprox: function (t) { return 'cap a ' + t; },
+      aC: function (n) { return n + ' aC'; },
+      haceAnios: function (n) { return 'fa ' + n + ' anys'; },
+      haceMillones: function (n) { return 'fa ' + n + ' milions d\u2019anys'; },
+      hoy: 'avui', unidadMa: 'Ma: milions d\u2019anys · ka: milers d\u2019anys',
+      ocultoPulsa: function (t) { return t + ' (prem per apropar)'; },
+      abrirHecho: 'Veure el fet', ejeAyuda: 'Línia de temps. Arrossega per moure\u2019t; roda o pessic per apropar.',
+      hechoCon: 'Fet amb', programaDe: 'programa de',
+      avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
+      codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
+      datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
+      carriles: 'Temes', imagen: 'Imatge'
+    },
+    gl: {
+      locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
+      verTodo: 'Ver toda a liña', acercar: 'Achegar', alejar: 'Afastar',
+      cerrar: 'Pechar', anterior: 'Anterior', siguiente: 'Seguinte', empezar: 'Comezar',
+      portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', informacion: 'Información e créditos',
+      autoria: 'Autoría', licencia: 'Licenza', creditosImagenes: 'Imaxes',
+      temaOscuro: 'Cambiar a tema escuro', temaClaro: 'Cambiar a tema claro',
+      hechos: function (n) { return n === 1 ? '1 feito' : n + ' feitos'; },
+      aprox: function (t) { return 'cara a ' + t; },
+      aC: function (n) { return n + ' a. C.'; },
+      haceAnios: function (n) { return 'hai ' + n + ' anos'; },
+      haceMillones: function (n) { return 'hai ' + n + ' millóns de anos'; },
+      hoy: 'hoxe', unidadMa: 'Ma: millóns de anos · ka: miles de anos',
+      ocultoPulsa: function (t) { return t + ' (preme para achegar)'; },
+      abrirHecho: 'Ver o feito', ejeAyuda: 'Liña do tempo. Arrastra para moverte; roda ou belisco para achegar.',
+      hechoCon: 'Feito con', programaDe: 'programa de',
+      avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
+      codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
+      datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
+      carriles: 'Temas', imagen: 'Imaxe'
+    },
+    eu: {
+      locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
+      verTodo: 'Lerro osoa ikusi', acercar: 'Hurbildu', alejar: 'Urrundu',
+      cerrar: 'Itxi', anterior: 'Aurrekoa', siguiente: 'Hurrengoa', empezar: 'Hasi',
+      portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', informacion: 'Informazioa eta kredituak',
+      autoria: 'Egilea', licencia: 'Lizentzia', creditosImagenes: 'Irudiak',
+      temaOscuro: 'Gai ilunera aldatu', temaClaro: 'Gai argira aldatu',
+      hechos: function (n) { return n + ' gertaera'; },
+      aprox: function (t) { return t + ' inguru'; },
+      aC: function (n) { return 'K.a. ' + n; },
+      haceAnios: function (n) { return 'duela ' + n + ' urte'; },
+      haceMillones: function (n) { return 'duela ' + n + ' milioi urte'; },
+      hoy: 'gaur', unidadMa: 'Ma: milioi urte · ka: mila urte',
+      ocultoPulsa: function (t) { return t + ' (sakatu hurbiltzeko)'; },
+      abrirHecho: 'Gertaera ikusi', ejeAyuda: 'Denbora-lerroa. Arrastatu mugitzeko; gurpila edo atximurra hurbiltzeko.',
+      hechoCon: 'Honekin egina:', programaDe: 'egilea:',
+      avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
+      codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
+      datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
+      carriles: 'Gaiak', imagen: 'Irudia'
+    },
+    en: {
+      locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
+      verTodo: 'See the whole timeline', acercar: 'Zoom in', alejar: 'Zoom out',
+      cerrar: 'Close', anterior: 'Previous', siguiente: 'Next', empezar: 'Start',
+      portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', informacion: 'About and credits',
+      autoria: 'Author', licencia: 'Licence', creditosImagenes: 'Images',
+      temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
+      hechos: function (n) { return n === 1 ? '1 event' : n + ' events'; },
+      aprox: function (t) { return 'c. ' + t; },
+      aC: function (n) { return n + ' BC'; },
+      haceAnios: function (n) { return n + ' years ago'; },
+      haceMillones: function (n) { return n + ' million years ago'; },
+      hoy: 'today', unidadMa: 'Ma: million years · ka: thousand years',
+      ocultoPulsa: function (t) { return t + ' (click to zoom in)'; },
+      abrirHecho: 'Open the event', ejeAyuda: 'Timeline. Drag to move; wheel or pinch to zoom.',
+      hechoCon: 'Made with', programaDe: 'a program by',
+      avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
+      codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
+      datosNoValidos: 'The timeline data could not be read.',
+      carriles: 'Topics', imagen: 'Image'
+    }
+  };
+
+  function textosPara(idioma) {
+    var base = String(idioma || '').toLowerCase().split('-')[0];
+    return TEXTOS[base] || TEXTOS.es;
+  }
+
+  /* ======================================================================
+   * Iconos (Lucide, licencia ISC: https://lucide.dev/license)
+   * ==================================================================== */
+  var ICONOS = {
+    eje: '<circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/>',
+    presentacion: '<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+    lista: '<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>',
+    acercar: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/>',
+    alejar: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/>',
+    verTodo: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
+    cerrar: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    anterior: '<path d="m15 18-6-6 6-6"/>',
+    siguiente: '<path d="m9 18 6-6-6-6"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    luna: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+    video: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    enlace: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+  };
+
+  function icono(nombre) {
+    return '<svg class="cg-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONOS[nombre] + '</svg>';
+  }
+
+  /* ======================================================================
+   * Utilidades
+   * ==================================================================== */
+  function crear(etiqueta, clase, texto) {
+    var el = document.createElement(etiqueta);
+    if (clase) el.className = clase;
+    if (texto != null) el.textContent = texto;
+    return el;
+  }
+
+  function escaparHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function urlSegura(url) {
+    var u = String(url || '').trim();
+    if (/^https?:\/\//i.test(u)) return u;
+    // Rutas relativas del paquete (media/…), sin subir de carpeta ni esquemas.
+    if (/^[\w\-./]+$/.test(u) && u.indexOf('..') === -1 && u.indexOf(':') === -1) return u;
+    return '';
+  }
+
+  /* Formato de texto mínimo: párrafos, **negrita**, *cursiva* y [enlaces](https://…). */
+  function textoAHtml(texto) {
+    var parrafos = String(texto || '').trim().split(/\n\s*\n/);
+    return parrafos.map(function (p) {
+      var h = escaparHtml(p.trim());
+      h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (m, t, u) {
+        return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>';
+      });
+      h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      h = h.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      h = h.replace(/\n/g, '<br>');
+      return '<p>' + h + '</p>';
+    }).join('');
+  }
+
+  function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  var movimientoReducido = typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ======================================================================
+   * Fechas
+   *
+   * Por dentro, cada instante es un número decimal de «años astronómicos»:
+   * el año 1 a. C. es el 0, el 2 a. C. el −1, y la fracción es la parte del
+   * año transcurrida (calendario gregoriano proléptico). En los datos se
+   * escriben como los historiadores: "-350" es el 350 a. C. (ADR 3).
+   * ==================================================================== */
+  function modulo(a, n) { return ((a % n) + n) % n; }
+  function esBisiesto(a) { return modulo(a, 4) === 0 && (modulo(a, 100) !== 0 || modulo(a, 400) === 0); }
+  function diasDelAnio(a) { return esBisiesto(a) ? 366 : 365; }
+  var DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  function diasDelMes(a, m) { return m === 2 && esBisiesto(a) ? 29 : DIAS_MES[m - 1]; }
+  function diaDelAnio(a, m, d) {
+    var n = d;
+    for (var i = 1; i < m; i++) n += diasDelMes(a, i);
+    return n;
+  }
+  function aDecimal(astro, mes, dia) {
+    return astro + (diaDelAnio(astro, mes || 1, dia || 1) - 1) / diasDelAnio(astro);
+  }
+  function deDecimal(t) {
+    var astro = Math.floor(t);
+    var d = Math.floor((t - astro) * diasDelAnio(astro) + 1e-6) + 1;
+    var mes = 1;
+    while (mes < 12 && d > diasDelMes(astro, mes)) { d -= diasDelMes(astro, mes); mes++; }
+    return { astro: astro, mes: mes, dia: Math.min(d, diasDelMes(astro, mes)) };
+  }
+
+  /* Lee "1859", "1859-11", "1859-11-24", "-350" o "-65000000". */
+  function leerFecha(valor) {
+    if (valor == null || valor === '') return null;
+    var m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2}))?)?\s*$/.exec(String(valor));
+    if (!m) return null;
+    var anio = parseInt(m[1], 10);
+    var mes = m[2] ? parseInt(m[2], 10) : null;
+    var dia = m[3] ? parseInt(m[3], 10) : null;
+    if (mes && (mes < 1 || mes > 12)) return null;
+    var astro = anio < 0 ? anio + 1 : anio;
+    if (dia && (dia < 1 || dia > diasDelMes(astro, mes))) return null;
+    var precision = dia ? 'dia' : (mes ? 'mes' : 'anio');
+    var inicio = aDecimal(astro, mes || 1, dia || 1);
+    var fin;
+    if (precision === 'dia') fin = inicio + 1 / diasDelAnio(astro);
+    else if (precision === 'mes') fin = mes === 12 ? astro + 1 : aDecimal(astro, mes + 1, 1);
+    else fin = astro + 1;
+    return { anio: anio, astro: astro, mes: mes, dia: dia, precision: precision, inicio: inicio, fin: fin };
+  }
+
+  function hoyDecimal() {
+    var h = new Date();
+    return aDecimal(h.getFullYear(), h.getMonth() + 1, h.getDate());
+  }
+
+  function numero(n, T, decimales) {
+    return n.toLocaleString(T.locale, { maximumFractionDigits: decimales == null ? 0 : decimales });
+  }
+
+  /* Cifra «redonda» para tiempos geológicos: 65, 3,2, 4500. */
+  function cifraGeologica(n, T) {
+    var dec = n >= 100 ? 0 : (n >= 10 ? 1 : 2);
+    return numero(n, T, dec);
+  }
+
+  function textoAnio(astro, T) {
+    if (astro >= 1) return String(astro);
+    var antes = 1 - astro;
+    if (antes >= 1e6) return T.haceMillones(cifraGeologica(antes / 1e6, T));
+    if (antes >= 1e4) return T.haceAnios(numero(antes, T));
+    return T.aC(antes);
+  }
+
+  function formateador(T, opciones) {
+    try {
+      return new Intl.DateTimeFormat(T.locale, Object.assign({ timeZone: 'UTC' }, opciones));
+    } catch (e) {
+      return new Intl.DateTimeFormat('es-ES', Object.assign({ timeZone: 'UTC' }, opciones));
+    }
+  }
+
+  function fechaUTC(astro, mes, dia) {
+    var d = new Date(Date.UTC(2000, mes - 1, dia));
+    d.setUTCFullYear(astro);
+    return d;
+  }
+
+  function textoFecha(f, T) {
+    if (!f) return '';
+    if (f.precision === 'anio' || f.astro < 1) return textoAnio(f.astro, T);
+    if (f.precision === 'mes') return formateador(T, { year: 'numeric', month: 'long' }).format(fechaUTC(f.astro, f.mes, 1));
+    return formateador(T, { year: 'numeric', month: 'long', day: 'numeric' }).format(fechaUTC(f.astro, f.mes, f.dia));
+  }
+
+  function textoFechasHecho(h, T) {
+    var a = textoFecha(h.fechaInicio, T);
+    var texto = a;
+    if (h.fechaFin) {
+      var b = textoFecha(h.fechaFin, T);
+      // «1831–1836»; si las dos son del mismo año y van con día, se deja completo igualmente.
+      texto = a + ' – ' + b;
+    }
+    return h.aprox ? T.aprox(texto) : texto;
+  }
+
+  /* Fecha para las tarjetas del eje: los periodos, solo con los años. */
+  function textoFechaCorta(h, T) {
+    var f = h.fechaInicio;
+    if (!h.fechaFin) {
+      var corta;
+      if (f.astro < 1 || f.precision === 'anio') corta = textoAnio(f.astro, T);
+      else if (f.precision === 'mes') corta = formateador(T, { year: 'numeric', month: 'short' }).format(fechaUTC(f.astro, f.mes, 1));
+      else corta = formateador(T, { year: 'numeric', month: 'short', day: 'numeric' }).format(fechaUTC(f.astro, f.mes, f.dia));
+      return h.aprox ? T.aprox(corta) : corta;
+    }
+    var a = textoAnio(h.fechaInicio.astro, T), b = textoAnio(h.fechaFin.astro, T);
+    var texto = a === b ? textoFecha(h.fechaInicio, T) : a + ' – ' + b;
+    return h.aprox ? T.aprox(texto) : texto;
+  }
+
+  /* ======================================================================
+   * Modelo: valida y prepara los datos para dibujarlos.
+   * ==================================================================== */
+  var PALETA = ['#3b82f6', '#e4572e', '#17a398', '#9b5de5', '#e09f1f', '#d81159', '#5c946e', '#8d6a9f'];
+
+  function preparar(datos, opciones) {
+    opciones = opciones || {};
+    var base = String(opciones.base || '');
+    if (!datos || typeof datos !== 'object' || !Array.isArray(datos.hechos)) {
+      throw new Error('datos');
+    }
+    var T = textosPara(datos.idioma);
+    var carriles = (Array.isArray(datos.carriles) ? datos.carriles : []).map(function (c, i) {
+      return {
+        id: String(c.id || ('carril-' + i)),
+        nombre: String(c.nombre || c.id || ''),
+        color: /^#[0-9a-f]{3,8}$/i.test(c.color || '') ? c.color : PALETA[i % PALETA.length]
+      };
+    });
+    var porId = {};
+    carriles.forEach(function (c) { porId[c.id] = c; });
+
+    var usados = {};
+    var hechos = [];
+    datos.hechos.forEach(function (h, i) {
+      var fi = leerFecha(h.inicio);
+      if (!fi) return; // un hecho sin fecha válida no se puede situar
+      var ff = leerFecha(h.fin);
+      if (ff && ff.fin <= fi.inicio) ff = null;
+      var carril = porId[h.carril];
+      if (!carril) {
+        if (!porId._general) {
+          porId._general = { id: '_general', nombre: '', color: PALETA[carriles.length % PALETA.length] };
+          carriles.push(porId._general);
+        }
+        carril = porId._general;
+      }
+      var id = String(h.id || '').trim() || ('hecho-' + (i + 1));
+      while (usados[id]) id += '-' + (i + 1);
+      usados[id] = true;
+      var imagen = null;
+      if (h.imagen && urlSegura(h.imagen.src)) {
+        imagen = {
+          src: /^https?:/i.test(h.imagen.src) ? urlSegura(h.imagen.src) : base + urlSegura(h.imagen.src),
+          alt: String(h.imagen.alt || ''),
+          autor: String(h.imagen.autor || ''),
+          licencia: String(h.imagen.licencia || ''),
+          fuente: urlSegura(h.imagen.fuente) && /^https?:/i.test(h.imagen.fuente) ? h.imagen.fuente : ''
+        };
+      }
+      hechos.push({
+        id: id,
+        titulo: String(h.titulo || ''),
+        texto: String(h.texto || ''),
+        fechaInicio: fi,
+        fechaFin: ff,
+        aprox: !!h.aprox,
+        // Instante que lo representa: el centro de su precisión (un año, un mes, un día).
+        t: ff ? fi.inicio : (fi.inicio + fi.fin) / 2,
+        t0: fi.inicio,
+        t1: ff ? ff.fin : fi.fin,
+        esPeriodo: !!ff,
+        carril: carril,
+        importancia: limitar(parseInt(h.importancia, 10) || 2, 1, 3),
+        imagen: imagen,
+        video: /^https?:\/\//i.test(h.video || '') ? h.video : '',
+        fuentes: (Array.isArray(h.fuentes) ? h.fuentes : []).filter(function (f) {
+          return f && /^https?:\/\//i.test(f.url || '');
+        }).map(function (f) { return { titulo: String(f.titulo || f.url), url: f.url }; })
+      });
+    });
+    hechos.sort(function (a, b) { return a.t0 - b.t0 || b.importancia - a.importancia; });
+    hechos.forEach(function (h, i) { h.orden = i; });
+
+    // Solo se muestran los carriles que tienen hechos.
+    carriles = carriles.filter(function (c) {
+      return hechos.some(function (h) { return h.carril === c; });
+    });
+
+    var hoy = hoyDecimal();
+    var eras = (Array.isArray(datos.eras) ? datos.eras : []).map(function (e, i) {
+      var a = leerFecha(e.inicio);
+      if (!a) return null;
+      var b = leerFecha(e.fin);
+      return {
+        id: String(e.id || ('era-' + i)),
+        nombre: String(e.nombre || ''),
+        t0: a.inicio,
+        t1: b ? b.inicio : hoy,
+        color: /^#[0-9a-f]{3,8}$/i.test(e.color || '') ? e.color : null,
+        indice: i
+      };
+    }).filter(function (e) { return e && e.t1 > e.t0; });
+
+    var tMin = Infinity, tMax = -Infinity;
+    hechos.forEach(function (h) { tMin = Math.min(tMin, h.t0); tMax = Math.max(tMax, h.t1); });
+    if (!isFinite(tMin)) { tMin = hoy - 10; tMax = hoy; }
+    if (tMax - tMin < 1) { tMin -= 0.5; tMax += 0.5; }
+
+    var vista = null;
+    if (datos.vistaInicial) {
+      var d = leerFecha(datos.vistaInicial.desde), h = leerFecha(datos.vistaInicial.hasta);
+      if (d && h && h.inicio > d.inicio) vista = { t0: d.inicio, t1: h.inicio };
+    }
+
+    return {
+      T: T,
+      idioma: String(datos.idioma || 'es'),
+      titulo: String(datos.titulo || ''),
+      descripcion: String(datos.descripcion || ''),
+      autoria: String(datos.autoria || ''),
+      licencia: String(datos.licencia || ''),
+      carriles: carriles,
+      eras: eras,
+      hechos: hechos,
+      tMin: tMin,
+      tMax: tMax,
+      vistaInicial: vista,
+      porId: hechos.reduce(function (m, h) { m[h.id] = h; return m; }, {})
+    };
+  }
+
+  /* ======================================================================
+   * Escala de tiempo: marcas «redondas» para el intervalo visible.
+   * ==================================================================== */
+  function pasoRedondo(min) {
+    var p = Math.pow(10, Math.floor(Math.log10(min)));
+    var m = min / p;
+    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+  }
+
+  function marcasEscala(t0, t1, aniosPorPx, T) {
+    var minimo = aniosPorPx * 90; // separación mínima entre etiquetas, en años
+    var marcas = [];
+    var hoy = hoyDecimal();
+    var limite = 400; // seguridad
+    var t, i;
+
+    if (t0 < -100000) {
+      // Tiempo profundo: se rotula la antigüedad (hace X Ma / ka).
+      var paso = pasoRedondo(minimo);
+      var edad0 = hoy - t1, edad1 = hoy - t0;
+      var e = Math.ceil(edad0 / paso) * paso;
+      for (i = 0; e <= edad1 && i < limite; e += paso, i++) {
+        var et;
+        if (e === 0) et = T.hoy;
+        else if (paso >= 1e5 || e >= 1e6) et = cifraGeologica(e / 1e6, T) + ' Ma';
+        else et = cifraGeologica(e / 1e3, T) + ' ka';
+        marcas.push({ t: hoy - e, texto: et, profundo: true });
+      }
+      return marcas;
+    }
+
+    if (minimo >= 1) {
+      var pasoA = pasoRedondo(minimo);
+      // Se recorre en años históricos para que las marcas antes de Cristo
+      // caigan en cifras redondas (100 a. C., no 101 a. C.).
+      var hInicio = t0 < 1 ? -(1 - Math.floor(t0)) : Math.floor(t0);
+      var k = Math.floor(hInicio / pasoA) * pasoA;
+      for (i = 0; i < limite; k += pasoA, i++) {
+        if (k === 0) continue;
+        var astro = k < 0 ? k + 1 : k;
+        if (astro > t1) break;
+        if (astro < t0) continue;
+        marcas.push({ t: astro, texto: textoAnio(astro, T) });
+      }
+      return marcas;
+    }
+
+    var fMes = formateador(T, { month: 'short' });
+    var fDia = formateador(T, { day: 'numeric', month: 'short' });
+    if (minimo >= 1 / 13) {
+      var pasoM = minimo <= 1 / 12 ? 1 : minimo <= 2 / 12 ? 2 : minimo <= 3 / 12 ? 3 : 6;
+      var d0 = deDecimal(t0);
+      var a = d0.astro, m = d0.mes;
+      for (i = 0; i < limite; i++) {
+        t = aDecimal(a, m, 1);
+        if (t > t1) break;
+        if (t >= t0 && (m - 1) % pasoM === 0) {
+          marcas.push({ t: t, texto: m === 1 ? textoAnio(a, T) : fMes.format(fechaUTC(a, m, 1)), fuerte: m === 1 });
+        }
+        m++; if (m > 12) { m = 1; a++; }
+      }
+      return marcas;
+    }
+
+    var pasoD = minimo <= 1 / 365 ? 1 : minimo <= 2 / 365 ? 2 : minimo <= 7 / 365 ? 7 : 14;
+    var dd = deDecimal(t0);
+    var ad = dd.astro, md = dd.mes, di = dd.dia;
+    for (i = 0; i < limite; i++) {
+      t = aDecimal(ad, md, di);
+      if (t > t1) break;
+      var vale = pasoD === 1 || (pasoD === 2 && di % 2 === 1) ||
+        (pasoD === 7 && (di === 1 || di === 8 || di === 15 || di === 22)) ||
+        (pasoD === 14 && (di === 1 || di === 15));
+      if (t >= t0 && vale) {
+        var esEnero = md === 1 && di === 1;
+        marcas.push({ t: t, texto: esEnero ? textoAnio(ad, T) : fDia.format(fechaUTC(ad, md, di)), fuerte: di === 1 });
+      }
+      di++;
+      if (di > diasDelMes(ad, md)) { di = 1; md++; if (md > 12) { md = 1; ad++; } }
+    }
+    return marcas;
+  }
+
+  /* ======================================================================
+   * Eje: la línea de tiempo con zoom y arrastre.
+   * Funciona en horizontal y en vertical (móvil en vertical); todo se calcula
+   * en «principal» (el eje del tiempo) y «transversal», y al final se
+   * convierte a izquierda/arriba.
+   * ==================================================================== */
+  function Eje(contenedor, modelo, opciones) {
+    this.modelo = modelo;
+    this.T = modelo.T;
+    this.op = opciones || {};
+    this.compacto = !!this.op.compacto;
+    this.seleccion = null;
+    this.t0 = modelo.tMin;
+    this.t1 = modelo.tMax;
+    this.ancho = 0;
+    this.alto = 0;
+    this.vertical = false;
+    this.cacheDisposicion = null;
+    this.punteros = {};
+    this.animacion = null;
+    this.construir(contenedor);
+  }
+
+  Eje.prototype.construir = function (contenedor) {
+    var self = this, T = this.T;
+    var raiz = this.raiz = crear('div', 'cg-eje' + (this.compacto ? ' cg-eje-compacto' : ''));
+    raiz.tabIndex = 0;
+    raiz.setAttribute('role', 'region');
+    raiz.setAttribute('aria-label', T.ejeAyuda);
+    this.capaEras = crear('div', 'cg-capa cg-eras');
+    this.capaRejilla = crear('div', 'cg-capa cg-rejilla');
+    this.capaEscala = crear('div', 'cg-escala');
+    this.capaCarriles = crear('div', 'cg-capa cg-carriles');
+    this.capaPeriodos = crear('div', 'cg-capa cg-periodos');
+    this.capaOcultos = crear('div', 'cg-capa cg-ocultos');
+    this.capaHechos = crear('div', 'cg-capa cg-hechos');
+    raiz.appendChild(this.capaEras);
+    raiz.appendChild(this.capaRejilla);
+    raiz.appendChild(this.capaCarriles);
+    raiz.appendChild(this.capaPeriodos);
+    raiz.appendChild(this.capaOcultos);
+    raiz.appendChild(this.capaHechos);
+    raiz.appendChild(this.capaEscala);
+
+    // Una tarjeta por hecho, creada una vez; al moverse solo cambia su posición.
+    this.tarjetas = {};
+    this.barras = {};
+    this.marcasOcultas = {};
+    this.modelo.hechos.forEach(function (h) {
+      var b = crear('button', 'cg-hecho');
+      b.type = 'button';
+      b.dataset.id = h.id;
+      b.style.setProperty('--cg-color', h.carril.color);
+      var fecha = textoFechasHecho(h, T);
+      b.setAttribute('aria-label', fecha + ': ' + h.titulo);
+      b.title = fecha + ' · ' + h.titulo;
+      if (h.imagen && !self.compacto) {
+        var marco = crear('span', 'cg-hecho-img');
+        var img = document.createElement('img');
+        img.src = h.imagen.src;
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.draggable = false;
+        marco.appendChild(img);
+        b.appendChild(marco);
+        b.classList.add('cg-con-img');
+      }
+      var txt = crear('span', 'cg-hecho-txt');
+      if (!self.compacto) txt.appendChild(crear('span', 'cg-hecho-fecha', textoFechaCorta(h, T)));
+      txt.appendChild(crear('span', 'cg-hecho-titulo', h.titulo));
+      b.appendChild(txt);
+      b.addEventListener('click', function (ev) {
+        if (self.arrastrado) { ev.preventDefault(); return; }
+        if (self.op.alPulsar) self.op.alPulsar(h);
+      });
+      self.capaHechos.appendChild(b);
+      self.tarjetas[h.id] = b;
+
+      if (h.esPeriodo) {
+        var barra = crear('div', 'cg-periodo');
+        barra.style.setProperty('--cg-color', h.carril.color);
+        self.capaPeriodos.appendChild(barra);
+        self.barras[h.id] = barra;
+      }
+      var oculto = crear('button', 'cg-oculto');
+      oculto.type = 'button';
+      oculto.tabIndex = -1;
+      oculto.style.setProperty('--cg-color', h.carril.color);
+      oculto.title = T.ocultoPulsa(fecha + ' · ' + h.titulo);
+      oculto.setAttribute('aria-hidden', 'true');
+      oculto.addEventListener('click', function () {
+        if (self.arrastrado) return;
+        self.zoomEn(h.t, 1 / 4, true);
+      });
+      self.capaOcultos.appendChild(oculto);
+      self.marcasOcultas[h.id] = oculto;
+    });
+
+    // Eras: bandas de fondo con su nombre.
+    this.bandas = this.modelo.eras.map(function (e, i) {
+      var banda = crear('div', 'cg-era' + (i % 2 ? ' cg-era-impar' : ''));
+      if (e.color) banda.style.background = e.color;
+      var nombre = crear('span', 'cg-era-nombre', e.nombre);
+      banda.appendChild(nombre);
+      self.capaEras.appendChild(banda);
+      return { era: e, el: banda, nombre: nombre };
+    });
+
+    // Rótulos de los carriles.
+    this.rotulos = this.modelo.carriles.map(function (c) {
+      var r = crear('div', 'cg-carril');
+      var nombre = crear('span', 'cg-carril-nombre', c.nombre);
+      nombre.style.setProperty('--cg-color', c.color);
+      r.appendChild(nombre);
+      self.capaCarriles.appendChild(r);
+      return { carril: c, el: r, nombre: nombre };
+    });
+    this.leyenda = crear('div', 'cg-leyenda');
+    this.modelo.carriles.forEach(function (c) {
+      if (!c.nombre) return;
+      var chip = crear('span', 'cg-chip', c.nombre);
+      chip.style.setProperty('--cg-color', c.color);
+      self.leyenda.appendChild(chip);
+    });
+
+    this.notaUnidad = crear('div', 'cg-nota-unidad', T.unidadMa);
+    raiz.appendChild(this.notaUnidad);
+
+    if (!this.compacto) {
+      var mandos = crear('div', 'cg-mandos');
+      [['acercar', T.acercar, function () { self.zoomEn(self.centro(), 1 / 2, true); }],
+        ['alejar', T.alejar, function () { self.zoomEn(self.centro(), 2, true); }],
+        ['verTodo', T.verTodo, function () { self.verTodo(true); }]].forEach(function (d) {
+        var b = crear('button', 'cg-boton cg-boton-icono');
+        b.type = 'button';
+        b.innerHTML = icono(d[0]);
+        b.title = d[1];
+        b.setAttribute('aria-label', d[1]);
+        b.addEventListener('click', d[2]);
+        mandos.appendChild(b);
+      });
+      raiz.appendChild(mandos);
+    }
+
+    contenedor.appendChild(this.leyenda);
+    contenedor.appendChild(raiz);
+
+    if (!this.compacto) {
+      this.minimapa = new Minimapa(contenedor, this);
+    }
+
+    this.escucharEntrada();
+    this.observador = typeof ResizeObserver === 'function' ? new ResizeObserver(function () {
+      self.medir(); self.dibujar();
+    }) : null;
+    if (this.observador) this.observador.observe(raiz);
+    else window.addEventListener('resize', function () { self.medir(); self.dibujar(); });
+    this.medir();
+  };
+
+  Eje.prototype.medir = function () {
+    var r = this.raiz.getBoundingClientRect();
+    this.ancho = r.width;
+    this.alto = r.height;
+    var vertical = !this.compacto && r.width < 640 && r.height > r.width;
+    if (vertical !== this.vertical) {
+      this.vertical = vertical;
+      this.raiz.classList.toggle('cg-vertical', vertical);
+    }
+    this.cacheDisposicion = null;
+  };
+
+  /* Medidas según orientación. */
+  Eje.prototype.geometria = function () {
+    if (this.vertical) {
+      return { margenPrincipal: 0, inicioTransversal: 84, largo: this.alto, transversal: this.ancho - 84 - 6 };
+    }
+    var arriba = this.compacto ? 22 : 52;
+    var abajo = this.compacto ? 4 : 8;
+    return { margenPrincipal: 0, inicioTransversal: arriba, largo: this.ancho, transversal: this.alto - arriba - abajo };
+  };
+
+  Eje.prototype.escala = function () {
+    var g = this.geometria();
+    return g.largo / (this.t1 - this.t0);
+  };
+  Eje.prototype.pos = function (t) { return (t - this.t0) * this.escala(); };
+  Eje.prototype.tiempo = function (p) { return this.t0 + p / this.escala(); };
+  Eje.prototype.centro = function () { return (this.t0 + this.t1) / 2; };
+
+  Eje.prototype.limitesSpan = function () {
+    var g = this.geometria();
+    var minimo = Math.max(g.largo / (365 * 140), 1 / 365 * 3); // como mucho, unos 140 px por día
+    var total = this.modelo.tMax - this.modelo.tMin;
+    var maximo = Math.max(total * 3, 10);
+    return { min: minimo, max: maximo };
+  };
+
+  Eje.prototype.fijar = function (t0, t1) {
+    var lim = this.limitesSpan();
+    var span = limitar(t1 - t0, lim.min, lim.max);
+    var c = (t0 + t1) / 2;
+    var total = this.modelo.tMax - this.modelo.tMin;
+    var holgura = Math.max(span * 0.45, total * 0.05);
+    c = limitar(c, this.modelo.tMin - holgura, this.modelo.tMax + holgura);
+    var spanAnterior = this.t1 - this.t0;
+    this.t0 = c - span / 2;
+    this.t1 = c + span / 2;
+    if (Math.abs(span - spanAnterior) > 1e-9 * span) this.cacheDisposicion = null;
+    this.programarDibujo();
+    if (this.op.alCambiarVista) this.op.alCambiarVista(this.t0, this.t1);
+  };
+
+  Eje.prototype.zoomEn = function (t, factor, animar) {
+    var n0 = t - (t - this.t0) * factor;
+    var n1 = t + (this.t1 - t) * factor;
+    if (animar) this.animarA(n0, n1); else this.fijar(n0, n1);
+  };
+
+  Eje.prototype.encuadreTotal = function () {
+    var span = this.modelo.tMax - this.modelo.tMin;
+    var m = span * 0.04;
+    return [this.modelo.tMin - m, this.modelo.tMax + m + span * (this.compacto ? 0 : 0.06)];
+  };
+
+  Eje.prototype.verTodo = function (animar) {
+    var e = this.encuadreTotal();
+    if (animar) this.animarA(e[0], e[1]); else this.fijar(e[0], e[1]);
+  };
+
+  Eje.prototype.animarA = function (n0, n1, ms) {
+    var self = this;
+    if (this.animacion) cancelAnimationFrame(this.animacion);
+    if (movimientoReducido) { this.fijar(n0, n1); return; }
+    var a0 = this.t0, a1 = this.t1, dur = ms || 420, inicio = null;
+    // Se interpola en escala logarítmica del ancho para que el zoom se perciba uniforme.
+    var s0 = Math.log(a1 - a0), s1 = Math.log(n1 - n0);
+    var c0 = (a0 + a1) / 2, c1 = (n0 + n1) / 2;
+    function paso(ts) {
+      if (inicio === null) inicio = ts;
+      var k = Math.min(1, (ts - inicio) / dur);
+      var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      var span = Math.exp(s0 + (s1 - s0) * e);
+      var c = c0 + (c1 - c0) * e;
+      self.fijar(c - span / 2, c + span / 2);
+      if (k < 1) self.animacion = requestAnimationFrame(paso);
+      else self.animacion = null;
+    }
+    this.animacion = requestAnimationFrame(paso);
+  };
+
+  /* Lleva un hecho a la vista sin cambiar el zoom (o acercando si hace falta). */
+  Eje.prototype.mostrarHecho = function (h, opciones) {
+    var span = this.t1 - this.t0;
+    opciones = opciones || {};
+    var dentro = h.t0 > this.t0 + span * 0.08 && h.t < this.t1 - span * (opciones.margenDerecho || 0.3);
+    var oculto = this.cacheDisposicion && this.cacheDisposicion.ocultos[h.id];
+    if (dentro && !opciones.centrar && !oculto) return;
+    var c = h.esPeriodo ? Math.min(h.t0 + span * 0.3, (h.t0 + h.t1) / 2) : h.t;
+    var desplazamiento = opciones.desplazamiento || 0; // fracción del ancho
+    this.animarA(c - span / 2 + span * desplazamiento, c + span / 2 + span * desplazamiento);
+  };
+
+  Eje.prototype.seleccionar = function (id) {
+    if (this.seleccion && this.tarjetas[this.seleccion]) this.tarjetas[this.seleccion].classList.remove('cg-activo');
+    this.seleccion = id;
+    if (id && this.tarjetas[id]) this.tarjetas[id].classList.add('cg-activo');
+    this.cacheDisposicion = null;
+    this.programarDibujo();
+  };
+
+  Eje.prototype.programarDibujo = function () {
+    var self = this;
+    if (this.dibujoPendiente) return;
+    this.dibujoPendiente = requestAnimationFrame(function () {
+      self.dibujoPendiente = null;
+      self.dibujar();
+    });
+  };
+
+  /*
+   * Reparto de los hechos en filas (horizontal) o columnas (vertical).
+   * Se coloca primero lo más importante; lo que no cabe queda oculto y se
+   * marca con un punto que acerca al pulsarlo. El reparto depende solo del
+   * zoom, no del desplazamiento, para que nada salte mientras se arrastra.
+   */
+  Eje.prototype.disponer = function () {
+    var g = this.geometria();
+    var escala = this.escala();
+    var clave = escala.toPrecision(10) + '|' + this.ancho + '|' + this.alto + '|' + this.vertical + '|' + this.seleccion;
+    if (this.cacheDisposicion && this.cacheDisposicion.clave === clave) return this.cacheDisposicion;
+
+    var compacto = this.compacto;
+    var carriles = this.modelo.carriles;
+    var fila = this.vertical ? 0 : (compacto ? 32 : 66);
+    var largoTarjeta = this.vertical ? 84 : (compacto ? 150 : 220);
+    var separacion = this.vertical ? 6 : 10;
+
+    // ¿Caben los carriles por separado o se juntan en un solo grupo?
+    var porGrupo = g.transversal / Math.max(1, carriles.length);
+    var minimoGrupo = this.vertical ? 150 : fila + (compacto ? 2 : 22);
+    var juntos = carriles.length <= 1 || porGrupo < minimoGrupo;
+    var grupos = juntos ? [{ carriles: carriles, desde: 0, tam: g.transversal }] :
+      carriles.map(function (c, i) { return { carriles: [c], desde: porGrupo * i, tam: porGrupo }; });
+
+    grupos.forEach(function (gr) {
+      var cabecera = (!juntos && !compacto && !this.vertical) ? 22 : (this.vertical && !juntos ? 26 : 0);
+      gr.cabecera = cabecera;
+      if (this.vertical) {
+        gr.huecos = Math.max(1, Math.floor((gr.tam - 4) / 140));
+        gr.tamHueco = (gr.tam - 4) / gr.huecos;
+      } else {
+        gr.huecos = Math.max(1, Math.floor((gr.tam - cabecera - 4) / fila));
+        gr.tamHueco = fila;
+      }
+      gr.ocupado = [];
+      for (var i = 0; i < gr.huecos; i++) gr.ocupado.push([]);
+    }, this);
+
+    function grupoDe(h) {
+      if (juntos) return grupos[0];
+      for (var i = 0; i < grupos.length; i++) if (grupos[i].carriles[0] === h.carril) return grupos[i];
+      return grupos[0];
+    }
+
+    var seleccion = this.seleccion;
+    var orden = this.modelo.hechos.slice().sort(function (a, b) {
+      if (a.id === seleccion) return -1;
+      if (b.id === seleccion) return 1;
+      return b.importancia - a.importancia || a.t0 - b.t0;
+    });
+
+    var colocados = {}, ocultos = {};
+    orden.forEach(function (h) {
+      var gr = grupoDe(h);
+      var ini = (h.esPeriodo ? h.t0 : h.t) * escala;
+      var finP = h.esPeriodo ? h.t1 * escala : ini;
+      var fin = Math.max(ini + largoTarjeta, finP) + separacion;
+      for (var i = 0; i < gr.huecos; i++) {
+        var libre = true, lista = gr.ocupado[i];
+        for (var j = 0; j < lista.length; j++) {
+          if (ini < lista[j][1] && fin > lista[j][0]) { libre = false; break; }
+        }
+        if (libre) {
+          lista.push([ini, fin]);
+          colocados[h.id] = { grupo: gr, hueco: i };
+          return;
+        }
+      }
+      ocultos[h.id] = { grupo: gr };
+    });
+
+    this.cacheDisposicion = {
+      clave: clave, grupos: grupos, juntos: juntos, colocados: colocados, ocultos: ocultos,
+      largoTarjeta: largoTarjeta, fila: fila
+    };
+    return this.cacheDisposicion;
+  };
+
+  /* Convierte (principal, transversal) en estilo de posición. */
+  Eje.prototype.situar = function (el, principal, transversal, largo, ancho) {
+    var x, y, w, h;
+    if (this.vertical) { y = principal; x = transversal; h = largo; w = ancho; }
+    else { x = principal; y = transversal; w = largo; h = ancho; }
+    el.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+    if (w != null) el.style.width = Math.max(0, Math.round(w)) + 'px';
+    if (h != null) el.style.height = Math.max(0, Math.round(h)) + 'px';
+  };
+
+  Eje.prototype.dibujar = function () {
+    if (!this.ancho || !this.alto) return;
+    var self = this, g = this.geometria(), escala = this.escala();
+    var disp = this.disponer();
+    var desplaz = this.t0 * escala; // los repartos están en coordenadas absolutas
+    var largo = g.largo;
+    var it = g.inicioTransversal;
+
+    // --- Escala y rejilla ---
+    var marcas = marcasEscala(this.t0, this.t1, 1 / escala, this.T);
+    this.capaEscala.textContent = '';
+    this.capaRejilla.textContent = '';
+    var hayProfundo = false;
+    marcas.forEach(function (m) {
+      var p = (m.t - self.t0) * escala;
+      if (self.vertical && p < 10) return;
+      var et = crear('span', 'cg-marca' + (m.fuerte ? ' cg-marca-fuerte' : ''), m.texto);
+      var linea = crear('span', 'cg-linea' + (m.fuerte ? ' cg-linea-fuerte' : ''));
+      if (self.vertical) {
+        et.style.transform = 'translateY(' + Math.round(p) + 'px)';
+        linea.style.transform = 'translateY(' + Math.round(p) + 'px)';
+      } else {
+        et.style.transform = 'translateX(' + Math.round(p) + 'px)';
+        linea.style.transform = 'translateX(' + Math.round(p) + 'px)';
+      }
+      if (m.profundo) hayProfundo = true;
+      self.capaEscala.appendChild(et);
+      self.capaRejilla.appendChild(linea);
+    });
+    this.notaUnidad.hidden = !hayProfundo || this.compacto;
+
+    // --- Eras ---
+    this.bandas.forEach(function (b) {
+      var a = (b.era.t0 - self.t0) * escala, z = (b.era.t1 - self.t0) * escala;
+      if (z < 0 || a > largo) { b.el.style.display = 'none'; return; }
+      b.el.style.display = '';
+      var ia = Math.max(a, -2), iz = Math.min(z, largo + 2);
+      if (self.vertical) {
+        b.el.style.transform = 'translateY(' + Math.round(ia) + 'px)';
+        b.el.style.height = Math.round(iz - ia) + 'px';
+        b.el.style.width = '';
+      } else {
+        b.el.style.transform = 'translateX(' + Math.round(ia) + 'px)';
+        b.el.style.width = Math.round(iz - ia) + 'px';
+        b.el.style.height = '';
+      }
+      b.nombre.hidden = (iz - ia) < 60 || self.compacto && (iz - ia) < 90;
+    });
+
+    // --- Carriles ---
+    var leyendaVisible = disp.juntos && this.modelo.carriles.length > 1 && !this.compacto;
+    if (this.leyenda.hidden === leyendaVisible) this.leyenda.hidden = !leyendaVisible; // cambia el alto: lo vuelve a medir el observador
+    this.rotulos.forEach(function (r, i) {
+      var gr = disp.juntos ? null : disp.grupos[i];
+      if (!gr) { r.el.style.display = 'none'; return; }
+      r.el.style.display = '';
+      if (self.vertical) {
+        r.el.style.transform = 'translateX(' + Math.round(it + gr.desde) + 'px)';
+        r.el.style.width = Math.round(gr.tam) + 'px';
+        r.el.style.height = '';
+      } else {
+        r.el.style.transform = 'translateY(' + Math.round(it + gr.desde) + 'px)';
+        r.el.style.height = Math.round(gr.tam) + 'px';
+        r.el.style.width = '';
+      }
+      r.nombre.hidden = self.compacto;
+    });
+
+    // --- Hechos ---
+    var margen = 300;
+    this.modelo.hechos.forEach(function (h) {
+      var tarjeta = self.tarjetas[h.id];
+      var barra = self.barras[h.id];
+      var oculto = self.marcasOcultas[h.id];
+      var c = disp.colocados[h.id];
+      var ini = (h.esPeriodo ? h.t0 : h.t) * escala - desplaz;
+      if (c) {
+        oculto.style.display = 'none';
+        var gr = c.grupo;
+        var trans = it + gr.desde + gr.cabecera + c.hueco * gr.tamHueco;
+        var fueraDeVista = ini > largo + margen || ini + disp.largoTarjeta < -margen;
+        var finP = h.esPeriodo ? h.t1 * escala - desplaz : ini;
+        if (fueraDeVista && (!h.esPeriodo || finP < -margen)) {
+          tarjeta.style.display = 'none';
+          if (barra) barra.style.display = 'none';
+          return;
+        }
+        tarjeta.style.display = '';
+        if (self.vertical) {
+          self.situar(tarjeta, ini, trans + 2, disp.largoTarjeta - 6, gr.tamHueco - 6);
+        } else {
+          self.situar(tarjeta, ini, trans + 2, disp.largoTarjeta, gr.tamHueco - (self.compacto ? 4 : 10));
+        }
+        if (barra) {
+          barra.style.display = '';
+          var desde = Math.max(ini, -10), hasta = Math.min(finP, largo + 10);
+          if (self.vertical) {
+            self.situar(barra, desde, trans, hasta - desde, null);
+            barra.style.width = '';
+          } else {
+            self.situar(barra, desde, trans + gr.tamHueco - (self.compacto ? 3 : 8), hasta - desde, null);
+            barra.style.height = '';
+          }
+        }
+      } else {
+        tarjeta.style.display = 'none';
+        if (barra) barra.style.display = 'none';
+        var o = disp.ocultos[h.id];
+        var p = h.t * escala - desplaz;
+        if (!o || p < -10 || p > largo + 10) { oculto.style.display = 'none'; return; }
+        oculto.style.display = '';
+        var grO = o.grupo;
+        var base = self.vertical ? it + grO.desde + 2 : it + grO.desde + grO.tam - 9;
+        self.situar(oculto, p - 4, base, null, null);
+      }
+    });
+
+    if (this.minimapa) this.minimapa.dibujar();
+  };
+
+  Eje.prototype.escucharEntrada = function () {
+    var self = this, raiz = this.raiz;
+
+    function principalDe(ev) {
+      var r = raiz.getBoundingClientRect();
+      return self.vertical ? ev.clientY - r.top : ev.clientX - r.left;
+    }
+
+    raiz.addEventListener('wheel', function (ev) {
+      ev.preventDefault();
+      if (self.animacion) { cancelAnimationFrame(self.animacion); self.animacion = null; }
+      var dx = ev.deltaX, dy = ev.deltaY;
+      if (ev.deltaMode === 1) { dx *= 16; dy *= 16; }
+      var zoom = self.vertical ? ev.ctrlKey : (ev.ctrlKey || (!ev.shiftKey && Math.abs(dy) >= Math.abs(dx)));
+      if (zoom) {
+        var t = self.tiempo(principalDe(ev));
+        var factor = Math.exp(limitar(dy, -120, 120) * 0.0022);
+        self.zoomEn(t, factor, false);
+      } else {
+        var d = self.vertical ? dy : (ev.shiftKey && !dx ? dy : dx);
+        var e = self.escala();
+        self.fijar(self.t0 + d / e, self.t1 + d / e);
+      }
+    }, { passive: false });
+
+    raiz.addEventListener('pointerdown', function (ev) {
+      if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+      if (ev.target.closest('.cg-mandos')) return;
+      if (self.animacion) { cancelAnimationFrame(self.animacion); self.animacion = null; }
+      self.punteros[ev.pointerId] = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY };
+      self.arrastrado = false;
+      self.pellizco = null;
+    });
+
+    raiz.addEventListener('pointermove', function (ev) {
+      var p = self.punteros[ev.pointerId];
+      if (!p) return;
+      var ids = Object.keys(self.punteros);
+      if (ids.length === 1) {
+        var dx = ev.clientX - p.x, dy = ev.clientY - p.y;
+        if (!self.arrastrado && Math.hypot(ev.clientX - p.x0, ev.clientY - p.y0) > 6) {
+          self.arrastrado = true;
+          try { raiz.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+          raiz.classList.add('cg-arrastrando');
+        }
+        if (self.arrastrado) {
+          var d = self.vertical ? dy : dx;
+          var e = self.escala();
+          self.fijar(self.t0 - d / e, self.t1 - d / e);
+        }
+        p.x = ev.clientX; p.y = ev.clientY;
+      } else if (ids.length === 2) {
+        p.x = ev.clientX; p.y = ev.clientY;
+        var a = self.punteros[ids[0]], b = self.punteros[ids[1]];
+        var dist = Math.hypot(a.x - b.x, a.y - b.y);
+        var r = raiz.getBoundingClientRect();
+        var medio = self.vertical ? (a.y + b.y) / 2 - r.top : (a.x + b.x) / 2 - r.left;
+        if (self.pellizco) {
+          var factor = self.pellizco.dist / dist;
+          var t = self.tiempo(self.pellizco.medio);
+          // Zoom alrededor del punto medio anterior y desplazamiento según se mueve.
+          var n0 = t - (t - self.t0) * factor, n1 = t + (self.t1 - t) * factor;
+          var e2 = (self.geometria().largo) / (n1 - n0);
+          var corr = (medio - self.pellizco.medio) / e2;
+          self.fijar(n0 - corr, n1 - corr);
+        }
+        self.arrastrado = true;
+        self.pellizco = { dist: dist, medio: medio };
+      }
+    });
+
+    function soltar(ev) {
+      delete self.punteros[ev.pointerId];
+      if (Object.keys(self.punteros).length < 2) self.pellizco = null;
+      raiz.classList.remove('cg-arrastrando');
+      if (self.arrastrado) {
+        // El clic que sigue a un arrastre no debe abrir la tarjeta.
+        setTimeout(function () { self.arrastrado = false; }, 0);
+      }
+    }
+    raiz.addEventListener('pointerup', soltar);
+    raiz.addEventListener('pointercancel', soltar);
+
+    raiz.addEventListener('keydown', function (ev) {
+      var span = self.t1 - self.t0;
+      var paso = span * 0.15;
+      var k = ev.key;
+      if (k === 'ArrowLeft' || k === 'ArrowUp') { self.animarA(self.t0 - paso, self.t1 - paso, 200); }
+      else if (k === 'ArrowRight' || k === 'ArrowDown') { self.animarA(self.t0 + paso, self.t1 + paso, 200); }
+      else if (k === '+' || k === '=') { self.zoomEn(self.centro(), 0.6, true); }
+      else if (k === '-' || k === '_') { self.zoomEn(self.centro(), 1 / 0.6, true); }
+      else if (k === 'Home' || k === '0') { self.verTodo(true); }
+      else return;
+      ev.preventDefault();
+    });
+  };
+
+  /* ======================================================================
+   * Minimapa: toda la línea en una franja, con el trozo visible marcado.
+   * ==================================================================== */
+  function Minimapa(contenedor, eje) {
+    var self = this;
+    this.eje = eje;
+    var raiz = this.raiz = crear('div', 'cg-minimapa');
+    raiz.setAttribute('aria-hidden', 'true');
+    this.capa = crear('div', 'cg-minimapa-capa');
+    this.ventana = crear('div', 'cg-minimapa-ventana');
+    raiz.appendChild(this.capa);
+    raiz.appendChild(this.ventana);
+    contenedor.appendChild(raiz);
+    this.pintado = false;
+
+    var activo = false;
+    function mover(ev) {
+      var r = raiz.getBoundingClientRect();
+      var e = self.extension();
+      var t = e[0] + (ev.clientX - r.left) / r.width * (e[1] - e[0]);
+      var span = eje.t1 - eje.t0;
+      eje.fijar(t - span / 2, t + span / 2);
+    }
+    raiz.addEventListener('pointerdown', function (ev) {
+      activo = true;
+      try { raiz.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+      mover(ev);
+    });
+    raiz.addEventListener('pointermove', function (ev) { if (activo) mover(ev); });
+    raiz.addEventListener('pointerup', function () { activo = false; });
+    raiz.addEventListener('pointercancel', function () { activo = false; });
+  }
+
+  Minimapa.prototype.extension = function () {
+    var m = this.eje.modelo;
+    var span = m.tMax - m.tMin;
+    return [m.tMin - span * 0.02, m.tMax + span * 0.02];
+  };
+
+  Minimapa.prototype.pintar = function () {
+    var self = this, m = this.eje.modelo, e = this.extension();
+    var total = e[1] - e[0];
+    this.capa.textContent = '';
+    m.eras.forEach(function (era, i) {
+      var b = crear('span', 'cg-mini-era' + (i % 2 ? ' cg-era-impar' : ''));
+      b.style.left = ((era.t0 - e[0]) / total * 100) + '%';
+      b.style.width = ((Math.min(era.t1, e[1]) - era.t0) / total * 100) + '%';
+      if (era.color) b.style.background = era.color;
+      self.capa.appendChild(b);
+    });
+    var n = m.carriles.length || 1;
+    m.hechos.forEach(function (h) {
+      var punto = crear('span', 'cg-mini-hecho');
+      var i = Math.max(0, m.carriles.indexOf(h.carril));
+      punto.style.left = ((h.t0 - e[0]) / total * 100) + '%';
+      punto.style.top = (15 + (i + 0.5) / n * 70) + '%';
+      if (h.esPeriodo) punto.style.width = Math.max(0.4, (h.t1 - h.t0) / total * 100) + '%';
+      punto.style.setProperty('--cg-color', h.carril.color);
+      self.capa.appendChild(punto);
+    });
+    this.pintado = true;
+  };
+
+  Minimapa.prototype.dibujar = function () {
+    if (!this.pintado) this.pintar();
+    var e = this.extension(), total = e[1] - e[0];
+    this.raiz.hidden = this.eje.vertical;
+    var a = limitar((this.eje.t0 - e[0]) / total, 0, 1);
+    var b = limitar((this.eje.t1 - e[0]) / total, 0, 1);
+    this.ventana.style.left = (a * 100) + '%';
+    this.ventana.style.width = Math.max(0.6, (b - a) * 100) + '%';
+  };
+
+  /* ======================================================================
+   * Ficha de un hecho (la usan el panel lateral y la presentación).
+   * ==================================================================== */
+  function contenidoHecho(h, T, opciones) {
+    opciones = opciones || {};
+    var frag = document.createDocumentFragment();
+    if (h.imagen && !opciones.sinImagen) frag.appendChild(figuraImagen(h, T));
+    var cuerpo = crear('div', 'cg-ficha-cuerpo');
+    var meta = crear('p', 'cg-ficha-fecha', textoFechasHecho(h, T));
+    cuerpo.appendChild(meta);
+    var titulo = crear(opciones.nivel || 'h2', 'cg-ficha-titulo', h.titulo);
+    titulo.tabIndex = -1;
+    cuerpo.appendChild(titulo);
+    if (h.carril.nombre) {
+      var chip = crear('span', 'cg-chip', h.carril.nombre);
+      chip.style.setProperty('--cg-color', h.carril.color);
+      cuerpo.appendChild(chip);
+    }
+    var texto = crear('div', 'cg-ficha-texto');
+    texto.innerHTML = textoAHtml(h.texto);
+    cuerpo.appendChild(texto);
+    if (h.video) {
+      var v = crear('a', 'cg-enlace-video');
+      v.href = h.video; v.target = '_blank'; v.rel = 'noopener noreferrer';
+      v.innerHTML = icono('video') + '<span></span>';
+      v.lastChild.textContent = T.verVideo;
+      cuerpo.appendChild(v);
+    }
+    if (h.fuentes.length) {
+      var f = crear('div', 'cg-fuentes');
+      f.appendChild(crear('p', 'cg-fuentes-titulo', T.fuentes));
+      var ul = crear('ul');
+      h.fuentes.forEach(function (fu) {
+        var li = crear('li');
+        var a = crear('a', null, fu.titulo);
+        a.href = fu.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      f.appendChild(ul);
+      cuerpo.appendChild(f);
+    }
+    frag.appendChild(cuerpo);
+    return frag;
+  }
+
+  function figuraImagen(h, T) {
+    var fig = crear('figure', 'cg-figura');
+    var img = document.createElement('img');
+    img.src = h.imagen.src;
+    img.alt = h.imagen.alt || h.titulo;
+    img.decoding = 'async';
+    fig.appendChild(img);
+    var partes = [h.imagen.autor, h.imagen.licencia].filter(Boolean);
+    if (partes.length || h.imagen.fuente) {
+      var pie = crear('figcaption', 'cg-credito');
+      pie.textContent = partes.join(' · ');
+      if (h.imagen.fuente) {
+        if (partes.length) pie.appendChild(document.createTextNode(' · '));
+        var a = crear('a', null, /commons\.wikimedia\.org/.test(h.imagen.fuente) ? 'Wikimedia Commons' : T.imagen);
+        a.href = h.imagen.fuente; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        pie.appendChild(a);
+      }
+      fig.appendChild(pie);
+    }
+    return fig;
+  }
+
+  /* ======================================================================
+   * Aplicación del visor: cabecera, vistas y paneles.
+   * ==================================================================== */
+  function Visor(elemento, datos, opciones) {
+    this.el = elemento;
+    try {
+      this.modelo = preparar(datos, opciones);
+    } catch (e) {
+      var T0 = textosPara(datos && datos.idioma);
+      elemento.textContent = '';
+      elemento.appendChild(crear('p', 'cg-error', T0.datosNoValidos));
+      return;
+    }
+    this.T = this.modelo.T;
+    this.vista = null;
+    this.seleccion = null;
+    this.indice = -1; // diapositiva actual (−1: portada)
+    this.construir();
+    this.leerEstado();
+  }
+
+  Visor.prototype.construir = function () {
+    var self = this, T = this.T, m = this.modelo;
+    var el = this.el;
+    el.textContent = '';
+    el.classList.add('cg-raiz');
+    el.setAttribute('lang', m.idioma);
+    this.aplicarTema(leerPreferencia('tema'));
+    if (m.titulo) document.title = m.titulo;
+
+    // Cabecera
+    var cab = crear('header', 'cg-cabecera');
+    var bloqueTitulo = crear('div', 'cg-titulo-bloque');
+    var h1 = crear('h1', 'cg-titulo', m.titulo);
+    bloqueTitulo.appendChild(h1);
+    cab.appendChild(bloqueTitulo);
+
+    var vistas = crear('div', 'cg-vistas');
+    vistas.setAttribute('role', 'tablist');
+    vistas.setAttribute('aria-label', T.eje + ' / ' + T.presentacion + ' / ' + T.lista);
+    this.botonesVista = {};
+    [['eje', T.eje], ['presentacion', T.presentacion], ['lista', T.lista]].forEach(function (d) {
+      var b = crear('button', 'cg-vista-boton');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.innerHTML = icono(d[0]) + '<span class="cg-vista-rotulo"></span>';
+      b.lastChild.textContent = d[1];
+      b.title = d[1];
+      b.addEventListener('click', function () { self.cambiarVista(d[0]); });
+      vistas.appendChild(b);
+      self.botonesVista[d[0]] = b;
+    });
+    cab.appendChild(vistas);
+
+    var acciones = crear('div', 'cg-acciones');
+    this.botonTema = crear('button', 'cg-boton cg-boton-icono');
+    this.botonTema.type = 'button';
+    this.botonTema.addEventListener('click', function () {
+      var oscuro = self.temaEfectivo() === 'oscuro';
+      self.aplicarTema(oscuro ? 'claro' : 'oscuro');
+      guardarPreferencia('tema', oscuro ? 'claro' : 'oscuro');
+    });
+    acciones.appendChild(this.botonTema);
+    var info = crear('button', 'cg-boton cg-boton-icono');
+    info.type = 'button';
+    info.innerHTML = icono('info');
+    info.title = T.informacion;
+    info.setAttribute('aria-label', T.informacion);
+    info.addEventListener('click', function () { self.abrirInformacion(); });
+    acciones.appendChild(info);
+    cab.appendChild(acciones);
+    el.appendChild(cab);
+    this.actualizarBotonTema();
+
+    // Cuerpo
+    this.cuerpo = crear('main', 'cg-cuerpo');
+    el.appendChild(this.cuerpo);
+
+    // Panel lateral (ficha o información)
+    this.panel = crear('aside', 'cg-panel');
+    this.panel.hidden = true;
+    this.panel.setAttribute('aria-live', 'polite');
+    var barraPanel = crear('div', 'cg-panel-barra');
+    this.panelAnterior = this.botonIcono('anterior', T.anterior, function () { self.pasoFicha(-1); });
+    this.panelSiguiente = this.botonIcono('siguiente', T.siguiente, function () { self.pasoFicha(1); });
+    var cerrar = this.botonIcono('cerrar', T.cerrar, function () { self.cerrarPanel(); });
+    barraPanel.appendChild(this.panelAnterior);
+    barraPanel.appendChild(this.panelSiguiente);
+    barraPanel.appendChild(crear('span', 'cg-hueco'));
+    barraPanel.appendChild(cerrar);
+    this.panel.appendChild(barraPanel);
+    this.panelContenido = crear('div', 'cg-panel-contenido');
+    this.panel.appendChild(this.panelContenido);
+    el.appendChild(this.panel);
+
+    el.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !self.panel.hidden) { self.cerrarPanel(); ev.preventDefault(); }
+    });
+
+    if (!m.hechos.length) {
+      this.cuerpo.appendChild(crear('p', 'cg-vacio', T.datosVacios));
+    }
+
+    if (typeof window.matchMedia === 'function') {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+        self.actualizarBotonTema();
+      });
+    }
+    window.addEventListener('hashchange', function () {
+      if (self.escribiendoEstado) return;
+      self.leerEstado();
+    });
+  };
+
+  Visor.prototype.botonIcono = function (nombre, rotulo, accion) {
+    var b = crear('button', 'cg-boton cg-boton-icono');
+    b.type = 'button';
+    b.innerHTML = icono(nombre);
+    b.title = rotulo;
+    b.setAttribute('aria-label', rotulo);
+    b.addEventListener('click', accion);
+    return b;
+  };
+
+  /* --- Tema claro u oscuro: de serie, el del sistema --- */
+  Visor.prototype.temaEfectivo = function () {
+    var t = this.el.dataset.tema;
+    if (t === 'claro' || t === 'oscuro') return t;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+  };
+  Visor.prototype.aplicarTema = function (tema) {
+    if (tema === 'claro' || tema === 'oscuro') this.el.dataset.tema = tema;
+    else delete this.el.dataset.tema;
+    this.actualizarBotonTema();
+  };
+  Visor.prototype.actualizarBotonTema = function () {
+    if (!this.botonTema) return;
+    var oscuro = this.temaEfectivo() === 'oscuro';
+    var rotulo = oscuro ? this.T.temaClaro : this.T.temaOscuro;
+    this.botonTema.innerHTML = icono(oscuro ? 'sol' : 'luna');
+    this.botonTema.title = rotulo;
+    this.botonTema.setAttribute('aria-label', rotulo);
+  };
+
+  /* --- Estado en la dirección: vista, zona visible y hecho abierto --- */
+  Visor.prototype.leerEstado = function () {
+    var p = {};
+    String(location.hash || '').replace(/^#/, '').split('&').forEach(function (par) {
+      var i = par.indexOf('=');
+      if (i > 0) p[decodeURIComponent(par.slice(0, i))] = decodeURIComponent(par.slice(i + 1));
+    });
+    var vista = { eje: 1, presentacion: 1, lista: 1 }[p.vista] ? p.vista :
+      (leerPreferencia('vista') || 'eje');
+    if (!{ eje: 1, presentacion: 1, lista: 1 }[vista]) vista = 'eje';
+    var ver = null;
+    if (p.ver) {
+      var partes = p.ver.split(',').map(Number);
+      if (partes.length === 2 && isFinite(partes[0]) && isFinite(partes[1]) && partes[1] > partes[0]) ver = partes;
+    }
+    var hecho = p.h && this.modelo.porId[p.h] ? this.modelo.porId[p.h] : null;
+    this.cambiarVista(vista, { ver: ver, hecho: hecho, desdeEstado: true, resaltar: !!hecho });
+  };
+
+  Visor.prototype.escribirEstado = function () {
+    var partes = ['vista=' + this.vista];
+    if (this.eje && this.vista !== 'lista') {
+      partes.push('ver=' + this.eje.t0.toFixed(4) + ',' + this.eje.t1.toFixed(4));
+    }
+    if (this.seleccion) partes.push('h=' + encodeURIComponent(this.seleccion));
+    var hash = '#' + partes.join('&');
+    if (hash !== location.hash) {
+      this.escribiendoEstado = true;
+      try { history.replaceState(null, '', hash); } catch (e) { /* file:// en algunos navegadores */ }
+      var self = this;
+      setTimeout(function () { self.escribiendoEstado = false; }, 0);
+    }
+  };
+
+  Visor.prototype.programarEstado = function () {
+    var self = this;
+    clearTimeout(this.temporizadorEstado);
+    this.temporizadorEstado = setTimeout(function () { self.escribirEstado(); }, 350);
+  };
+
+  /* --- Vistas --- */
+  Visor.prototype.cambiarVista = function (vista, opciones) {
+    opciones = opciones || {};
+    var self = this, m = this.modelo;
+    Object.keys(this.botonesVista).forEach(function (k) {
+      var activo = k === vista;
+      self.botonesVista[k].classList.toggle('cg-activo', activo);
+      self.botonesVista[k].setAttribute('aria-selected', activo ? 'true' : 'false');
+    });
+    var verAnterior = this.eje ? [this.eje.t0, this.eje.t1] : null;
+    this.vista = vista;
+    guardarPreferencia('vista', vista);
+    this.cuerpo.textContent = '';
+    this.cuerpo.className = 'cg-cuerpo cg-cuerpo-' + vista;
+    this.eje = null;
+    if (!opciones.desdeEstado && vista !== 'eje') this.cerrarPanel(true);
+    if (!m.hechos.length) { this.cuerpo.appendChild(crear('p', 'cg-vacio', this.T.datosVacios)); return; }
+
+    var ver = opciones.ver || verAnterior;
+    if (vista === 'eje') this.montarEje(ver, opciones);
+    else if (vista === 'presentacion') this.montarPresentacion(ver, opciones);
+    else this.montarLista(opciones);
+    this.escribirEstado();
+  };
+
+  Visor.prototype.montarEje = function (ver, opciones) {
+    var self = this, m = this.modelo;
+    var caja = crear('div', 'cg-eje-caja');
+    this.cuerpo.appendChild(caja);
+    this.eje = new Eje(caja, m, {
+      alPulsar: function (h) { self.abrirFicha(h); },
+      alCambiarVista: function () { self.programarEstado(); }
+    });
+    if (ver) this.eje.fijar(ver[0], ver[1]);
+    else if (m.vistaInicial) this.eje.fijar(m.vistaInicial.t0, m.vistaInicial.t1);
+    else this.eje.verTodo(false);
+    if (opciones.hecho) {
+      this.abrirFicha(opciones.hecho, { sinMover: !!ver, resaltar: opciones.resaltar });
+    } else if (this.seleccion && !this.panel.hidden && m.porId[this.seleccion]) {
+      this.eje.seleccionar(this.seleccion);
+    }
+    this.eje.dibujar();
+  };
+
+  Visor.prototype.montarLista = function (opciones) {
+    var self = this, m = this.modelo, T = this.T;
+    var lista = crear('ol', 'cg-lista');
+    var eraActual = null;
+    m.hechos.forEach(function (h) {
+      var era = null;
+      m.eras.forEach(function (e) { if (h.t0 >= e.t0 && h.t0 < e.t1) era = e; });
+      if (era && era !== eraActual) {
+        eraActual = era;
+        var cab = crear('li', 'cg-lista-era');
+        cab.appendChild(crear('h2', null, era.nombre));
+        lista.appendChild(cab);
+      }
+      var li = crear('li', 'cg-lista-item');
+      var b = crear('button', 'cg-lista-boton');
+      b.type = 'button';
+      b.style.setProperty('--cg-color', h.carril.color);
+      b.dataset.id = h.id;
+      if (h.imagen) {
+        var img = document.createElement('img');
+        img.src = h.imagen.src; img.alt = ''; img.loading = 'lazy'; img.className = 'cg-lista-img';
+        b.appendChild(img);
+      }
+      var txt = crear('span', 'cg-lista-txt');
+      txt.appendChild(crear('span', 'cg-lista-fecha', textoFechasHecho(h, T)));
+      txt.appendChild(crear('span', 'cg-lista-titulo', h.titulo));
+      if (h.carril.nombre) txt.appendChild(crear('span', 'cg-lista-carril', h.carril.nombre));
+      b.appendChild(txt);
+      b.addEventListener('click', function () { self.abrirFicha(h); });
+      li.appendChild(b);
+      lista.appendChild(li);
+    });
+    this.cuerpo.appendChild(lista);
+    if (opciones.hecho) this.abrirFicha(opciones.hecho, { resaltar: opciones.resaltar });
+  };
+
+  /* --- Panel lateral con la ficha del hecho --- */
+  Visor.prototype.abrirFicha = function (h, opciones) {
+    opciones = opciones || {};
+    var self = this;
+    this.seleccion = h.id;
+    this.panel.hidden = false;
+    this.panel.classList.remove('cg-panel-info');
+    this.panelAnterior.hidden = false;
+    this.panelSiguiente.hidden = false;
+    this.panelAnterior.disabled = h.orden === 0;
+    this.panelSiguiente.disabled = h.orden === this.modelo.hechos.length - 1;
+    this.panelContenido.textContent = '';
+    this.panelContenido.appendChild(contenidoHecho(h, this.T));
+    this.panelContenido.scrollTop = 0;
+    this.el.classList.add('cg-con-panel');
+    if (this.eje) {
+      this.eje.seleccionar(h.id);
+      if (!opciones.sinMover) {
+        var estrecho = this.el.clientWidth < 760;
+        // Con el panel abierto a la derecha, el hecho se lleva a la parte visible.
+        this.eje.mostrarHecho(h, estrecho ? { margenDerecho: 0.1 } : { margenDerecho: 0.45, desplazamiento: 0.18 });
+      }
+      if (opciones.resaltar) this.resaltar(this.eje.tarjetas[h.id]);
+    }
+    if (this.vista === 'lista') {
+      var b = this.cuerpo.querySelector('[data-id="' + cssEscape(h.id) + '"]');
+      if (b) {
+        this.cuerpo.querySelectorAll('.cg-lista-boton.cg-activo').forEach(function (x) { x.classList.remove('cg-activo'); });
+        b.classList.add('cg-activo');
+        if (opciones.resaltar) { b.scrollIntoView({ block: 'center' }); this.resaltar(b); }
+      }
+    }
+    if (!opciones.resaltar) {
+      var t = this.panelContenido.querySelector('.cg-ficha-titulo');
+      if (t && !opciones.sinFoco) setTimeout(function () { t.focus({ preventScroll: true }); }, 30);
+    }
+    this.escribirEstado();
+    void self;
+  };
+
+  Visor.prototype.pasoFicha = function (d) {
+    var h = this.modelo.porId[this.seleccion];
+    if (!h) return;
+    var otro = this.modelo.hechos[h.orden + d];
+    if (otro) this.abrirFicha(otro, { sinFoco: true });
+  };
+
+  Visor.prototype.cerrarPanel = function (silencioso) {
+    if (this.panel.hidden) return;
+    var id = this.seleccion;
+    this.panel.hidden = true;
+    this.el.classList.remove('cg-con-panel');
+    if (this.vista !== 'presentacion') this.seleccion = null;
+    if (this.eje && this.vista === 'eje') {
+      this.eje.seleccionar(null);
+      if (id && this.eje.tarjetas[id] && !silencioso) this.eje.tarjetas[id].focus({ preventScroll: true });
+    }
+    if (!silencioso) this.escribirEstado();
+  };
+
+  /* Efecto breve al llegar desde un enlace, cuando la página ya está quieta. */
+  Visor.prototype.resaltar = function (el) {
+    if (!el) return;
+    setTimeout(function () {
+      el.classList.remove('cg-resalte');
+      void el.offsetWidth;
+      el.classList.add('cg-resalte');
+      setTimeout(function () { el.classList.remove('cg-resalte'); }, 1800);
+    }, movimientoReducido ? 0 : 650);
+  };
+
+  /* --- Información y créditos --- */
+  Visor.prototype.abrirInformacion = function () {
+    var self = this, m = this.modelo, T = this.T;
+    this.panel.hidden = false;
+    this.panel.classList.add('cg-panel-info');
+    this.panelAnterior.hidden = true;
+    this.panelSiguiente.hidden = true;
+    this.el.classList.add('cg-con-panel');
+    var c = this.panelContenido;
+    c.textContent = '';
+    var cuerpo = crear('div', 'cg-ficha-cuerpo');
+    var t = crear('h2', 'cg-ficha-titulo', m.titulo);
+    t.tabIndex = -1;
+    cuerpo.appendChild(t);
+    if (m.descripcion) cuerpo.appendChild(crear('p', 'cg-info-descripcion', m.descripcion));
+    var dl = crear('dl', 'cg-info-datos');
+    function fila(nombre, valor) {
+      if (!valor) return;
+      dl.appendChild(crear('dt', null, nombre));
+      var dd = crear('dd');
+      if (valor.nodeType) dd.appendChild(valor); else dd.textContent = valor;
+      dl.appendChild(dd);
+    }
+    fila(T.autoria, m.autoria);
+    fila(T.licencia, enlaceLicencia(m.licencia));
+    fila(T.carriles, m.carriles.map(function (x) { return x.nombre; }).filter(Boolean).join(' · '));
+    var primero = m.hechos[0], ultimo = m.hechos[m.hechos.length - 1];
+    if (primero) fila('', T.hechos(m.hechos.length) + ' · ' + textoFecha(primero.fechaInicio, T) + ' – ' +
+      textoFecha(ultimo.fechaFin || ultimo.fechaInicio, T));
+    cuerpo.appendChild(dl);
+
+    var conImagen = m.hechos.filter(function (h) { return h.imagen; });
+    if (conImagen.length) {
+      cuerpo.appendChild(crear('h3', 'cg-info-subtitulo', T.creditosImagenes));
+      var ul = crear('ul', 'cg-info-creditos');
+      conImagen.forEach(function (h) {
+        var li = crear('li');
+        li.appendChild(crear('strong', null, h.titulo));
+        var partes = [h.imagen.autor, h.imagen.licencia].filter(Boolean).join(' · ');
+        if (partes) li.appendChild(document.createTextNode(': ' + partes));
+        if (h.imagen.fuente) {
+          li.appendChild(document.createTextNode(' · '));
+          var a = crear('a', null, /commons\.wikimedia/.test(h.imagen.fuente) ? 'Wikimedia Commons' : T.imagen);
+          a.href = h.imagen.fuente; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          li.appendChild(a);
+        }
+        ul.appendChild(li);
+      });
+      cuerpo.appendChild(ul);
+    }
+
+    var pie = crear('div', 'cg-info-pie');
+    var p1 = crear('p');
+    p1.appendChild(document.createTextNode(T.hechoCon + ' '));
+    var a1 = crear('a', null, 'Cronografía ' + VERSION);
+    a1.href = WEB; a1.target = '_blank'; a1.rel = 'noopener';
+    p1.appendChild(a1);
+    p1.appendChild(document.createTextNode(', ' + T.programaDe + ' '));
+    var a2 = crear('a', null, 'Juan José de Haro');
+    a2.href = 'https://bilateria.org'; a2.target = '_blank'; a2.rel = 'noopener';
+    p1.appendChild(a2);
+    p1.appendChild(document.createTextNode('. ' + T.codigo + ': AGPL-3.0. ' + T.iconos + ': Lucide (ISC).'));
+    pie.appendChild(p1);
+    pie.appendChild(crear('p', null, T.avisoIA));
+    cuerpo.appendChild(pie);
+    c.appendChild(cuerpo);
+    setTimeout(function () { t.focus({ preventScroll: true }); }, 30);
+    void self;
+  };
+
+  function enlaceLicencia(lic) {
+    if (!lic) return '';
+    var m = /^CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)$/i.exec(lic.trim());
+    if (m) {
+      var a = crear('a', null, lic);
+      a.href = 'https://creativecommons.org/licenses/' + m[1].toLowerCase() + '/' + m[2] + '/deed.es';
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+      return a;
+    }
+    if (/^CC0/i.test(lic)) {
+      var b = crear('a', null, lic);
+      b.href = 'https://creativecommons.org/publicdomain/zero/1.0/deed.es';
+      b.target = '_blank'; b.rel = 'noopener noreferrer';
+      return b;
+    }
+    return lic;
+  }
+
+  /* ======================================================================
+   * Presentación: un hecho por pantalla y la tira del tiempo debajo.
+   * ==================================================================== */
+  Visor.prototype.montarPresentacion = function (ver, opciones) {
+    var self = this, m = this.modelo, T = this.T;
+    this.cerrarPanel(true);
+    var escena = crear('div', 'cg-escena');
+    this.botonAnterior = crear('button', 'cg-nav cg-nav-anterior');
+    this.botonSiguiente = crear('button', 'cg-nav cg-nav-siguiente');
+    [this.botonAnterior, this.botonSiguiente].forEach(function (b, i) {
+      b.type = 'button';
+      b.innerHTML = icono(i ? 'siguiente' : 'anterior') + '<span class="cg-nav-txt"><span class="cg-nav-fecha"></span><span class="cg-nav-titulo"></span></span>';
+      b.addEventListener('click', function () { self.irA(self.indice + (i ? 1 : -1)); });
+    });
+    this.diapo = crear('article', 'cg-diapo');
+    this.diapo.setAttribute('aria-live', 'polite');
+    escena.appendChild(this.botonAnterior);
+    escena.appendChild(this.diapo);
+    escena.appendChild(this.botonSiguiente);
+    this.cuerpo.appendChild(escena);
+
+    var tira = crear('div', 'cg-tira');
+    this.cuerpo.appendChild(tira);
+    this.eje = new Eje(tira, m, {
+      compacto: true,
+      alPulsar: function (h) { self.irA(h.orden); },
+      alCambiarVista: function () { self.programarEstado(); }
+    });
+
+    // Deslizar con el dedo para pasar.
+    var inicio = null;
+    escena.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'mouse') return;
+      inicio = { x: ev.clientX, y: ev.clientY };
+    });
+    escena.addEventListener('pointerup', function (ev) {
+      if (!inicio) return;
+      var dx = ev.clientX - inicio.x, dy = ev.clientY - inicio.y;
+      inicio = null;
+      if (Math.abs(dx) > 60 && Math.abs(dy) < Math.abs(dx) * 0.6) self.irA(self.indice + (dx < 0 ? 1 : -1));
+    });
+    escena.addEventListener('pointercancel', function () { inicio = null; });
+
+    this.cuerpo.tabIndex = -1;
+    this.cuerpo.addEventListener('keydown', function (ev) {
+      if (ev.target.closest && ev.target.closest('.cg-eje')) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'PageDown') { self.irA(self.indice + 1); ev.preventDefault(); }
+      if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') { self.irA(self.indice - 1); ev.preventDefault(); }
+    });
+
+    var span = m.vistaInicial ? m.vistaInicial.t1 - m.vistaInicial.t0 : (m.tMax - m.tMin) / 3;
+    if (ver) this.eje.fijar(ver[0], ver[1]);
+    else this.eje.fijar(m.tMin - span * 0.1, m.tMin + span * 0.9);
+    var indice = opciones.hecho ? opciones.hecho.orden : (this.seleccion && m.porId[this.seleccion] ? m.porId[this.seleccion].orden : -1);
+    this.irA(indice, { sinAnimar: true, sinMover: !!ver });
+    this.eje.dibujar();
+  };
+
+  Visor.prototype.irA = function (indice, opciones) {
+    opciones = opciones || {};
+    var m = this.modelo, T = this.T, self = this;
+    indice = limitar(indice, -1, m.hechos.length - 1);
+    var adelante = indice > this.indice;
+    this.indice = indice;
+    var h = m.hechos[indice] || null;
+    this.seleccion = h ? h.id : null;
+    var d = this.diapo;
+    d.textContent = '';
+    d.className = 'cg-diapo' + (h ? '' : ' cg-diapo-portada') + (h && h.imagen ? ' cg-con-img' : '');
+    if (!opciones.sinAnimar && !movimientoReducido) {
+      d.classList.add(adelante ? 'cg-entra-derecha' : 'cg-entra-izquierda');
+    }
+    if (h) {
+      d.style.setProperty('--cg-color', h.carril.color);
+      if (h.imagen) {
+        var medio = crear('div', 'cg-diapo-medio');
+        medio.appendChild(figuraImagen(h, T));
+        d.appendChild(medio);
+      }
+      var texto = crear('div', 'cg-diapo-texto');
+      texto.appendChild(contenidoHecho(h, T, { sinImagen: true }));
+      d.appendChild(texto);
+    } else {
+      var p = crear('div', 'cg-portada');
+      p.appendChild(crear('h2', 'cg-portada-titulo', m.titulo));
+      if (m.descripcion) p.appendChild(crear('p', 'cg-portada-descripcion', m.descripcion));
+      var primero = m.hechos[0], ultimo = m.hechos[m.hechos.length - 1];
+      p.appendChild(crear('p', 'cg-portada-meta', T.hechos(m.hechos.length) + ' · ' +
+        textoFecha(primero.fechaInicio, T) + ' – ' + textoFecha(ultimo.fechaFin || ultimo.fechaInicio, T)));
+      if (m.autoria) p.appendChild(crear('p', 'cg-portada-meta', m.autoria));
+      var empezar = crear('button', 'cg-boton cg-boton-principal', T.empezar);
+      empezar.type = 'button';
+      empezar.addEventListener('click', function () { self.irA(0); });
+      p.appendChild(empezar);
+      d.appendChild(p);
+    }
+    this.rotularNav(this.botonAnterior, m.hechos[indice - 1], indice - 1 === -1, indice <= -1);
+    this.rotularNav(this.botonSiguiente, m.hechos[indice + 1], false, indice >= m.hechos.length - 1);
+    if (this.eje) {
+      this.eje.seleccionar(h ? h.id : null);
+      if (h && !opciones.sinMover) this.eje.mostrarHecho(h, { centrar: true });
+    }
+    this.escribirEstado();
+  };
+
+  Visor.prototype.rotularNav = function (boton, h, esPortada, desactivado) {
+    var T = this.T;
+    boton.disabled = desactivado;
+    boton.querySelector('.cg-nav-fecha').textContent = h ? textoFechasHecho(h, T) : '';
+    boton.querySelector('.cg-nav-titulo').textContent = h ? h.titulo : (esPortada ? T.portada : '');
+    var rotulo = (boton.classList.contains('cg-nav-anterior') ? T.anterior : T.siguiente) +
+      (h ? ': ' + h.titulo : (esPortada ? ': ' + T.portada : ''));
+    boton.title = rotulo;
+    boton.setAttribute('aria-label', rotulo);
+  };
+
+  /* ======================================================================
+   * Preferencias del lector (tema y última vista), en su navegador.
+   * ==================================================================== */
+  function leerPreferencia(clave) {
+    try { return localStorage.getItem('cronografia-' + clave); } catch (e) { return null; }
+  }
+  function guardarPreferencia(clave, valor) {
+    try { localStorage.setItem('cronografia-' + clave, valor); } catch (e) { /* sin almacenamiento */ }
+  }
+  function cssEscape(s) {
+    return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&');
+  }
+
+  /* ======================================================================
+   * API pública
+   * ==================================================================== */
+  window.Cronografia = {
+    version: VERSION,
+    /* opciones.base: carpeta de la que cuelgan las imágenes relativas (media/…). */
+    montar: function (elemento, datos, opciones) { return new Visor(elemento, datos, opciones); },
+    // Para la aplicación y las pruebas:
+    _interno: {
+      leerFecha: leerFecha, textoFecha: textoFecha, textosPara: textosPara, preparar: preparar,
+      marcasEscala: marcasEscala, aDecimal: aDecimal, deDecimal: deDecimal, textoAHtml: textoAHtml
+    }
+  };
+})();
