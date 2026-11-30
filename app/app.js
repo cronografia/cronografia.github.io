@@ -753,11 +753,9 @@ class Editor {
   }
 
   fechaCorta(h, f) {
-    const Tv = I.textosPara(this.datos.idioma);
-    let t = I.textoFecha(f, Tv);
+    // El mismo texto que el visor («21 de julio de 1969, 2:56 – 5:11 (UTC)»).
     const ff = I.leerFecha(h.fin);
-    if (ff) t += ' – ' + I.textoFecha(ff, Tv);
-    return h.aprox ? Tv.aprox(t) : t;
+    return I.textoFechasHecho({ fechaInicio: f, fechaFin: ff && ff.fin > f.inicio ? ff : null, aprox: !!h.aprox }, I.textosPara(this.datos.idioma));
   }
 
   anadirHecho() {
@@ -796,7 +794,7 @@ class Editor {
     })));
 
     // Fecha, aproximada y periodo
-    f.append(campo(T.fecha, campoFecha(h.inicio, 'inicio-' + id, (v) => editar('inicio', (x) => { x.inicio = v; }))));
+    f.append(campo(T.fecha, campoFecha(h.inicio, 'inicio-' + id, (v) => editar('inicio', (x) => { x.inicio = v; })), T.ayudaFecha));
     const filaChecks = el('div', { clase: 'ap-fila' },
       casilla(T.aproximada, !!h.aprox, (v) => editar('aprox', (x) => { if (v) x.aprox = true; else delete x.aprox; })),
       casilla(T.esPeriodo, h.fin != null, (v) => editar('periodo', (x) => {
@@ -1262,12 +1260,17 @@ function aHex(v) {
 
 /*
  * Fecha como la escriben los historiadores (ADR 3), con controles que no
- * dejan escribirla mal: cantidad, «d. C. / a. C. / millones de años», mes y día.
+ * dejan escribirla mal: cantidad, «d. C. / a. C. / millones de años», mes,
+ * día, hora y huso. Cada parte aparece cuando se ha puesto la anterior, para no
+ * llenar la pantalla de lo que casi nunca hace falta.
  */
+const HUSOS = [-720, -660, -600, -540, -480, -420, -360, -300, -240, -210, -180, -120, -60, 0, 60, 120, 180, 210, 240,
+  270, 300, 330, 345, 360, 390, 420, 480, 540, 570, 600, 660, 720, 780, 840];
+
 function campoFecha(valor, clave, alCambiar) {
-  const m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2}))?)?\s*$/.exec(valor || '');
-  let anio = m ? parseInt(m[1], 10) : null;
-  let modo = anio == null || anio > 0 ? 'dc' : (anio <= -100000 ? 'ma' : 'ac');
+  const m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(.*))?)?)?\s*$/i.exec(valor || '');
+  const anio = m ? parseInt(m[1], 10) : null;
+  const modo = anio == null || anio > 0 ? 'dc' : (anio <= -100000 ? 'ma' : 'ac');
   const cantidad = anio == null ? '' : (modo === 'dc' ? anio : modo === 'ac' ? -anio : String(-anio / 1e6).replace('.', ','));
   const caja = el('div', { clase: 'ap-fecha' });
   const numero = el('input', { type: 'text', inputmode: 'decimal', value: cantidad, 'aria-label': T.anio, placeholder: T.anio, 'data-foco': clave + '-n', clase: 'ap-fecha-anio' });
@@ -1279,16 +1282,40 @@ function campoFecha(valor, clave, alCambiar) {
   MESES.forEach((n, i) => mes.append(el('option', { value: String(i + 1), texto: n, selected: m && +m[2] === i + 1 })));
   const dia = el('select', { 'aria-label': T.dia, 'data-foco': clave + '-d' }, el('option', { value: '', texto: T.sinDia }));
   for (let i = 1; i <= 31; i++) dia.append(el('option', { value: String(i), texto: String(i), selected: m && +m[3] === i }));
+  const textoHora = m && m[4] != null ? m[4].padStart(2, '0') + ':' + m[5] + (m[6] != null ? ':' + m[6] : '') : '';
+  const hora = el('input', { type: 'text', inputmode: 'numeric', value: textoHora, placeholder: T.horaOpcional, 'aria-label': T.hora, 'data-foco': clave + '-h', clase: 'ap-fecha-hora' });
+  const husoGuardado = m && m[4] != null ? I.leerHuso((m[7] || '').trim()) : null;
+  const huso = el('select', { 'aria-label': T.huso, title: T.ayudaHuso, 'data-foco': clave + '-u' });
+  const husoLocal = () => {
+    // El huso del ordenador en esa fecha (cambia con el horario de verano).
+    const y = parseInt(numero.value, 10) || 2000;
+    const d = new Date(y, (+mes.value || 1) - 1, +dia.value || 1, 12);
+    return -d.getTimezoneOffset();
+  };
+  const pintarHusos = (elegido) => {
+    huso.textContent = '';
+    const local = husoLocal();
+    huso.append(el('option', { value: 'sin', texto: T.sinHuso, selected: elegido === null }));
+    for (const h of HUSOS.concat(HUSOS.includes(local) ? [] : [local]).sort((a, b) => a - b)) {
+      huso.append(el('option', { value: String(h), texto: I.textoHuso(h) + (h === local ? ' · ' + T.tuZona : ''), selected: elegido === h }));
+    }
+  };
+  pintarHusos(husoGuardado == null && textoHora ? null : (husoGuardado == null ? husoLocal() : husoGuardado));
 
+  const horaValida = () => /^([01]?\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/.test(hora.value.trim());
   const ajustar = () => {
     const dc = era.value === 'dc';
     mes.hidden = !dc;
     dia.hidden = !dc || !mes.value;
+    hora.hidden = dia.hidden || !dia.value;
+    huso.hidden = hora.hidden || !horaValida();
   };
-  const emitir = () => {
+  const emitir = (ev) => {
+    if (ev && ev.target === hora && horaValida() && huso.dataset.tocado !== 'si' && !textoHora) pintarHusos(husoLocal());
     ajustar();
     const n = numero.value.trim().replace(',', '.');
     let texto = '';
+    let mal = false;
     if (n && !isNaN(+n) && +n > 0) {
       if (era.value === 'ma') texto = String(-Math.round(+n * 1e6));
       else if (era.value === 'ac') texto = String(-Math.round(+n));
@@ -1296,19 +1323,33 @@ function campoFecha(valor, clave, alCambiar) {
         texto = String(Math.round(+n));
         if (mes.value) {
           texto += '-' + mes.value.padStart(2, '0');
-          if (dia.value) texto += '-' + dia.value.padStart(2, '0');
+          if (dia.value) {
+            texto += '-' + dia.value.padStart(2, '0');
+            const h = hora.value.trim();
+            if (h && horaValida()) {
+              const [hh, mm, ss] = h.split(':');
+              texto += 'T' + hh.padStart(2, '0') + ':' + mm + (ss ? ':' + ss : '');
+              if (huso.value !== 'sin') {
+                const u = +huso.value;
+                const a = Math.abs(u);
+                texto += u === 0 ? 'Z' : (u > 0 ? '+' : '-') + String(Math.floor(a / 60)).padStart(2, '0') + ':' + String(a % 60).padStart(2, '0');
+              }
+            } else if (h) mal = true;
+          }
         }
       }
-    }
-    caja.classList.toggle('ap-fecha-mal', !!n && !texto);
+    } else if (n) mal = true;
+    caja.classList.toggle('ap-fecha-mal', mal);
     alCambiar(texto);
   };
   numero.addEventListener('input', emitir);
   era.addEventListener('change', emitir);
   mes.addEventListener('change', emitir);
   dia.addEventListener('change', emitir);
+  hora.addEventListener('input', emitir);
+  huso.addEventListener('change', (ev) => { huso.dataset.tocado = 'si'; emitir(ev); });
   ajustar();
-  caja.append(numero, era, mes, dia);
+  caja.append(numero, era, mes, dia, hora, huso);
   return caja;
 }
 

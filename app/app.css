@@ -294,3 +294,4 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ap-frase .ap-boton { align-self: flex-end; }
   .ap-pasos { padding-left: 36px; padding-right: 16px; }
 }
+.ap-fecha .ap-fecha-hora { flex: 0 1 150px; }

@@ -50,6 +50,28 @@ export function normalizarFecha(texto) {
   if (conAprox.test(t)) { aprox = true; t = t.replace(conAprox, '').trim(); }
   if (/\s+(inguru|aprox\.?)$/i.test(t)) { aprox = true; t = t.replace(/\s+(inguru|aprox\.?)$/i, '').trim(); }
 
+  // Con hora: 1969-07-20T20:17:40Z, 1969-07-20 20:17:40 UTC, 2004-03-11 07:37 +01:00, 20/07/1969 20:17
+  let h = /^(-?\d+)-(\d{1,2})-(\d{1,2})[T ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(.*)$/i.exec(t);
+  if (!h) {
+    const e = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{3,4})[ ,]+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(.*)$/i.exec(t);
+    if (e) h = [e[0], e[3], e[2], e[1], e[4], e[5], e[6], e[7]];
+  }
+  if (h) {
+    const zona = String(h[7] || '').trim().replace(/^\((.*)\)$/, '$1');
+    let sufijo = '';
+    if (/^(z|utc|gmt)$/i.test(zona)) sufijo = 'Z';
+    else {
+      const z = /^(?:utc|gmt)?\s*([+-−])(\d{1,2})(?::?(\d{2}))?$/i.exec(zona);
+      if (z) sufijo = (z[1] === '+' ? '+' : '-') + z[2].padStart(2, '0') + ':' + (z[3] || '00');
+      else if (zona) return null;
+    }
+    if (+h[4] > 23 || +h[5] > 59 || (h[6] && +h[6] > 59)) return null;
+    return {
+      valor: h[1] + '-' + h[2].padStart(2, '0') + '-' + h[3].padStart(2, '0') + 'T' + h[4].padStart(2, '0') + ':' + h[5] + (h[6] ? ':' + h[6] : '') + sufijo,
+      aprox
+    };
+  }
+
   // Formato propio: 1859, 1859-11, 1859-11-24, -350, -65000000
   let m = /^(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2}))?)?$/.exec(t.replace(/[\s.](?=\d{3}\b)/g, ''));
   if (m) {

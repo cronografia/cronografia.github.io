@@ -40,7 +40,11 @@ Pendiente para el paso 3: un `estilo.css` editable dentro del paquete.
   formato (`docs/formato.md`). Si el formato cambia, sube `version` y
   documenta la conversión.
 - **Fechas:** ver ADR 3. En los datos, años históricos (`-350` = 350 a. C.);
-  por dentro, años astronómicos decimales. No hay horas.
+  por dentro, años astronómicos decimales. Horas opcionales con su huso
+  (`1969-07-20T20:17:40Z`, `2004-03-11T07:37+01:00`): en UTC por dentro y
+  mostradas con la hora del lugar y su huso. Si cambia el formato de fechas,
+  cambian a la vez `visor.js` (`leerFecha`), `app/importar.js`
+  (`normalizarFecha`), el campo de fecha del editor y `/ia`.
 - **Cinco idiomas** (es, ca, gl, eu, en) en todo lo que ve el lector. Los
   textos del visor están en `TEXTOS`, en `visor.js`.
 - **Estilos por variables:** todo color y medida del visor es una variable

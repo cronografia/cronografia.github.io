@@ -33,7 +33,7 @@
       aC: function (n) { return n + ' a. C.'; },
       haceAnios: function (n) { return 'hace ' + n + ' años'; },
       haceMillones: function (n) { return 'hace ' + n + ' millones de años'; },
-      hoy: 'hoy', unidadMa: 'Ma: millones de años · ka: miles de años',
+      horaEje: function (h) { return 'Horas en ' + h; }, hoy: 'hoy', unidadMa: 'Ma: millones de años · ka: miles de años',
       ocultoPulsa: function (t) { return t + ' (pulsa para acercar)'; },
       abrirHecho: 'Ver el hecho', ejeAyuda: 'Línea de tiempo. Arrastra para moverte; rueda o pellizco para acercar.',
       hechoCon: 'Hecho con', programaDe: 'programa de',
@@ -54,7 +54,7 @@
       aC: function (n) { return n + ' aC'; },
       haceAnios: function (n) { return 'fa ' + n + ' anys'; },
       haceMillones: function (n) { return 'fa ' + n + ' milions d\u2019anys'; },
-      hoy: 'avui', unidadMa: 'Ma: milions d\u2019anys · ka: milers d\u2019anys',
+      horaEje: function (h) { return 'Hores en ' + h; }, hoy: 'avui', unidadMa: 'Ma: milions d\u2019anys · ka: milers d\u2019anys',
       ocultoPulsa: function (t) { return t + ' (prem per apropar)'; },
       abrirHecho: 'Veure el fet', ejeAyuda: 'Línia de temps. Arrossega per moure\u2019t; roda o pessic per apropar.',
       hechoCon: 'Fet amb', programaDe: 'programa de',
@@ -75,7 +75,7 @@
       aC: function (n) { return n + ' a. C.'; },
       haceAnios: function (n) { return 'hai ' + n + ' anos'; },
       haceMillones: function (n) { return 'hai ' + n + ' millóns de anos'; },
-      hoy: 'hoxe', unidadMa: 'Ma: millóns de anos · ka: miles de anos',
+      horaEje: function (h) { return 'Horas en ' + h; }, hoy: 'hoxe', unidadMa: 'Ma: millóns de anos · ka: miles de anos',
       ocultoPulsa: function (t) { return t + ' (preme para achegar)'; },
       abrirHecho: 'Ver o feito', ejeAyuda: 'Liña do tempo. Arrastra para moverte; roda ou belisco para achegar.',
       hechoCon: 'Feito con', programaDe: 'programa de',
@@ -96,7 +96,7 @@
       aC: function (n) { return 'K.a. ' + n; },
       haceAnios: function (n) { return 'duela ' + n + ' urte'; },
       haceMillones: function (n) { return 'duela ' + n + ' milioi urte'; },
-      hoy: 'gaur', unidadMa: 'Ma: milioi urte · ka: mila urte',
+      horaEje: function (h) { return 'Orduak ' + h + ' orduan'; }, hoy: 'gaur', unidadMa: 'Ma: milioi urte · ka: mila urte',
       ocultoPulsa: function (t) { return t + ' (sakatu hurbiltzeko)'; },
       abrirHecho: 'Gertaera ikusi', ejeAyuda: 'Denbora-lerroa. Arrastatu mugitzeko; gurpila edo atximurra hurbiltzeko.',
       hechoCon: 'Honekin egina:', programaDe: 'egilea:',
@@ -117,7 +117,7 @@
       aC: function (n) { return n + ' BC'; },
       haceAnios: function (n) { return n + ' years ago'; },
       haceMillones: function (n) { return n + ' million years ago'; },
-      hoy: 'today', unidadMa: 'Ma: million years · ka: thousand years',
+      horaEje: function (h) { return 'Times in ' + h; }, hoy: 'today', unidadMa: 'Ma: million years · ka: thousand years',
       ocultoPulsa: function (t) { return t + ' (click to zoom in)'; },
       abrirHecho: 'Open the event', ejeAyuda: 'Timeline. Drag to move; wheel or pinch to zoom.',
       hechoCon: 'Made with', programaDe: 'a program by',
@@ -234,9 +234,47 @@
   }
 
   /* Lee "1859", "1859-11", "1859-11-24", "-350" o "-65000000". */
+  /* Milisegundos de la época Unix ↔ años decimales (sirve para cualquier año). */
+  function inicioAnioMs(astro) {
+    var d = new Date(Date.UTC(2000, 0, 1));
+    d.setUTCFullYear(astro);
+    return d.getTime();
+  }
+  function msADecimal(ms) {
+    var a = new Date(ms).getUTCFullYear();
+    return a + (ms - inicioAnioMs(a)) / (diasDelAnio(a) * 86400000);
+  }
+  function decimalAMs(t) {
+    var a = Math.floor(t);
+    return inicioAnioMs(a) + (t - a) * diasDelAnio(a) * 86400000;
+  }
+
+  /* «+01:00», «Z», «UTC» → minutos respecto a UTC; null si no se indica. */
+  function leerHuso(texto) {
+    if (!texto) return null;
+    if (/^(z|utc|gmt)$/i.test(texto)) return 0;
+    var m = /^(?:utc|gmt)?\s*([+-−])(\d{1,2})(?::?(\d{2}))?$/i.exec(texto);
+    if (!m) return undefined;
+    var minutos = parseInt(m[2], 10) * 60 + (m[3] ? parseInt(m[3], 10) : 0);
+    return m[1] === '+' ? minutos : -minutos;
+  }
+
+  function textoHuso(minutos) {
+    if (!minutos) return 'UTC';
+    var a = Math.abs(minutos);
+    return 'UTC' + (minutos > 0 ? '+' : '\u2212') + Math.floor(a / 60) + (a % 60 ? ':' + String(a % 60).padStart(2, '0') : '');
+  }
+
+  function dosCifras(n) { return (n < 10 ? '0' : '') + n; }
+
+  /*
+   * Lee "1859", "1859-11", "1859-11-24", "-350", "-65000000" y, con hora,
+   * "1969-07-20T20:17:40Z" o "2004-03-11T07:37+01:00". La hora se guarda tal
+   * como se escribió (hora del lugar y su huso) y por dentro se pasa a UTC.
+   */
   function leerFecha(valor) {
     if (valor == null || valor === '') return null;
-    var m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2}))?)?\s*$/.exec(String(valor));
+    var m = /^\s*(-?\d+)(?:-(\d{1,2})(?:-(\d{1,2})(?:[T ](\d{1,2}):(\d{2})(?::(\d{2}))?\s*(z|utc|gmt|(?:utc|gmt)?\s*[+-−]\d{1,2}(?::?\d{2})?)?)?)?)?\s*$/i.exec(String(valor));
     if (!m) return null;
     var anio = parseInt(m[1], 10);
     var mes = m[2] ? parseInt(m[2], 10) : null;
@@ -244,6 +282,20 @@
     if (mes && (mes < 1 || mes > 12)) return null;
     var astro = anio < 0 ? anio + 1 : anio;
     if (dia && (dia < 1 || dia > diasDelMes(astro, mes))) return null;
+    if (m[4] != null) {
+      var hh = parseInt(m[4], 10), mi = parseInt(m[5], 10), ss = m[6] != null ? parseInt(m[6], 10) : null;
+      var huso = leerHuso(m[7] ? m[7].trim() : '');
+      if (hh > 23 || mi > 59 || (ss != null && ss > 59) || huso === undefined) return null;
+      var local = new Date(Date.UTC(2000, mes - 1, dia, hh, mi, ss || 0));
+      local.setUTCFullYear(astro);
+      var instante = local.getTime() - (huso || 0) * 60000;
+      var duracion = ss != null ? 1000 : 60000;
+      return {
+        anio: anio, astro: astro, mes: mes, dia: dia, hora: hh, minuto: mi, segundo: ss, huso: huso,
+        precision: ss != null ? 'segundo' : 'minuto',
+        inicio: msADecimal(instante), fin: msADecimal(instante + duracion)
+      };
+    }
     var precision = dia ? 'dia' : (mes ? 'mes' : 'anio');
     var inicio = aDecimal(astro, mes || 1, dia || 1);
     var fin;
@@ -290,17 +342,33 @@
     return d;
   }
 
+  function textoHora(f) {
+    var t = f.hora + ':' + dosCifras(f.minuto) + (f.segundo != null ? ':' + dosCifras(f.segundo) : '');
+    return f.huso != null ? t + ' (' + textoHuso(f.huso) + ')' : t;
+  }
+
   function textoFecha(f, T) {
     if (!f) return '';
+    if (f.hora != null) {
+      return formateador(T, { year: 'numeric', month: 'long', day: 'numeric' }).format(fechaUTC(f.astro, f.mes, f.dia)) + ', ' + textoHora(f);
+    }
     if (f.precision === 'anio' || f.astro < 1) return textoAnio(f.astro, T);
     if (f.precision === 'mes') return formateador(T, { year: 'numeric', month: 'long' }).format(fechaUTC(f.astro, f.mes, 1));
     return formateador(T, { year: 'numeric', month: 'long', day: 'numeric' }).format(fechaUTC(f.astro, f.mes, f.dia));
   }
 
+  function mismoDia(a, b) { return a && b && a.astro === b.astro && a.mes === b.mes && a.dia === b.dia; }
+
   function textoFechasHecho(h, T) {
     var a = textoFecha(h.fechaInicio, T);
     var texto = a;
-    if (h.fechaFin) {
+    if (h.fechaFin && h.fechaInicio.hora != null && h.fechaFin.hora != null && mismoDia(h.fechaInicio, h.fechaFin)) {
+      // «20 de julio de 1969, 20:17 – 20:56 (UTC)»: la fecha una sola vez.
+      var fi = h.fechaInicio, ff = h.fechaFin;
+      var hi = fi.hora + ':' + dosCifras(fi.minuto) + (fi.segundo != null ? ':' + dosCifras(fi.segundo) : '');
+      texto = formateador(T, { year: 'numeric', month: 'long', day: 'numeric' }).format(fechaUTC(fi.astro, fi.mes, fi.dia)) +
+        ', ' + hi + ' – ' + textoHora(ff);
+    } else if (h.fechaFin) {
       var b = textoFecha(h.fechaFin, T);
       // «1831–1836»; si las dos son del mismo año y van con día, se deja completo igualmente.
       texto = a + ' – ' + b;
@@ -311,6 +379,13 @@
   /* Fecha para las tarjetas del eje: los periodos, solo con los años. */
   function textoFechaCorta(h, T) {
     var f = h.fechaInicio;
+    if (f.hora != null && (!h.fechaFin || mismoDia(f, h.fechaFin))) {
+      // Con hora, en las tarjetas: «20 jul 1969, 20:17» (el huso va en la ficha).
+      var dia = formateador(T, { year: 'numeric', month: 'short', day: 'numeric' }).format(fechaUTC(f.astro, f.mes, f.dia));
+      var hc = f.hora + ':' + dosCifras(f.minuto) + (f.segundo != null ? ':' + dosCifras(f.segundo) : '');
+      if (h.fechaFin && h.fechaFin.hora != null) hc += ' – ' + h.fechaFin.hora + ':' + dosCifras(h.fechaFin.minuto) + (h.fechaFin.segundo != null ? ':' + dosCifras(h.fechaFin.segundo) : '');
+      return (h.aprox ? T.aprox(dia) : dia) + ', ' + hc;
+    }
     if (!h.fechaFin) {
       var corta;
       if (f.astro < 1 || f.precision === 'anio') corta = textoAnio(f.astro, T);
@@ -423,7 +498,18 @@
     var tMin = Infinity, tMax = -Infinity;
     hechos.forEach(function (h) { tMin = Math.min(tMin, h.t0); tMax = Math.max(tMax, h.t1); });
     if (!isFinite(tMin)) { tMin = hoy - 10; tMax = hoy; }
-    if (tMax - tMin < 1) { tMin -= 0.5; tMax += 0.5; }
+    // Margen según la precisión de los hechos: una línea de pocos minutos no
+    // se abre enseñando un año entero, ni una de un solo año, unos minutos.
+    var precisionMinima = Infinity;
+    hechos.forEach(function (h) { precisionMinima = Math.min(precisionMinima, h.fechaInicio.fin - h.fechaInicio.inicio); });
+    if (!isFinite(precisionMinima)) precisionMinima = 1;
+    if (tMax - tMin < precisionMinima * 3) { tMin -= precisionMinima * 2; tMax += precisionMinima * 2; }
+
+    // Con horas, el eje se rotula en el huso común de los hechos (si todos usan
+    // el mismo); si no, en UTC.
+    var husos = hechos.map(function (h) { return h.fechaInicio.huso; }).filter(function (x) { return x != null; });
+    var conHoras = hechos.some(function (h) { return h.fechaInicio.hora != null || (h.fechaFin && h.fechaFin.hora != null); });
+    var husoEje = husos.length && husos.every(function (x) { return x === husos[0]; }) ? husos[0] : 0;
 
     var vista = null;
     if (datos.vistaInicial) {
@@ -445,6 +531,9 @@
       tMin: tMin,
       tMax: tMax,
       vistaInicial: vista,
+      conHoras: conHoras,
+      husoEje: husoEje,
+      husoIndicado: husos.length > 0,
       porId: hechos.reduce(function (m, h) { m[h.id] = h; return m; }, {})
     };
   }
@@ -527,7 +616,7 @@
     return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
   }
 
-  function marcasEscala(t0, t1, aniosPorPx, T) {
+  function marcasEscala(t0, t1, aniosPorPx, T, husoEje) {
     var minimo = aniosPorPx * 90; // separación mínima entre etiquetas, en años
     var marcas = [];
     var hoy = hoyDecimal();
@@ -578,6 +667,26 @@
           marcas.push({ t: t, texto: m === 1 ? textoAnio(a, T) : fMes.format(fechaUTC(a, m, 1)), fuerte: m === 1 });
         }
         m++; if (m > 12) { m = 1; a++; }
+      }
+      return marcas;
+    }
+
+    if (minimo < 1 / 365.25) {
+      // Menos de un día entre etiquetas: horas, minutos o segundos, en el huso del eje.
+      var segundos = minimo * 31556952;
+      var PASOS = [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400];
+      var pasoS = PASOS[PASOS.length - 1];
+      for (i = 0; i < PASOS.length; i++) if (PASOS[i] >= segundos) { pasoS = PASOS[i]; break; }
+      var desfase = (husoEje || 0) * 60000, pasoMs = pasoS * 1000;
+      var ms0 = decimalAMs(t0), ms1 = decimalAMs(t1);
+      var k = Math.ceil((ms0 + desfase) / pasoMs) * pasoMs - desfase;
+      var fDiaH = formateador(T, { day: 'numeric', month: 'short' });
+      for (i = 0; k <= ms1 && i < limite; k += pasoMs, i++) {
+        var local = new Date(k + desfase);
+        var hh = local.getUTCHours(), mi = local.getUTCMinutes(), ss = local.getUTCSeconds();
+        var medianoche = hh === 0 && mi === 0 && ss === 0;
+        var texto = medianoche ? fDiaH.format(local) : hh + ':' + dosCifras(mi) + (pasoS < 60 ? ':' + dosCifras(ss) : '');
+        marcas.push({ t: msADecimal(k), texto: texto, fuerte: medianoche, reloj: true });
       }
       return marcas;
     }
@@ -801,7 +910,8 @@
 
   Eje.prototype.limitesSpan = function () {
     var g = this.geometria();
-    var minimo = Math.max(g.largo / (365 * 140), 1 / 365 * 3); // como mucho, unos 140 px por día
+    // Como mucho, unos 140 px por día; si la línea tiene horas, hasta unos 30 px por segundo.
+    var minimo = this.modelo.conHoras ? g.largo / (31556952 * 30) : Math.max(g.largo / (365 * 140), 1 / 365 * 3);
     var total = this.modelo.tMax - this.modelo.tMin;
     var maximo = Math.max(total * 3, 10);
     return { min: minimo, max: maximo };
@@ -828,10 +938,15 @@
     if (animar) this.animarA(n0, n1); else this.fijar(n0, n1);
   };
 
+  /* Toda la línea, dejando a la derecha sitio para la tarjeta del último hecho. */
   Eje.prototype.encuadreTotal = function () {
     var span = this.modelo.tMax - this.modelo.tMin;
-    var m = span * 0.04;
-    return [this.modelo.tMin - m, this.modelo.tMax + m + span * (this.compacto ? 0 : 0.06)];
+    var largo = this.geometria().largo || 1000;
+    var reserva = this.vertical ? 90 : (this.compacto ? 160 : 240); // px de la última tarjeta y un margen
+    var fraccion = Math.min(0.6, reserva / largo + 0.03);
+    var izquierda = span * 0.04;
+    var derecha = (span + izquierda) * fraccion / (1 - fraccion);
+    return [this.modelo.tMin - izquierda, this.modelo.tMax + derecha];
   };
 
   Eje.prototype.verTodo = function (animar) {
@@ -987,10 +1102,10 @@
     var it = g.inicioTransversal;
 
     // --- Escala y rejilla ---
-    var marcas = marcasEscala(this.t0, this.t1, 1 / escala, this.T);
+    var marcas = marcasEscala(this.t0, this.t1, 1 / escala, this.T, this.modelo.husoEje);
     this.capaEscala.textContent = '';
     this.capaRejilla.textContent = '';
-    var hayProfundo = false;
+    var hayProfundo = false, hayReloj = false;
     marcas.forEach(function (m) {
       var p = (m.t - self.t0) * escala;
       if (self.vertical && p < 10) return;
@@ -1004,10 +1119,14 @@
         linea.style.transform = 'translateX(' + Math.round(p) + 'px)';
       }
       if (m.profundo) hayProfundo = true;
+      if (m.reloj) hayReloj = true;
       self.capaEscala.appendChild(et);
       self.capaRejilla.appendChild(linea);
     });
-    this.notaUnidad.hidden = !hayProfundo || this.compacto;
+    // Nota que explica la escala: Ma y ka en tiempo profundo; el huso con horas.
+    if (hayReloj && this.modelo.husoIndicado) this.notaUnidad.textContent = this.T.horaEje(textoHuso(this.modelo.husoEje));
+    else if (hayProfundo) this.notaUnidad.textContent = this.T.unidadMa;
+    this.notaUnidad.hidden = this.compacto || !(hayProfundo || (hayReloj && this.modelo.husoIndicado));
 
     // --- Eras ---
     this.bandas.forEach(function (b) {
@@ -2050,7 +2169,8 @@
     // Para la aplicación y las pruebas:
     _interno: {
       leerFecha: leerFecha, textoFecha: textoFecha, textosPara: textosPara, preparar: preparar,
-      marcasEscala: marcasEscala, aDecimal: aDecimal, deDecimal: deDecimal, textoAHtml: textoAHtml
+      marcasEscala: marcasEscala, aDecimal: aDecimal, deDecimal: deDecimal, textoAHtml: textoAHtml,
+      leerHuso: leerHuso, textoHuso: textoHuso, textoFechasHecho: textoFechasHecho
     }
   };
 })();

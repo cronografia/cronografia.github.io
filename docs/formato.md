@@ -52,9 +52,14 @@ Se escriben como texto, como los historiadores
 | `"1859-11-24"` | el 24 de noviembre de 1859 |
 | `"-350"` | el año 350 a. C. (no hay año 0) |
 | `"-65000000"` | hace unos 65 millones de años |
+| `"1969-07-20T20:17:40Z"` | 20 de julio de 1969, 20:17:40 en hora universal |
+| `"2004-03-11T07:37+01:00"` | 11 de marzo de 2004, 7:37 en la hora del lugar (UTC+1) |
+| `"1969-07-20T20:17"` | 20 de julio de 1969, 20:17, sin huso (se coloca como UTC y se muestra sin huso) |
 
-La precisión es la que se escribe: un hecho de `"1859"` ocupa todo el año.
-Calendario gregoriano (proléptico antes de 1582).
+La precisión es la que se escribe: un hecho de `"1859"` ocupa todo el año, y
+uno con hora, ese minuto o ese segundo. Calendario gregoriano (proléptico antes
+de 1582). La hora se guarda como se escribió (hora del lugar y su huso), por
+dentro se pasa a UTC y se muestra con la hora del lugar y su huso.
 
 ## Carril
 
