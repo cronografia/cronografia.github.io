@@ -3,7 +3,7 @@
 Aplicación web libre para hacer líneas de tiempo, a mano o con ayuda de una IA,
 y compartirlas sin depender de ningún servidor.
 
-> Estado: en desarrollo (paso 1 de 5: formato y visor). Todavía no está publicada.
+> Estado: en desarrollo (paso 1 de 5: formato y visor). Lo publicado en https://cronografia.github.io es, por ahora, el visor con un ejemplo.
 
 ## Qué ofrece
 
