@@ -6,7 +6,7 @@
 export const T = {
   app: 'Cronografía',
   lema: 'Líneas de tiempo libres, sin cuentas ni servidores',
-  presentacion: 'Hazlas a mano o con la IA que prefieras, con imágenes, temas y eras. Se ven en un eje con zoom, como presentación o como lista, y se guardan solo en tu navegador.',
+  presentacion: 'Hazlas con imágenes, temas y eras. Se ven en un eje con zoom, como presentación o como lista, y se guardan solo en tu navegador.',
   nueva: 'Nueva línea de tiempo',
   verEjemplo: 'Ver el ejemplo',
   copiarEjemplo: 'Editar una copia del ejemplo',
