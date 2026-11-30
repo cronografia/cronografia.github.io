@@ -6,6 +6,8 @@
 import * as almacen from './almacen.js';
 import { reducirImagen, tamanoLegible } from './imagenes.js';
 import { T, MESES } from './textos.js';
+import { leerRespuestaIA } from './importar.js';
+import { buscarImagenes, descargar } from './commons.js';
 
 const C = window.Cronografia;
 const I = C._interno;
@@ -44,7 +46,8 @@ const ICONOS = {
   ojo: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
   lapiz: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   aviso: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-  buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
+  buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  ia: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>'
 };
 function icono(nombre) {
   return el('span', { clase: 'ap-icono', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONOS[nombre] + '</svg>' });
@@ -141,6 +144,7 @@ async function mostrarInicio() {
         el('p', { texto: T.presentacion }),
         el('div', { clase: 'ap-portada-botones' },
           el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: crearLinea }, icono('mas'), T.nueva),
+          el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: () => abrirPanelIA({ alLeer: crearDesdeIA }) }, icono('ia'), T.hacerConIA),
           el('a', { clase: 'ap-boton', href: 'ejemplos/ideas-evolutivas/' }, icono('ojo'), T.verEjemplo),
           el('button', { type: 'button', clase: 'ap-boton', alclick: copiarEjemplo }, icono('copiar'), T.copiarEjemplo))),
       el('section', { clase: 'ap-mias' },
@@ -230,6 +234,110 @@ async function copiarEjemplo() {
   } catch (e) {
     avisar(T.error + ((e && e.message) || e));
   }
+}
+
+/* ========================================================================
+ * Hacer con IA (ADR 5)
+ * ====================================================================== */
+/*
+ * Ventana con los dos pasos: copiar la frase para la IA y pegar su respuesta.
+ * opciones: { frase, explicacion, boton, alLeer(resultado) }
+ */
+function abrirPanelIA(opciones = {}) {
+  const frase = opciones.frase || T.frase;
+  const dialogo = el('dialog', { clase: 'ap-dialogo', 'aria-labelledby': 'titulo-ia' });
+  // Lo que escribe la persona va detrás de la frase, en el texto que se copia.
+  const peticion = el('textarea', { rows: '2', clase: 'ap-peticion', placeholder: opciones.ejemplo || T.ejemploPeticion, 'aria-label': T.peticion });
+  const textoFrase = el('code', { texto: frase + '…' });
+  const completa = () => frase + peticion.value.trim();
+  peticion.addEventListener('input', () => {
+    textoFrase.textContent = peticion.value.trim() ? completa() : frase + '…';
+    botonCopiar.lastChild.textContent = T.copiar;
+  });
+  const error = el('p', { clase: 'ap-error', role: 'alert', hidden: true });
+  const area = el('textarea', { rows: '9', placeholder: T.pegaAqui, 'aria-label': T.pegaAqui });
+  const botonCopiar = el('button', {
+    type: 'button', clase: 'ap-boton ap-boton-pequeno',
+    alclick: async () => { await copiarTexto(completa()); botonCopiar.lastChild.textContent = T.copiado; }
+  }, icono('copiar'), el('span', { texto: T.copiar }));
+  const crear = el('button', {
+    type: 'button', clase: 'ap-boton ap-boton-principal',
+    alclick: async () => {
+      error.hidden = true;
+      try {
+        const resultado = leerRespuestaIA(area.value);
+        dialogo.close();
+        await opciones.alLeer(resultado);
+      } catch (e) {
+        error.textContent = T.noSeLee + ((e && e.message) || e);
+        error.hidden = false;
+      }
+    }
+  }, icono('ia'), opciones.boton || T.crearLinea);
+  dialogo.append(
+    el('div', { clase: 'ap-dialogo-cabeza' },
+      el('h2', { id: 'titulo-ia', texto: opciones.titulo || T.hacerConIA }),
+      botonIcono('cerrar', T.cerrarAviso.replace('Pulsa para cerrar', 'Cerrar'), () => dialogo.close())),
+    el('ol', { clase: 'ap-pasos' },
+      el('li', {}, el('p', { texto: T.paso0 }), peticion),
+      el('li', {},
+        el('p', { texto: opciones.explicacion || T.paso1 }),
+        el('div', { clase: 'ap-frase' }, textoFrase, botonCopiar),
+        el('p', { clase: 'ap-nota' }, T.sinWeb + ' ',
+          el('button', {
+            type: 'button', clase: 'ap-enlace',
+            alclick: async () => { await copiarTexto(await instruccionesCompletas(completa())); avisar(T.instruccionesCopiadas); }
+          }, T.copiarInstrucciones))),
+      el('li', {}, el('p', { texto: T.paso2 }), area, error, el('div', { clase: 'ap-fila' }, crear))));
+  dialogo.addEventListener('close', () => dialogo.remove());
+  document.body.append(dialogo);
+  dialogo.showModal();
+  peticion.focus();
+}
+
+async function copiarTexto(texto) {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch (e) {
+    // Sin permiso para el portapapeles: se copia con una selección.
+    const a = el('textarea', { style: 'position:fixed;opacity:0' });
+    a.value = texto;
+    document.body.append(a);
+    a.select();
+    document.execCommand('copy');
+    a.remove();
+  }
+}
+
+/* Las instrucciones de /ia como texto, para las IA que no pueden abrir páginas. */
+async function instruccionesCompletas(frase) {
+  const html = await (await fetch('ia/')).text();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const partes = [];
+  for (const nodo of doc.querySelectorAll('#instrucciones > *')) {
+    const t = nodo.tagName;
+    if (t === 'H1' || t === 'H2') partes.push('\n## ' + nodo.textContent.trim());
+    else if (t === 'PRE') partes.push(nodo.textContent.trim());
+    else if (t === 'UL' || t === 'OL') nodo.querySelectorAll('li').forEach((li) => partes.push('- ' + li.textContent.replace(/\s+/g, ' ').trim()));
+    else if (t === 'TABLE') nodo.querySelectorAll('tr').forEach((tr) => partes.push([...tr.children].map((c) => c.textContent.trim()).join(' | ')));
+    else partes.push(nodo.textContent.replace(/\s+/g, ' ').trim());
+  }
+  return partes.join('\n').trim() + '\n\n' + frase.replace(/^Lee https:\/\/cronografia\.github\.io\/ia y h/, 'H');
+}
+
+/* Crea una línea nueva con lo que ha dado la IA y abre el editor, que buscará las imágenes. */
+async function crearDesdeIA(resultado) {
+  const id = almacen.nuevoId();
+  await almacen.guardarLinea(id, resultado.datos);
+  guardarPendientes(id, resultado.buscar);
+  sessionStorage.setItem('cronografia-avisos-' + id, JSON.stringify([T.importados(resultado.datos.hechos.length)].concat(resultado.avisos)));
+  location.hash = '#/editar/' + id;
+}
+
+function guardarPendientes(id, buscar) {
+  const previos = JSON.parse(localStorage.getItem('cronografia-imagenes-' + id) || '{}');
+  const todos = Object.assign(previos, buscar || {});
+  if (Object.keys(todos).length) localStorage.setItem('cronografia-imagenes-' + id, JSON.stringify(todos));
 }
 
 /* ========================================================================
@@ -327,6 +435,114 @@ class Editor {
     this.cambiarModoMovil(this.modoMovil, true);
     this.cambiarPestana(this.pestana);
     this.actualizarBotonesHistorial();
+
+    const avisos = sessionStorage.getItem('cronografia-avisos-' + this.id);
+    if (avisos) {
+      sessionStorage.removeItem('cronografia-avisos-' + this.id);
+      this.mostrarInforme(JSON.parse(avisos));
+    }
+    // Después de terminar de crear el editor (la búsqueda comprueba que sigue abierto).
+    setTimeout(() => this.rellenarImagenes(), 0);
+  }
+
+  /* Resumen de lo importado, arriba del panel, hasta que se cierre. */
+  mostrarInforme(lineas) {
+    const caja = el('div', { clase: 'ap-informe', role: 'status' },
+      el('ul', {}, lineas.map((l) => el('li', { texto: l }))),
+      botonIcono('cerrar', 'Cerrar', () => caja.remove()));
+    this.lateral.insertBefore(caja, this.contenido);
+  }
+
+  /*
+   * Pone las imágenes que sugirió la IA: busca cada término en Wikimedia
+   * Commons, toma la primera imagen libre y la guarda dentro de la línea.
+   * Lo pendiente se recuerda, así que si se recarga sigue donde iba.
+   */
+  async rellenarImagenes() {
+    const clave = 'cronografia-imagenes-' + this.id;
+    const pendientes = JSON.parse(localStorage.getItem(clave) || '{}');
+    const ids = Object.keys(pendientes);
+    if (!ids.length || this.buscandoImagenes) return;
+    this.buscandoImagenes = true;
+    let detenido = false, puestas = 0;
+    const texto = el('span', { texto: T.buscandoImagenes(1, ids.length) });
+    const barra = el('div', { clase: 'ap-progreso', role: 'status' }, texto,
+      el('button', { type: 'button', clase: 'ap-enlace', alclick: () => { detenido = true; } }, T.detener));
+    this.lateral.insertBefore(barra, this.contenido);
+    for (let i = 0; i < ids.length && !detenido && editor === this; i++) {
+      const id = ids[i];
+      texto.textContent = T.buscandoImagenes(i + 1, ids.length);
+      const h = this.buscarHecho(id);
+      try {
+        if (h && !(h.imagen && h.imagen.src)) {
+          const [r] = await buscarImagenes(pendientes[id], 1);
+          if (r) {
+            await this.ponerImagenCommons(id, r, { sinHistorial: true });
+            puestas++;
+          }
+        }
+        delete pendientes[id];
+        if (Object.keys(pendientes).length) localStorage.setItem(clave, JSON.stringify(pendientes));
+        else localStorage.removeItem(clave);
+      } catch (e) {
+        texto.textContent = (e && e.message) || String(e);
+        await new Promise((r) => setTimeout(r, 2500));
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    barra.remove();
+    this.buscandoImagenes = false;
+    if (puestas && editor === this) avisar(T.imagenesListas(puestas));
+  }
+
+  /* Descarga una imagen de Commons, la reduce y la pone en un hecho, con sus créditos. */
+  async ponerImagenCommons(id, r, opciones = {}) {
+    const blob = await descargar(r.imagen);
+    const red = await reducirImagen(blob);
+    const h = this.buscarHecho(id);
+    const ruta = 'media/' + slug((h && h.titulo) || r.titulo) + '-' + almacen.nuevoId().slice(-4) + '.' + red.extension;
+    await almacen.guardarMedio(this.id, ruta, red.blob);
+    this.medios.set(ruta, URL.createObjectURL(red.blob));
+    const imagen = {
+      src: ruta,
+      alt: r.titulo.replace(/\.[a-z]+$/i, '').replace(/_/g, ' '),
+      autor: r.autor, licencia: r.licencia, fuente: r.pagina
+    };
+    const aplicar = (d) => { const x = d.hechos.find((y) => y.id === id); if (x) x.imagen = imagen; };
+    if (opciones.sinHistorial) { aplicar(this.datos); this.trasCambio({ sinPintar: this.seleccion !== id }); }
+    else this.cambiar(null, aplicar);
+  }
+
+  /* Añade a esta línea lo que ha dado la IA: temas y eras nuevos, y los hechos. */
+  async anadirDesdeIA(resultado) {
+    const nuevos = resultado.datos;
+    const porNombre = new Map(this.datos.carriles.map((c) => [sinTildes(c.nombre), c]));
+    const cambioTema = {};
+    const ids = new Set(this.datos.hechos.map((h) => h.id));
+    const buscar = {};
+    this.cambiar(null, (d) => {
+      for (const c of nuevos.carriles) {
+        const existente = porNombre.get(sinTildes(c.nombre));
+        if (existente) { cambioTema[c.id] = existente.id; continue; }
+        let idc = c.id;
+        while (d.carriles.some((x) => x.id === idc)) idc += '-2';
+        cambioTema[c.id] = idc;
+        d.carriles.push({ id: idc, nombre: c.nombre, color: COLORES_TEMA.find((x) => !d.carriles.some((y) => y.color === x)) || c.color });
+      }
+      const eras = new Set((d.eras || []).map((e) => sinTildes(e.nombre)));
+      for (const e of nuevos.eras) if (!eras.has(sinTildes(e.nombre))) { d.eras = d.eras || []; d.eras.push(e); }
+      for (const h of nuevos.hechos) {
+        let idh = h.id;
+        while (ids.has(idh)) idh += '-2';
+        ids.add(idh);
+        if (resultado.buscar[h.id]) buscar[idh] = resultado.buscar[h.id];
+        d.hechos.push(Object.assign({}, h, { id: idh, carril: cambioTema[h.carril] || h.carril }));
+      }
+    });
+    this.mostrarInforme([T.importados(nuevos.hechos.length)].concat(resultado.avisos));
+    guardarPendientes(this.id, buscar);
+    this.rellenarImagenes();
   }
 
   recordar() {
@@ -462,8 +678,16 @@ class Editor {
       value: this.busqueda, 'data-foco': 'buscar',
       alinput: (ev) => { this.busqueda = ev.target.value; this.pintar(); }
     });
+    const temas = this.datos.carriles.map((c) => c.nombre).filter(Boolean).join(', ');
     this.contenido.append(el('div', { clase: 'ap-herramientas' },
       el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: () => this.anadirHecho() }, icono('mas'), T.anadirHecho),
+      el('button', {
+        type: 'button', clase: 'ap-boton-icono ap-boton-ia', title: T.anadirConIA, 'aria-label': T.anadirConIA,
+        alclick: () => abrirPanelIA({
+          titulo: T.anadirConIA, frase: T.fraseAnadir(this.datos.titulo, temas), explicacion: T.paso1Anadir, ejemplo: T.ejemploAnadir,
+          boton: T.anadirHechos, alLeer: (r) => this.anadirDesdeIA(r)
+        })
+      }, icono('ia')),
       buscar));
 
     if (!d.hechos.length) {
@@ -703,10 +927,68 @@ class Editor {
         el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => entrada.click() }, icono('imagen'), T.subirImagen),
         el('button', {
           type: 'button', clase: 'ap-boton ap-boton-pequeno',
+          alclick: () => { this.commons = { id, termino: h.titulo || '', resultados: null }; this.pintar(); this.lanzarBusquedaCommons(); }
+        }, icono('buscar'), T.buscarCommons),
+        el('button', {
+          type: 'button', clase: 'ap-boton ap-boton-pequeno',
           alclick: () => editar(null, (x) => { x.imagen = { src: 'https://' }; }, { sinPintar: false })
         }, icono('enlace'), T.usarDireccion)));
     }
+    if (this.commons && this.commons.id === id) caja.append(this.panelCommons(id));
+    else if (img && img.src) {
+      caja.append(el('button', {
+        type: 'button', clase: 'ap-boton ap-boton-pequeno ap-margen',
+        alclick: () => { this.commons = { id, termino: h.titulo || '', resultados: null }; this.pintar(); this.lanzarBusquedaCommons(); }
+      }, icono('buscar'), T.buscarCommons));
+    }
     return campo(T.imagen, caja);
+  }
+
+  panelCommons(id) {
+    const c = this.commons;
+    const entrada = el('input', {
+      type: 'search', value: c.termino, 'aria-label': T.buscarEnCommons, placeholder: T.buscarEnCommons, 'data-foco': 'commons-' + id,
+      alinput: (ev) => { c.termino = ev.target.value; },
+      alkeydown: (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); this.lanzarBusquedaCommons(); } }
+    });
+    const panel = el('div', { clase: 'ap-commons' },
+      el('div', { clase: 'ap-fila-edicion' }, entrada,
+        el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => this.lanzarBusquedaCommons() }, T.buscarBoton),
+        botonIcono('cerrar', 'Cerrar', () => { this.commons = null; this.pintar(); })));
+    if (c.cargando) panel.append(el('p', { clase: 'ap-nota', texto: c.cargando }));
+    else if (c.error) panel.append(el('p', { clase: 'ap-error', texto: c.error }));
+    else if (c.resultados && !c.resultados.length) panel.append(el('p', { clase: 'ap-nota', texto: T.sinImagenesCommons }));
+    else if (c.resultados) {
+      const rejilla = el('div', { clase: 'ap-rejilla-commons' });
+      for (const r of c.resultados) {
+        rejilla.append(el('button', {
+          type: 'button', clase: 'ap-commons-resultado', title: T.usarEsta(r.titulo) + ' · ' + r.licencia, 'aria-label': T.usarEsta(r.titulo),
+          alclick: async () => {
+            c.cargando = T.descargandoImagen; this.pintar();
+            try {
+              await this.ponerImagenCommons(id, r);
+              this.commons = null;
+            } catch (e) { c.cargando = null; c.error = (e && e.message) || String(e); }
+            this.pintar();
+          }
+        }, el('img', { src: r.miniatura, alt: '', loading: 'lazy' }), el('span', { texto: r.licencia })));
+      }
+      panel.append(rejilla);
+    }
+    return panel;
+  }
+
+  async lanzarBusquedaCommons() {
+    const c = this.commons;
+    if (!c || !c.termino.trim()) return;
+    c.cargando = T.buscandoCommons; c.error = null; this.pintar();
+    try {
+      c.resultados = await buscarImagenes(c.termino, 9);
+    } catch (e) {
+      c.error = (e && e.message) || String(e);
+    }
+    c.cargando = null;
+    if (this.commons === c) this.pintar();
   }
 
   duplicarHecho(id) {

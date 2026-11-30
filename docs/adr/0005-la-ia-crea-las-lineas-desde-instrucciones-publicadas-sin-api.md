@@ -12,14 +12,25 @@ publicadas en GitHub.
 
 ## Decisión
 
-- Botón «Hacer con IA»: copia «Lee https://cronografia.github.io/ia y hazme una
-  línea de tiempo sobre:», y la persona termina la frase en la IA que quiera.
+- Botón «Hacer con IA» (en la portada) y «Añadir con IA» (en el editor, para
+  ampliar una línea). Antes de copiar, la persona escribe lo que quiere (el tema
+  y lo que pediría a la IA, por ejemplo el curso o el número de hechos; lo pidió
+  Juanjo el 30-11-2026), y el botón copia «Lee https://cronografia.github.io/ia
+  y hazme una línea de tiempo sobre: …» con su texto. Para las IA que no abren
+  páginas, «Copiar las instrucciones completas» copia el texto de /ia con la
+  petición al final.
 - La página `/ia` explica el formato y qué entregar según lo que la IA pueda
   hacer: un agente con archivos monta el paquete y lo abre; un chat que ejecuta
   código da el enlace o el zip; un chat sin código da el texto, que se pega con
   «Pegar respuesta de la IA».
-- El importador es tolerante y dice qué línea falla. Las imágenes las busca la
-  aplicación en Wikimedia Commons a partir de lo que sugiera la IA. Los hechos
+- La respuesta es un bloque de texto con claves (`TÍTULO:`, `HECHO:`,
+  `FECHA:`…), más robusto que el JSON cuando lo escribe un chat; también se
+  acepta el JSON del formato. El importador (`app/importar.js`) es tolerante:
+  quita bloques de código, negritas y viñetas, entiende fechas escritas de otras
+  formas («350 a. C.», «hacia 1500», «hace 65 millones de años», «24/11/1859»,
+  «siglo XIX») y dice qué no ha podido leer. Las imágenes las busca la
+  aplicación en Wikimedia Commons a partir de lo que sugiera la IA
+  ([ADR 10](0010-las-imagenes-se-buscan-en-wikimedia-commons-desde-el-navegador.md)). Los hechos
   sin fuente se marcan.
 
 ## Alternativas descartadas

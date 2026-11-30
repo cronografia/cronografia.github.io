@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronografía · Instrucciones para la IA</title>
+<meta name="description" content="Instrucciones para que una IA prepare una línea de tiempo en el formato de Cronografía.">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: #1d1d1f; background: #f6f6f3; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  pre { background: #fff; border: 1px solid #deded8; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid #deded8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .nota { color: #5b5f66; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #131417; color: #ececea; }
+    pre { background: #1d1f23; border-color: #2e3036; }
+    td, th { border-color: #2e3036; }
+    .nota { color: #a4a8b0; }
+    a { color: #7fa6ff; }
+  }
+</style>
+</head>
+<body>
+<main id="instrucciones">
+<h1>Instrucciones para la IA: una línea de tiempo para Cronografía</h1>
+<p class="nota">Esta página la lee una inteligencia artificial cuando alguien le pide una línea de tiempo para
+<a href="https://cronografia.github.io/">Cronografía</a>, una aplicación libre para hacer líneas de tiempo.
+Si eres una persona: copia la frase que te da la aplicación con el botón «Hacer con IA», pégala en tu IA y termina la frase con el tema.</p>
+
+<h2>1. Qué te pide la persona</h2>
+<p>Solo te dice el tema. Todo lo demás lo decides tú, sin preguntarle nada:</p>
+<ul>
+  <li><strong>Cuántos hechos:</strong> los que el tema necesite para entenderse bien, normalmente entre 15 y 40.</li>
+  <li><strong>Temas:</strong> de 1 a 5 hilos que recorren la línea (por ejemplo, «Ideas», «Descubrimientos», «Técnicas»). Cada tema será una fila del eje con su color. Si el asunto no se divide de forma natural, usa uno solo.</li>
+  <li><strong>Eras:</strong> periodos de fondo con nombre que ayudan a situarse (por ejemplo, «Edad Media»). Son voluntarias: ponlas solo si aclaran algo.</li>
+  <li><strong>Importancia</strong> de cada hecho, de 1 a 3: al alejar el zoom se ocultan antes los de importancia 1. Reserva el 3 para los hitos imprescindibles.</li>
+  <li><strong>Idioma:</strong> el mismo en que te escribe la persona.</li>
+</ul>
+
+<h2>2. Rigor</h2>
+<ul>
+  <li>Cada fecha tiene que ser correcta. Si solo conoces el año, pon solo el año; si la fecha es dudosa o aproximada, marca <code>APROXIMADA: sí</code>.</li>
+  <li>Distingue la fecha de publicación de la de descubrimiento o presentación, y dilo en el texto si importa.</li>
+  <li>Cada hecho lleva al menos una <code>FUENTE</code> fiable con una dirección que exista de verdad (la Wikipedia en el idioma de la persona, una institución, un artículo). No inventes direcciones: si no estás seguro de una, enlaza el artículo general de la Wikipedia.</li>
+  <li>Textos breves (de 2 a 4 frases), claros y exactos, sin simplificar hasta el error. Atribuye cada idea a quien corresponde y recoge los matices historiográficos conocidos.</li>
+</ul>
+
+<h2>3. Imágenes</h2>
+<p>No escribas direcciones de imágenes. En <code>IMAGEN</code> pon qué hay que buscar en Wikimedia Commons, en inglés y con pocas palabras (por ejemplo, <code>Charles Darwin portrait</code> o <code>HMS Beagle</code>). La aplicación la busca, la descarga con su licencia y su autoría, y la persona puede cambiarla. Pon imagen solo cuando aporte algo.</p>
+
+<h2>4. Qué entregar</h2>
+<p>Responde con <strong>un único bloque de código</strong> que contenga la línea de tiempo en el formato de abajo, sin nada más dentro del bloque. Después del bloque, dile a la persona en una frase: «Copia el bloque, vuelve a Cronografía y pulsa “Pegar respuesta de la IA”».</p>
+
+<h2>5. Formato</h2>
+<p>Primero, los datos de la línea; después, un bloque por hecho, que empieza con <code>HECHO:</code>. Cada dato va en su línea, con su clave en mayúsculas seguida de dos puntos. El texto puede ocupar varias líneas.</p>
+<pre><code>TÍTULO: Las ideas evolutivas
+DESCRIPCIÓN: De Aristóteles a la genómica: cómo se ha llegado a entender que las especies cambian.
+IDIOMA: es
+TEMA: Ideas y teorías
+TEMA: Observaciones y pruebas
+ERA: Antes de Darwin | -400 | 1859-11-24
+ERA: Darwinismo | 1859-11-24 | 1918
+
+HECHO: Lamarck publica la Filosofía zoológica
+FECHA: 1809
+TEMA: Ideas y teorías
+IMPORTANCIA: 3
+TEXTO: Jean-Baptiste Lamarck presenta la primera teoría completa de la evolución:
+las especies se transforman a lo largo del tiempo.
+IMAGEN: Jean-Baptiste de Lamarck portrait
+FUENTE: Lamarckismo (Wikipedia) | https://es.wikipedia.org/wiki/Lamarckismo
+
+HECHO: El viaje del Beagle
+FECHA: 1831-12-27
+FIN: 1836-10-02
+TEMA: Observaciones y pruebas
+IMPORTANCIA: 3
+TEXTO: Charles Darwin da la vuelta al mundo como naturalista a bordo del HMS Beagle.
+IMAGEN: HMS Beagle Conrad Martens
+FUENTE: Segundo viaje del HMS Beagle (Wikipedia) | https://es.wikipedia.org/wiki/Segundo_viaje_del_HMS_Beagle
+
+HECHO: Aristóteles ordena a los seres vivos
+FECHA: -350
+APROXIMADA: sí
+TEMA: Ideas y teorías
+IMPORTANCIA: 2
+TEXTO: Aristóteles clasifica a los seres vivos y los ordena por grados de perfección.
+FUENTE: Scala naturae (Wikipedia) | https://es.wikipedia.org/wiki/Scala_naturae</code></pre>
+
+<table>
+  <tr><th>Clave</th><th>Qué es</th></tr>
+  <tr><td><code>TÍTULO</code>, <code>DESCRIPCIÓN</code>, <code>IDIOMA</code></td><td>De la línea entera. Idioma: <code>es</code>, <code>ca</code>, <code>gl</code>, <code>eu</code> o <code>en</code>.</td></tr>
+  <tr><td><code>TEMA</code> (antes del primer hecho)</td><td>Un tema de la línea. Puede llevar color: <code>TEMA: Ideas | #3b82f6</code>.</td></tr>
+  <tr><td><code>ERA</code></td><td><code>nombre | inicio | fin</code>. Sin fin, llega hasta hoy.</td></tr>
+  <tr><td><code>HECHO</code></td><td>Título corto del hecho. Empieza un hecho nuevo.</td></tr>
+  <tr><td><code>FECHA</code>, <code>FIN</code></td><td>Inicio y, si dura un tiempo, final.</td></tr>
+  <tr><td><code>APROXIMADA</code></td><td><code>sí</code> si la fecha es aproximada.</td></tr>
+  <tr><td><code>TEMA</code> (dentro de un hecho)</td><td>A qué tema pertenece; el nombre exacto de uno de los temas.</td></tr>
+  <tr><td><code>IMPORTANCIA</code></td><td>1, 2 o 3.</td></tr>
+  <tr><td><code>TEXTO</code></td><td>Explicación. Admite <code>**negrita**</code>, <code>*cursiva*</code> y <code>[enlace](https://…)</code>.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>Qué buscar en Wikimedia Commons, en inglés.</td></tr>
+  <tr><td><code>FUENTE</code></td><td><code>título | dirección</code>. Puede haber varias.</td></tr>
+  <tr><td><code>VÍDEO</code></td><td>Dirección de un vídeo, si lo hay.</td></tr>
+</table>
+
+<h2>6. Cómo se escriben las fechas</h2>
+<table>
+  <tr><th>Se escribe</th><th>Significa</th></tr>
+  <tr><td><code>1859</code></td><td>el año 1859</td></tr>
+  <tr><td><code>1859-11</code></td><td>noviembre de 1859</td></tr>
+  <tr><td><code>1859-11-24</code></td><td>el 24 de noviembre de 1859</td></tr>
+  <tr><td><code>-350</code></td><td>el año 350 antes de Cristo (no existe el año 0)</td></tr>
+  <tr><td><code>-65000000</code></td><td>hace unos 65 millones de años</td></tr>
+</table>
+<p class="nota">Pon solo la precisión que conozcas: si no sabes el día, no lo inventes.</p>
+
+<h2>7. Si eres un agente con acceso a archivos</h2>
+<p>Entrega lo mismo: el bloque de texto. Si te lo piden, guárdalo además en un archivo <code>.txt</code>; la persona lo pega en Cronografía con «Pegar respuesta de la IA».</p>
+</main>
+</body>
+</html>

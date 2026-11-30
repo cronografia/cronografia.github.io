@@ -253,3 +253,44 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ap-inicio { padding: 4px 16px 32px; }
   .ap-portada { padding-top: 16px; }
 }
+
+/* ---------- Hacer con IA ---------- */
+.ap-dialogo {
+  width: min(680px, calc(100% - 24px)); max-height: calc(100% - 24px);
+  padding: 0; border: 1px solid var(--ap-linea); border-radius: 18px;
+  background: var(--ap-superficie); color: var(--ap-texto); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.ap-dialogo::backdrop { background: rgba(10, 12, 16, 0.45); }
+.ap-dialogo-cabeza { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 0 22px; }
+.ap-dialogo-cabeza h2 { margin: 0; font-size: 21px; }
+.ap-pasos { margin: 0; padding: 8px 22px 22px 44px; }
+.ap-pasos > li { margin: 10px 0 18px; padding-left: 4px; }
+.ap-pasos > li::marker { font-weight: 700; color: var(--ap-acento); }
+.ap-pasos p { margin: 0 0 8px; }
+.ap-pasos textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--ap-linea-fuerte); border-radius: 10px; background: var(--ap-fondo); resize: vertical; font-size: 14.5px; }
+.ap-frase { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; border: 1px dashed var(--ap-acento); border-radius: 12px; background: var(--ap-fondo); }
+.ap-frase code { flex: 1; font-size: 14.5px; line-height: 1.4; word-break: break-word; font-family: inherit; }
+.ap-enlace { padding: 0; border: 0; background: none; color: var(--ap-acento); text-decoration: underline; cursor: pointer; font: inherit; }
+.ap-error { margin: 8px 0 0; color: var(--ap-peligro); font-weight: 550; }
+.ap-boton-ia { color: var(--ap-acento); border: 1px solid var(--ap-linea); }
+.ap-informe, .ap-progreso {
+  flex: none; display: flex; align-items: flex-start; gap: 8px;
+  margin: 10px 12px 0; padding: 8px 6px 8px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--ap-acento) 10%, var(--ap-superficie)); font-size: 14px;
+}
+.ap-informe ul { flex: 1; margin: 2px 0; padding-left: 16px; }
+.ap-progreso { align-items: center; justify-content: space-between; padding: 10px 14px; }
+.ap-margen { margin-top: 10px; }
+.ap-commons { margin-top: 10px; padding: 10px; border: 1px solid var(--ap-linea); border-radius: 12px; background: var(--ap-superficie); }
+.ap-commons input[type="search"] { flex: 1; min-width: 0; min-height: 38px; padding: 6px 12px; border: 1px solid var(--ap-linea-fuerte); border-radius: 8px; background: var(--ap-fondo); }
+.ap-rejilla-commons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.ap-commons-resultado { position: relative; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--ap-superficie-2); cursor: pointer; aspect-ratio: 1; }
+.ap-commons-resultado:hover, .ap-commons-resultado:focus-visible { border-color: var(--ap-acento); }
+.ap-commons-resultado img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-commons-resultado span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 4px; font-size: 10.5px; color: #fff; background: rgba(0, 0, 0, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-peticion { font-size: 16px !important; }
+@media (max-width: 560px) {
+  .ap-frase { flex-direction: column; align-items: stretch; }
+  .ap-frase .ap-boton { align-self: flex-end; }
+  .ap-pasos { padding-left: 36px; padding-right: 16px; }
+}

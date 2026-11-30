@@ -177,7 +177,7 @@
   }
 
   function urlSegura(url) {
-    var u = String(url || '').trim();
+    var u = String(url == null ? '' : url).trim();
     if (/^https?:\/\//i.test(u)) return u;
     // Rutas relativas del paquete (media/…), sin subir de carpeta ni esquemas.
     if (/^[\w\-./]+$/.test(u) && u.indexOf('..') === -1 && u.indexOf(':') === -1) return u;
