@@ -8,6 +8,8 @@ import { reducirImagen, tamanoLegible } from './imagenes.js';
 import { T, MESES } from './textos.js';
 import { leerRespuestaIA } from './importar.js';
 import { buscarImagenes, descargar } from './commons.js';
+import { crearPaquete, leerPaquete, descargar as descargarArchivo } from './paquete.js';
+import { crearEnlace, codigoIncrustar } from './enlace.js';
 
 const C = window.Cronografia;
 const I = C._interno;
@@ -47,6 +49,11 @@ const ICONOS = {
   lapiz: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   aviso: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
   buscar: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+  carpeta: '<path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/>',
+  descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  codigo: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+  enviar: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   ia: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>'
 };
 function icono(nombre) {
@@ -122,6 +129,14 @@ function leerDatosJs(texto) {
 function ir() {
   const m = /^#\/editar\/([\w-]+)/.exec(location.hash);
   if (editor) { editor.cerrar(); editor = null; }
+  if (location.hash === '#/importar') {
+    // Una copia que llega desde la página de un enlace («Editar una copia»).
+    const guardado = localStorage.getItem('cronografia-importar');
+    localStorage.removeItem('cronografia-importar');
+    if (guardado) { crearDesdeIA(JSON.parse(guardado)); return; }
+    location.hash = '#/';
+    return;
+  }
   if (m) abrirEditor(m[1]);
   else mostrarInicio();
 }
@@ -146,7 +161,8 @@ async function mostrarInicio() {
           el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: crearLinea }, icono('mas'), T.nueva),
           el('button', { type: 'button', clase: 'ap-boton ap-boton-principal', alclick: () => abrirPanelIA({ alLeer: crearDesdeIA }) }, icono('ia'), T.hacerConIA),
           el('a', { clase: 'ap-boton', href: 'ejemplos/ideas-evolutivas/' }, icono('ojo'), T.verEjemplo),
-          el('button', { type: 'button', clase: 'ap-boton', alclick: copiarEjemplo }, icono('copiar'), T.copiarEjemplo))),
+          el('button', { type: 'button', clase: 'ap-boton', alclick: copiarEjemplo }, icono('copiar'), T.copiarEjemplo),
+          el('button', { type: 'button', clase: 'ap-boton', title: T.ayudaAbrir, alclick: () => elegirArchivo() }, icono('carpeta'), T.abrirArchivo))),
       el('section', { clase: 'ap-mias' },
         el('h2', { texto: T.tuyas }),
         el('p', { clase: 'ap-nota', texto: T.soloAqui }),
@@ -212,6 +228,34 @@ async function borrarLinea(l, lista) {
       await pintarLineas(lista);
     }
   });
+}
+
+/* Abre un paquete (.zip) o la respuesta de una IA guardada en un archivo. */
+function elegirArchivo() {
+  const entrada = el('input', { type: 'file', accept: '.zip,.txt,.json,.js,.md,application/zip,text/plain' });
+  entrada.addEventListener('change', async () => {
+    const archivo = entrada.files[0];
+    if (!archivo) return;
+    avisar(T.abriendo);
+    try {
+      const bytes = new Uint8Array(await archivo.arrayBuffer());
+      const esZip = bytes[0] === 0x50 && bytes[1] === 0x4b;
+      if (esZip) {
+        const p = await leerPaquete(bytes);
+        const id = almacen.nuevoId();
+        for (const [ruta, blob] of p.medios) await almacen.guardarMedio(id, ruta, blob);
+        if (p.estiloCss && !/^\s*\/\*[\s\S]*?\*\/\s*(\/\*[\s\S]*?\*\/\s*)?$/.test(p.estiloCss)) p.datos.estiloCss = p.estiloCss;
+        await almacen.guardarLinea(id, p.datos);
+        if (avisoActual) avisoActual.remove();
+        location.hash = '#/editar/' + id;
+      } else {
+        await crearDesdeIA(leerRespuestaIA(new TextDecoder().decode(bytes)));
+      }
+    } catch (e) {
+      avisar(T.noEsPaquete + ((e && e.message) || e));
+    }
+  });
+  entrada.click();
 }
 
 async function copiarEjemplo() {
@@ -375,6 +419,7 @@ class Editor {
   }
 
   cerrar() {
+    this.cerrarMenuCompartir();
     clearTimeout(this.temporizadorGuardar);
     if (this.pendienteGuardar) this.guardarYa();
     document.removeEventListener('keydown', this.alTeclear);
@@ -400,7 +445,11 @@ class Editor {
       el('a', { clase: 'ap-boton-icono', href: '#/', title: T.volver, 'aria-label': T.volver }, icono('atras')),
       this.campoTitulo,
       this.estadoGuardado,
-      el('div', { clase: 'ap-barra-acciones' }, this.botonDeshacer, this.botonRehacer),
+      el('div', { clase: 'ap-barra-acciones' }, this.botonDeshacer, this.botonRehacer,
+        this.botonCompartir = el('button', {
+          type: 'button', clase: 'ap-boton ap-boton-pequeno ap-boton-compartir', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: T.compartir, 'aria-label': T.compartir,
+          alclick: (ev) => { ev.stopPropagation(); this.alternarMenuCompartir(); }
+        }, icono('compartir'), el('span', { clase: 'ap-rotulo-compartir', texto: T.compartir }))),
       this.botonesModo);
 
     this.pestanas = el('nav', { clase: 'ap-pestanas', role: 'tablist' });
@@ -554,6 +603,73 @@ class Editor {
     this.mostrarInforme([T.importados(nuevos.hechos.length)].concat(resultado.avisos));
     guardarPendientes(this.id, buscar);
     this.rellenarImagenes();
+  }
+
+  /* --- Compartir: un solo botón con todas las formas (ADR 11) --- */
+  alternarMenuCompartir() {
+    if (this.menuCompartir) { this.cerrarMenuCompartir(); return; }
+    const opcion = (icon, rotulo, ayuda, accion) => el('button', {
+      type: 'button', role: 'menuitem', clase: 'ap-menu-opcion',
+      alclick: () => { this.cerrarMenuCompartir(); accion(); }
+    }, icono(icon), el('span', {}, el('strong', { texto: rotulo }), el('small', { texto: ayuda })));
+    const menu = el('div', { clase: 'ap-menu', role: 'menu' },
+      opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace()),
+      navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
+      opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
+      opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()));
+    this.botonCompartir.after(menu);
+    this.botonCompartir.setAttribute('aria-expanded', 'true');
+    this.menuCompartir = menu;
+    menu.querySelector('button').focus();
+    this.alCerrarMenu = (ev) => {
+      if (ev.type === 'keydown' && ev.key !== 'Escape') return;
+      if (ev.type === 'click' && menu.contains(ev.target)) return;
+      this.cerrarMenuCompartir();
+    };
+    setTimeout(() => {
+      document.addEventListener('click', this.alCerrarMenu);
+      document.addEventListener('keydown', this.alCerrarMenu);
+    }, 0);
+  }
+
+  cerrarMenuCompartir() {
+    if (!this.menuCompartir) return;
+    this.menuCompartir.remove();
+    this.menuCompartir = null;
+    this.botonCompartir.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', this.alCerrarMenu);
+    document.removeEventListener('keydown', this.alCerrarMenu);
+  }
+
+  async copiarEnlace() {
+    const r = await crearEnlace(this.datos);
+    await copiarTexto(r.enlace);
+    avisar(T.enlaceCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : '') + (r.enlace.length > 60000 ? T.enlaceLargo : ''),
+      { rotulo: T.abrirEnlace, hacer: () => window.open(r.enlace, '_blank', 'noopener') });
+  }
+
+  async enviarEnlace() {
+    const r = await crearEnlace(this.datos);
+    try { await navigator.share({ title: this.datos.titulo, url: r.enlace }); } catch (e) { /* cancelado */ }
+  }
+
+  async copiarIncrustar() {
+    const r = await crearEnlace(this.datos);
+    await copiarTexto(codigoIncrustar(r.enlace, this.datos.titulo));
+    avisar(T.codigoCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : ''));
+  }
+
+  async descargarPaquete() {
+    avisar(T.preparandoPaquete);
+    try {
+      const blobs = new Map();
+      for (const m of await almacen.listarMedios(this.id)) blobs.set(m.ruta, m.blob);
+      const { bytes, nombre } = await crearPaquete(this.datos, blobs, this.datos.estiloCss || null);
+      descargarArchivo(bytes, nombre);
+      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)));
+    } catch (e) {
+      avisar(T.error + ((e && e.message) || e));
+    }
   }
 
   recordar() {
@@ -1159,6 +1275,11 @@ class Editor {
       }, T.quitarRetoques));
     }
     this.contenido.append(seccionBase, retoques);
+    if (d.estiloCss) {
+      this.contenido.append(el('section', { clase: 'ap-seccion' },
+        el('p', { clase: 'ap-nota', texto: T.estiloPropio }),
+        el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => this.cambiar(null, (dd) => { delete dd.estiloCss; }) }, T.quitarEstiloPropio)));
+    }
   }
 
   /* ---------- Datos generales ---------- */

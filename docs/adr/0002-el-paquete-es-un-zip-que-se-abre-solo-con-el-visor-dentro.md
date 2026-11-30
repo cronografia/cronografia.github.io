@@ -43,6 +43,6 @@ cualquier sistema.
 
 ## Validación
 
-`ejemplos/ideas-evolutivas/index.html` abierto con `file://`: pendiente de
-comprobar en Chrome y Firefox en el paso 3, al generar el primer zip. Por ahora
-probado solo servido por HTTP (Chromium, Firefox y WebKit).
+30-11-2026: un paquete generado por la aplicación (36 hechos, 19 imágenes),
+descomprimido y abierto con `file://`, se ve completo en Chromium, Firefox y
+WebKit, en escritorio y móvil, sin errores.

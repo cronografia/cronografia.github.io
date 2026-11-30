@@ -12,6 +12,7 @@
 | [8](0008-la-presentacion-ocupa-toda-la-pantalla-y-se-sale-con-escape.md) | La presentación ocupa toda la pantalla y se sale con Escape | aceptado |
 | [9](0009-el-editor-guarda-en-el-navegador-y-las-imagenes-como-bytes.md) | El editor guarda en el navegador, y las imágenes como bytes | aceptado |
 | [10](0010-las-imagenes-se-buscan-en-wikimedia-commons-desde-el-navegador.md) | Las imágenes se buscan en Wikimedia Commons desde el navegador | aceptado |
+| [11](0011-compartir-enlace-con-la-linea-dentro-paquete-e-incrustar.md) | Compartir: enlace con la línea dentro, paquete e incrustar | aceptado |
 
 Para añadir una: `nuevo-adr "Título de la decisión"` desde la raíz del
 repositorio, que copia [la plantilla](0000-plantilla.md) con el número siguiente,

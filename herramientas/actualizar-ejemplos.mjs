@@ -21,6 +21,7 @@ for (const nombre of readdirSync(join(raiz, 'ejemplos'))) {
   const datos = contexto.window.CRONOGRAFIA;
   copyFileSync(join(visor, 'visor.js'), join(carpeta, 'visor.js'));
   copyFileSync(join(visor, 'visor.css'), join(carpeta, 'visor.css'));
+  if (!existsSync(join(carpeta, 'estilo.css'))) copyFileSync(join(visor, 'estilo.css'), join(carpeta, 'estilo.css'));
   const html = plantilla
     .replaceAll('{{IDIOMA}}', escapar(datos.idioma || 'es'))
     .replaceAll('{{VERSION}}', version)

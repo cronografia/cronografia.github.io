@@ -7,24 +7,25 @@ pasos acordados con Juanjo:
 
 1. Formato y visor (eje, presentación y lista), con un ejemplo. **Hecho y publicado.**
 2. Editor (a mano y para retocar lo que haga una IA), con estilos de serie y retoques. **Hecho.**
-3. Paquete zip y compartir (enlace, paquete, incrustar, PNG y PDF).
+3. Paquete zip y compartir (ADR 11). **Hecho:** enlace (`ver/#d=`), paquete, incrustar, «Abrir archivo», `estilo.css`. **Falta:** imagen PNG y PDF.
 4. «Hacer con IA» (ADR 5 y 10). **Hecho antes que el paso 3, a petición de
    Juanjo**: petición escrita por la persona, frase copiada con la dirección de
    `/ia`, «Pegar respuesta de la IA», importador tolerante (`app/importar.js`)
-   e imágenes de Wikimedia Commons (`app/commons.js`). Falta, con el paso 3: que
-   un agente entregue el paquete y un chat con código, el enlace.
+   e imágenes de Wikimedia Commons (`app/commons.js`). Un chat con código crea
+   también el enlace (`/ia`, sección 7).
 5. Idiomas, accesibilidad, pruebas automáticas y publicación.
-
-Pendiente para el paso 3: un `estilo.css` editable dentro del paquete.
 
 ## Piezas
 
 - `visor/`: el visor (script clásico) y su CSS; va dentro de cada paquete.
 - `app/`: la aplicación (módulos ES): `app.js` (inicio y editor),
   `almacen.js` (IndexedDB), `imagenes.js` (reducir imágenes), `importar.js`
-  (lee lo que da la IA), `commons.js` (Wikimedia Commons), `textos.js`
+  (lee lo que da la IA), `commons.js` (Wikimedia Commons), `paquete.js` y
+  `zip.js` (el paquete; el zip viene de EdiMarkdown), `enlace.js` (el enlace),
+  `textos.js`
   (de momento solo en castellano; se traduce en el paso 5), `app.css`.
 - `index.html`: la aplicación. El ejemplo se ve en `ejemplos/ideas-evolutivas/`.
+- `ver/`: la página de los enlaces (`#d=`), con «Editar una copia».
 - `ia/index.html`: las instrucciones que lee la IA. Es parte del producto:
   si cambia el formato o el importador, se cambia a la vez.
 

@@ -1,0 +1,20 @@
+/*
+ * Estilo propio de esta línea de tiempo (opcional).
+ *
+ * Lo que escribas aquí se aplica encima del estilo elegido en Cronografía.
+ * Todos los colores y medidas son variables. Para probarlo, borra las marcas
+ * de comentario (la barra con asterisco del principio y del final) del
+ * ejemplo de abajo y cambia los valores.
+ *
+ * Variables: --cg-fondo, --cg-superficie (tarjetas), --cg-texto, --cg-suave,
+ * --cg-linea, --cg-acento (destacado), --cg-fuente (tipografía), --cg-radio
+ * (esquinas). Al volver a abrir el paquete en Cronografía, se conserva.
+ */
+
+/*
+.cg-raiz.cg-raiz {
+  --cg-fondo: #fdf6e3;
+  --cg-acento: #b58900;
+  --cg-radio: 14px;
+}
+*/

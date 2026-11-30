@@ -176,7 +176,30 @@ export const T = {
   buscandoCommons: 'Buscando…',
   sinImagenesCommons: 'No hay imágenes libres con ese término. Prueba con otras palabras, mejor en inglés.',
   usarEsta: (t) => 'Usar «' + t + '»',
-  descargandoImagen: 'Descargando la imagen…'
+  descargandoImagen: 'Descargando la imagen…',
+
+  abrirArchivo: 'Abrir archivo',
+  ayudaAbrir: 'Un paquete de Cronografía (.zip) o la respuesta de una IA guardada en un archivo (.txt).',
+  abriendo: 'Abriendo…',
+  noEsPaquete: 'No se ha podido abrir: ',
+  compartir: 'Compartir',
+  enlaceVer: 'Copiar el enlace para verla',
+  enlaceVerAyuda: 'Quien lo abra la ve en su navegador, sin cuenta. Va todo en el enlace: no se guarda en ningún servidor.',
+  enviar: 'Enviar…',
+  enviarAyuda: 'El enlace, con el menú de compartir del dispositivo.',
+  paquete: 'Descargar el paquete (.zip)',
+  paqueteAyuda: 'Todo, con las imágenes. Descomprimido, se abre con doble clic; sirve de copia de seguridad y se puede subir a una web, a Moodle o a eXeLearning.',
+  incrustar: 'Copiar el código para incrustarla',
+  incrustarAyuda: 'Para ponerla dentro de un blog, un aula virtual o una web.',
+  enlaceCopiado: 'Enlace copiado.',
+  codigoCopiado: 'Código copiado.',
+  sinImagenesEnlace: (n) => (n === 1 ? ' Una imagen subida por ti no va en el enlace (sí en el paquete).' : ` ${n} imágenes subidas por ti no van en el enlace (sí en el paquete).`),
+  enlaceLargo: ' El enlace es muy largo: si algún programa lo corta, comparte el paquete.',
+  abrirEnlace: 'Abrir',
+  preparandoPaquete: 'Preparando el paquete…',
+  paqueteListo: (n, peso) => `Paquete «${n}» listo (${peso}).`,
+  estiloPropio: 'Este paquete lleva un estilo propio (estilo.css), que se conserva al descargarlo.',
+  quitarEstiloPropio: 'Quitar el estilo propio'
 };
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',

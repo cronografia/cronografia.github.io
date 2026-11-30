@@ -145,6 +145,7 @@
 .cg-boton:hover { background: var(--cg-superficie-2); }
 .cg-boton:disabled { opacity: 0.35; cursor: default; }
 .cg-boton-icono { width: 40px; padding: 0; border-color: transparent; background: transparent; }
+.cg-boton-texto { min-height: 36px; padding: 0 14px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .cg-raiz .cg-boton-principal { background: var(--cg-acento); color: var(--cg-acento-texto); border-color: var(--cg-acento); font-weight: 600; padding: 0 26px; }
 .cg-raiz .cg-boton-principal:hover { background: var(--cg-acento); filter: brightness(1.08); }
 

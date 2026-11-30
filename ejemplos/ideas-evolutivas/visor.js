@@ -1492,6 +1492,7 @@
    *   estado          estado inicial cuando enDireccion es false: { vista, ver, h }
    *   alCambiarEstado función(estado) llamada cuando cambia vista, zona o hecho
    *   alAbrirHecho    función(id) llamada al abrir la ficha de un hecho
+   *   botones         [{ texto, titulo, alPulsar }] botones de texto en la cabecera
    */
   function Visor(elemento, datos, opciones) {
     this.el = elemento;
@@ -1572,6 +1573,14 @@
       }
       this.actualizarBotonPantalla();
     }
+    // Botones que añade quien monta el visor (la página de los enlaces: «Editar una copia»).
+    (this.op.botones || []).forEach(function (d) {
+      var b = crear('button', 'cg-boton cg-boton-texto', d.texto);
+      b.type = 'button';
+      if (d.titulo) b.title = d.titulo;
+      b.addEventListener('click', d.alPulsar);
+      acciones.appendChild(b);
+    });
     var info = crear('button', 'cg-boton cg-boton-icono');
     info.type = 'button';
     info.innerHTML = icono('info');
@@ -1725,7 +1734,11 @@
   Visor.prototype.escribirEstado = function () {
     if (this.op.alCambiarEstado) this.op.alCambiarEstado(this.estado());
     if (!this.enDireccion) return;
-    var partes = ['vista=' + this.vista];
+    // Se conserva lo que no es del visor (por ejemplo, «d=», el contenido de un enlace).
+    var partes = String(location.hash || '').replace(/^#/, '').split('&').filter(function (par) {
+      return par && !/^(vista|ver|h)=/.test(par);
+    });
+    partes.push('vista=' + this.vista);
     if (this.eje && this.vista !== 'lista') {
       partes.push('ver=' + this.eje.t0.toFixed(4) + ',' + this.eje.t1.toFixed(4));
     }

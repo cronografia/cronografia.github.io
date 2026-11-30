@@ -295,3 +295,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ap-pasos { padding-left: 36px; padding-right: 16px; }
 }
 .ap-fecha .ap-fecha-hora { flex: 0 1 150px; }
+
+/* ---------- Compartir ---------- */
+.ap-barra-acciones { position: relative; align-items: center; }
+.ap-boton-compartir { margin-left: 6px; }
+.ap-menu {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 50;
+  width: min(380px, calc(100vw - 20px)); padding: 6px;
+  background: var(--ap-superficie); border: 1px solid var(--ap-linea); border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+}
+.ap-menu-opcion {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; cursor: pointer;
+}
+.ap-menu-opcion:hover, .ap-menu-opcion:focus-visible { background: var(--ap-superficie-2); }
+.ap-menu-opcion .ap-icono { margin-top: 2px; color: var(--ap-acento); }
+.ap-menu-opcion strong { display: block; font-size: 15px; }
+.ap-menu-opcion small { display: block; margin-top: 2px; color: var(--ap-suave); font-size: 13px; line-height: 1.35; }
+@media (max-width: 820px) {
+  .ap-rotulo-compartir { display: none; }
+  .ap-boton-compartir { width: 40px; padding: 0; }
+}

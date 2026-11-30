@@ -54,6 +54,7 @@ Si eres una persona: copia la frase que te da la aplicación con el botón «Hac
 
 <h2>4. Qué entregar</h2>
 <p>Responde con <strong>un único bloque de código</strong> que contenga la línea de tiempo en el formato de abajo, sin nada más dentro del bloque. Después del bloque, dile a la persona en una frase: «Copia el bloque, vuelve a Cronografía y pulsa “Pegar respuesta de la IA”».</p>
+<p><strong>Si puedes ejecutar código</strong>, crea además el enlace que la abre directamente (sección 7) y ponlo antes del bloque: «Ábrela aquí: …». Con el enlace se ve al momento; con «Editar una copia» la persona la pasa a Cronografía, que busca entonces las imágenes.</p>
 
 <h2>5. Formato</h2>
 <p>Primero, los datos de la línea; después, un bloque por hecho, que empieza con <code>HECHO:</code>. Cada dato va en su línea, con su clave en mayúsculas seguida de dos puntos. El texto puede ocupar varias líneas.</p>
@@ -120,8 +121,23 @@ FUENTE: Scala naturae (Wikipedia) | https://es.wikipedia.org/wiki/Scala_naturae<
 </table>
 <p class="nota">Pon solo la precisión que conozcas: si no sabes el día, no lo inventes. Pon la hora solo cuando importe (sucesos de un mismo día o de pocos días), con minutos y, si hace falta, segundos, y siempre con su huso: la hora del lugar donde ocurrió seguida de <code>+01:00</code>, <code>-04:00</code>…, o la hora universal seguida de <code>UTC</code>.</p>
 
-<h2>7. Si eres un agente con acceso a archivos</h2>
-<p>Entrega lo mismo: el bloque de texto. Si te lo piden, guárdalo además en un archivo <code>.txt</code>; la persona lo pega en Cronografía con «Pegar respuesta de la IA».</p>
+<h2>7. Si puedes ejecutar código: el enlace</h2>
+<p>El enlace es <code>https://cronografia.github.io/ver/#d=</code> seguido del texto del bloque comprimido con <em>deflate</em> sin cabeceras y codificado en base64 para direcciones (sin los <code>=</code> finales). En Python:</p>
+<pre><code>import zlib, base64
+texto = '''…aquí, el texto del bloque…'''
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+datos = c.compress(texto.encode('utf-8')) + c.flush()
+print('https://cronografia.github.io/ver/#d=' + base64.urlsafe_b64encode(datos).decode().rstrip('='))</code></pre>
+<p>En JavaScript (navegador o Node 18 o posterior):</p>
+<pre><code>const texto = `…aquí, el texto del bloque…`;
+const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+let binario = ''; for (const b of bytes) binario += String.fromCharCode(b);
+console.log('https://cronografia.github.io/ver/#d=' + btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));</code></pre>
+<p>Antes de darlo, comprueba que el enlace empieza por <code>https://cronografia.github.io/ver/#d=</code> y que lo copias entero.</p>
+
+<h2>8. Si eres un agente con acceso a archivos</h2>
+<p>Entrega lo mismo: el enlace (si puedes ejecutar código) y el bloque de texto. Si te lo piden, guarda además el texto en un archivo <code>.txt</code>: la persona lo abre en Cronografía con «Abrir archivo».</p>
 </main>
 </body>
 </html>
