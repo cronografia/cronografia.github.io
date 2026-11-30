@@ -493,6 +493,8 @@ class Editor {
     }
     barra.remove();
     this.buscandoImagenes = false;
+    this.ultimaPreviaLote = 0;
+    if (puestas && editor === this) { this.programarPrevia(0); this.pintar(); }
     if (puestas && editor === this) avisar(T.imagenesListas(puestas));
   }
 
@@ -510,7 +512,16 @@ class Editor {
       autor: r.autor, licencia: r.licencia, fuente: r.pagina
     };
     const aplicar = (d) => { const x = d.hechos.find((y) => y.id === id); if (x) x.imagen = imagen; };
-    if (opciones.sinHistorial) { aplicar(this.datos); this.trasCambio({ sinPintar: this.seleccion !== id }); }
+    if (opciones.sinHistorial) {
+      aplicar(this.datos);
+      this.programarGuardado();
+      const ahora = Date.now();
+      if (!this.ultimaPreviaLote || ahora - this.ultimaPreviaLote > 3000) {
+        this.ultimaPreviaLote = ahora;
+        this.programarPrevia(0);
+      }
+      if (this.seleccion === id) this.pintar();
+    }
     else this.cambiar(null, aplicar);
   }
 
@@ -615,8 +626,9 @@ class Editor {
   }
 
   programarGuardado() {
+    // El rótulo queda fijo («Guardado en este navegador»): cambiarlo en cada
+    // guardado hacía parpadear la barra. Solo cambia si guardar falla.
     this.pendienteGuardar = true;
-    this.estadoGuardado.textContent = T.guardando;
     clearTimeout(this.temporizadorGuardar);
     this.temporizadorGuardar = setTimeout(() => this.guardarYa(), 500);
   }
@@ -625,19 +637,19 @@ class Editor {
     this.pendienteGuardar = false;
     try {
       await almacen.guardarLinea(this.id, this.datos);
-      this.estadoGuardado.textContent = T.guardado;
+      if (this.estadoGuardado.textContent !== T.guardado) this.estadoGuardado.textContent = T.guardado;
     } catch (e) {
       this.estadoGuardado.textContent = T.error + ((e && e.message) || e);
     }
   }
 
-  programarPrevia() {
+  programarPrevia(espera = 450) {
     clearTimeout(this.temporizadorPrevia);
     this.temporizadorPrevia = setTimeout(() => {
       this.visor.actualizar(this.datos);
       // La vista previa sigue al hecho que se está editando en cuanto tiene fecha.
       if (this.seleccion && this.visor.seleccion !== this.seleccion) this.visor.mostrar(this.seleccion);
-    }, 250);
+    }, espera);
   }
 
   /* --- Selección de un hecho --- */
