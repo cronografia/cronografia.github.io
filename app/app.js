@@ -54,6 +54,7 @@ const ICONOS = {
   descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
   codigo: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   enviar: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  imprimir: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   ia: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>'
 };
 function icono(nombre) {
@@ -616,7 +617,9 @@ class Editor {
       opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace()),
       navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
       opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
-      opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()));
+      opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()),
+      opcion('imagen', T.imagenPNG, T.imagenPNGAyuda, () => this.visor.guardarImagen()),
+      opcion('imprimir', T.imprimir, T.imprimirAyuda, () => { clearTimeout(this.temporizadorPrevia); this.visor.actualizar(this.datos); this.visor.imprimir(); }));
     this.botonCompartir.after(menu);
     this.botonCompartir.setAttribute('aria-expanded', 'true');
     this.menuCompartir = menu;
@@ -785,7 +788,12 @@ class Editor {
   /* --- Pintar el panel de la izquierda --- */
   pintar() {
     const desplazamiento = this.contenido.scrollTop;
-    const foco = document.activeElement && this.contenido.contains(document.activeElement) ? document.activeElement.dataset.foco : null;
+    const activo = document.activeElement && this.contenido.contains(document.activeElement) ? document.activeElement : null;
+    const foco = activo ? activo.dataset.foco : null;
+    // Dónde estaba el cursor, para dejarlo en el mismo sitio (si no, al escribir
+    // en el buscador cada letra lo llevaba al principio y el texto salía al revés).
+    let cursor = null;
+    try { if (activo && typeof activo.selectionStart === 'number') cursor = [activo.selectionStart, activo.selectionEnd]; } catch (e) { /* campos sin cursor */ }
     this.contenido.textContent = '';
     if (this.pestana === 'hechos') this.pintarHechos();
     else if (this.pestana === 'temas') this.pintarTemas();
@@ -794,7 +802,10 @@ class Editor {
     this.contenido.scrollTop = desplazamiento;
     if (foco) {
       const f = this.contenido.querySelector('[data-foco="' + foco + '"]');
-      if (f) f.focus({ preventScroll: true });
+      if (f) {
+        f.focus({ preventScroll: true });
+        if (cursor) { try { f.setSelectionRange(cursor[0], cursor[1]); } catch (e) { /* campos sin cursor */ } }
+      }
     }
   }
 

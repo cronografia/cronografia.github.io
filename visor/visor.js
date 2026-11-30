@@ -40,7 +40,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
       codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
       datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
-      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)'
+      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)', guardarImprimir: 'Guardar o imprimir', imagenPNG: 'Guardar como imagen (PNG)', imagenPNGAyuda: 'El eje tal como se ve ahora, con un pie que dice qué es y dónde verlo.', copiarImagen: 'Copiar la imagen', imagenCopiada: 'Imagen copiada.', imprimir: 'Imprimir o guardar en PDF', imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.', sinFotosPNG: 'La imagen sale sin las fotos: el navegador no deja usarlas al abrir el paquete desde el disco.', creditosImpresion: 'Créditos de las imágenes', verEn: 'Ver en', hechaCon: 'Hecha con Cronografía'
     },
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
@@ -61,7 +61,7 @@
       avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
       codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
       datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
-      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)'
+      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)', guardarImprimir: 'Desar o imprimir', imagenPNG: 'Desar com a imatge (PNG)', imagenPNGAyuda: 'L\u2019eix tal com es veu ara, amb un peu que diu què és i on veure\u2019l.', copiarImagen: 'Copiar la imatge', imagenCopiada: 'Imatge copiada.', imprimir: 'Imprimir o desar en PDF', imprimirAyuda: 'Tots els fets, per eres, amb les imatges i les fonts.', sinFotosPNG: 'La imatge surt sense les fotos: el navegador no deixa fer-les servir en obrir el paquet des del disc.', creditosImpresion: 'Crèdits de les imatges', verEn: 'Veure a', hechaCon: 'Feta amb Cronografía'
     },
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
@@ -82,7 +82,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
       codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
       datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
-      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)'
+      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)', guardarImprimir: 'Gardar ou imprimir', imagenPNG: 'Gardar como imaxe (PNG)', imagenPNGAyuda: 'O eixo tal como se ve agora, cun pé que di que é e onde velo.', copiarImagen: 'Copiar a imaxe', imagenCopiada: 'Imaxe copiada.', imprimir: 'Imprimir ou gardar en PDF', imprimirAyuda: 'Todos os feitos, por eras, coas súas imaxes e fontes.', sinFotosPNG: 'A imaxe sae sen as fotos: o navegador non deixa usalas ao abrir o paquete desde o disco.', creditosImpresion: 'Créditos das imaxes', verEn: 'Ver en', hechaCon: 'Feita con Cronografía'
     },
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
@@ -103,7 +103,7 @@
       avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
       codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
       datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
-      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)'
+      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)', guardarImprimir: 'Gorde edo inprimatu', imagenPNG: 'Gorde irudi gisa (PNG)', imagenPNGAyuda: 'Ardatza orain ikusten den bezala, zer den eta non ikusi esaten duen oin batekin.', copiarImagen: 'Kopiatu irudia', imagenCopiada: 'Irudia kopiatuta.', imprimir: 'Inprimatu edo gorde PDFan', imprimirAyuda: 'Gertaera guztiak, aroka, irudi eta iturriekin.', sinFotosPNG: 'Irudia argazkirik gabe ateratzen da: nabigatzaileak ez du uzten diskotik irekitako paketean erabiltzen.', creditosImpresion: 'Irudien kredituak', verEn: 'Ikusi hemen:', hechaCon: 'Cronografíarekin egina'
     },
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
@@ -124,7 +124,7 @@
       avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
       codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
       datosNoValidos: 'The timeline data could not be read.',
-      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)'
+      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)', guardarImprimir: 'Save or print', imagenPNG: 'Save as an image (PNG)', imagenPNGAyuda: 'The axis as it looks now, with a caption saying what it is and where to see it.', copiarImagen: 'Copy the image', imagenCopiada: 'Image copied.', imprimir: 'Print or save as PDF', imprimirAyuda: 'Every event, by era, with its images and sources.', sinFotosPNG: 'The image has no photos: the browser does not allow them when the package is opened from disk.', creditosImpresion: 'Image credits', verEn: 'See it at', hechaCon: 'Made with Cronografía'
     }
   };
 
@@ -152,6 +152,9 @@
     video: '<polygon points="6 3 20 12 6 21 6 3"/>',
     pantalla: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
     salirPantalla: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
+    descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    imprimir: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    imagenIcono: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
     enlace: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
 
@@ -1581,6 +1584,11 @@
       b.addEventListener('click', d.alPulsar);
       acciones.appendChild(b);
     });
+    if (this.enDireccion) {
+      this.botonGuardar = this.botonIcono('descargar', T.guardarImprimir, function (ev) { ev.stopPropagation(); self.alternarMenuGuardar(); });
+      this.botonGuardar.setAttribute('aria-haspopup', 'menu');
+      acciones.appendChild(this.botonGuardar);
+    }
     var info = crear('button', 'cg-boton cg-boton-icono');
     info.type = 'button';
     info.innerHTML = icono('info');
@@ -1619,6 +1627,11 @@
       else if (self.vista === 'presentacion') { self.salirPresentacion(); ev.preventDefault(); ev.stopPropagation(); }
     });
     // En la página del visor, Escape funciona aunque el foco no esté dentro.
+    // Ctrl+P (o el menú del navegador) imprime la hoja preparada, no la pantalla.
+    if (!this.escuchaImpresion) {
+      this.escuchaImpresion = true;
+      window.addEventListener('beforeprint', function () { self.prepararImpresion(); });
+    }
     if (this.enDireccion && !this.escuchaEscape) {
       this.escuchaEscape = true;
       document.addEventListener('keydown', function (ev) {
@@ -2158,6 +2171,352 @@
     boton.title = rotulo;
     boton.setAttribute('aria-label', rotulo);
   };
+
+  /* ======================================================================
+   * Guardar o imprimir (ADR 12)
+   * ==================================================================== */
+  Visor.prototype.alternarMenuGuardar = function () {
+    var self = this, T = this.T;
+    if (this.menuGuardar) { this.cerrarMenuGuardar(); return; }
+    var menu = crear('div', 'cg-menu');
+    menu.setAttribute('role', 'menu');
+    function opcion(ic, rotulo, ayuda, accion) {
+      var b = crear('button', 'cg-menu-opcion');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.innerHTML = icono(ic) + '<span><strong></strong><small></small></span>';
+      b.querySelector('strong').textContent = rotulo;
+      b.querySelector('small').textContent = ayuda;
+      b.addEventListener('click', function () { self.cerrarMenuGuardar(); accion(); });
+      menu.appendChild(b);
+    }
+    opcion('imagenIcono', T.imagenPNG, T.imagenPNGAyuda, function () { self.guardarImagen(); });
+    opcion('imprimir', T.imprimir, T.imprimirAyuda, function () { self.imprimir(); });
+    this.el.appendChild(menu);
+    this.menuGuardar = menu;
+    menu.querySelector('button').focus();
+    this.alCerrarMenuGuardar = function (ev) {
+      if (ev.type === 'keydown' && ev.key !== 'Escape') return;
+      if (ev.type === 'click' && menu.contains(ev.target)) return;
+      self.cerrarMenuGuardar();
+    };
+    setTimeout(function () {
+      document.addEventListener('click', self.alCerrarMenuGuardar);
+      document.addEventListener('keydown', self.alCerrarMenuGuardar);
+    }, 0);
+  };
+  Visor.prototype.cerrarMenuGuardar = function () {
+    if (!this.menuGuardar) return;
+    this.menuGuardar.remove();
+    this.menuGuardar = null;
+    document.removeEventListener('click', this.alCerrarMenuGuardar);
+    document.removeEventListener('keydown', this.alCerrarMenuGuardar);
+  };
+
+  /* Aviso breve abajo, que se cierra al tocarlo. */
+  Visor.prototype.avisar = function (texto, accion) {
+    var viejo = this.el.querySelector('.cg-aviso');
+    if (viejo) viejo.remove();
+    var a = crear('div', 'cg-aviso', texto);
+    a.setAttribute('role', 'status');
+    if (accion) {
+      var b = crear('button', 'cg-aviso-accion', accion.rotulo);
+      b.type = 'button';
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); a.remove(); accion.hacer(); });
+      a.appendChild(b);
+    }
+    a.addEventListener('click', function () { a.remove(); });
+    this.el.appendChild(a);
+    setTimeout(function () { if (a.parentNode) a.remove(); }, 8000);
+  };
+
+  /* --- Hoja para imprimir: todos los hechos por eras, con imágenes y fuentes --- */
+  Visor.prototype.prepararImpresion = function () {
+    var m = this.modelo, T = this.T;
+    if (!m) return;
+    var viejo = this.el.querySelector('.cg-impresion');
+    if (viejo) viejo.remove();
+    var hoja = crear('div', 'cg-impresion');
+    hoja.appendChild(crear('h1', null, m.titulo));
+    if (m.descripcion) hoja.appendChild(crear('p', 'cg-imp-descripcion', m.descripcion));
+    var primero = m.hechos[0], ultimo = m.hechos[m.hechos.length - 1];
+    var meta = [];
+    if (primero) meta.push(T.hechos(m.hechos.length) + ' · ' + textoFecha(primero.fechaInicio, T) + ' – ' + textoFecha(ultimo.fechaFin || ultimo.fechaInicio, T));
+    if (m.autoria) meta.push(m.autoria);
+    if (m.licencia) meta.push(m.licencia);
+    hoja.appendChild(crear('p', 'cg-imp-meta', meta.join(' · ')));
+    if (m.carriles.length > 1) {
+      var ley = crear('p', 'cg-imp-leyenda');
+      m.carriles.forEach(function (c) {
+        if (!c.nombre) return;
+        var chip = crear('span', 'cg-chip', c.nombre);
+        chip.style.setProperty('--cg-color', c.color);
+        ley.appendChild(chip);
+      });
+      hoja.appendChild(ley);
+    }
+    var eraActual = null;
+    m.hechos.forEach(function (h) {
+      var era = null;
+      m.eras.forEach(function (e) { if (h.t0 >= e.t0 && h.t0 < e.t1) era = e; });
+      if (era && era !== eraActual) { eraActual = era; hoja.appendChild(crear('h2', 'cg-imp-era', era.nombre)); }
+      var art = crear('article', 'cg-imp-hecho');
+      art.style.setProperty('--cg-color', h.carril.color);
+      if (h.imagen) {
+        var img = document.createElement('img');
+        img.src = h.imagen.src; img.alt = h.imagen.alt || h.titulo;
+        art.appendChild(img);
+      }
+      art.appendChild(crear('p', 'cg-imp-fecha', textoFechasHecho(h, T) + (h.carril.nombre && m.carriles.length > 1 ? ' · ' + h.carril.nombre : '')));
+      art.appendChild(crear('h3', null, h.titulo));
+      var tx = crear('div', 'cg-imp-texto');
+      tx.innerHTML = textoAHtml(h.texto);
+      art.appendChild(tx);
+      if (h.fuentes.length) {
+        var f = crear('p', 'cg-imp-fuentes');
+        f.textContent = T.fuentes + ': ' + h.fuentes.map(function (x) { return x.titulo + (x.titulo !== x.url ? ' (' + x.url + ')' : ''); }).join(' · ');
+        art.appendChild(f);
+      }
+      hoja.appendChild(art);
+    });
+    var conImagen = m.hechos.filter(function (h) { return h.imagen; });
+    if (conImagen.length) {
+      hoja.appendChild(crear('h2', 'cg-imp-era', T.creditosImpresion));
+      var ul = crear('ul', 'cg-imp-creditos');
+      conImagen.forEach(function (h) {
+        ul.appendChild(crear('li', null, h.titulo + ': ' + [h.imagen.autor, h.imagen.licencia, h.imagen.fuente].filter(Boolean).join(' · ')));
+      });
+      hoja.appendChild(ul);
+    }
+    hoja.appendChild(crear('p', 'cg-imp-pie', T.hechaCon + ' · cronografia.github.io'));
+    this.el.appendChild(hoja);
+  };
+
+  Visor.prototype.imprimir = function () {
+    this.prepararImpresion();
+    var hoja = this.el.querySelector('.cg-impresion');
+    var imagenes = hoja ? [].slice.call(hoja.querySelectorAll('img')) : [];
+    // Se espera a que carguen las imágenes (como mucho 4 s) antes de abrir el diálogo.
+    var pendientes = imagenes.filter(function (i) { return !i.complete; }).map(function (i) {
+      return new Promise(function (r) { i.onload = i.onerror = r; });
+    });
+    Promise.race([Promise.all(pendientes), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { window.print(); });
+  };
+
+  /* --- Imagen del eje (PNG), dibujada a partir de lo que hay en pantalla --- */
+  Visor.prototype.guardarImagen = function () {
+    var self = this, T = this.T;
+    this.crearImagen().then(function (r) {
+      var nombre = (self.modelo.titulo || 'linea-de-tiempo').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.png';
+      var url = URL.createObjectURL(r.blob);
+      var a = crear('a');
+      a.href = url; a.download = nombre;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+      var accion = window.ClipboardItem && navigator.clipboard && navigator.clipboard.write ? {
+        rotulo: T.copiarImagen,
+        hacer: function () {
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': r.blob })]).then(function () { self.avisar(T.imagenCopiada); });
+        }
+      } : null;
+      self.avisar(r.sinFotos ? T.sinFotosPNG : nombre, accion);
+    }).catch(function (e) { self.avisar(String((e && e.message) || e)); });
+  };
+
+  /*
+   * Monta un eje aparte, fuera de la vista, con la misma zona que se está
+   * viendo, y lo copia a un lienzo leyendo dónde ha quedado cada pieza.
+   * Devuelve una promesa de { blob, sinFotos }.
+   */
+  Visor.prototype.crearImagen = function () {
+    var self = this, m = this.modelo, T = this.T;
+    var ANCHO = 1600, ALTO_EJE = Math.max(460, Math.min(900, 140 + m.carriles.length * 190)), CABEZA = 76, PIE = 46, ESCALA = 2;
+    var ver = this.eje ? [this.eje.t0, this.eje.t1] : (m.vistaInicial ? [m.vistaInicial.t0, m.vistaInicial.t1] : null);
+    var fuera = crear('div', 'cg-fuera');
+    fuera.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + ANCHO + 'px;height:' + ALTO_EJE + 'px;display:flex;flex-direction:column;';
+    this.el.appendChild(fuera);
+    var eje = new Eje(fuera, m, { compacto: false });
+    eje.observador && eje.observador.disconnect();
+    eje.medir();
+    if (ver) eje.fijar(ver[0], ver[1]); else eje.verTodo(false);
+    if (this.seleccion) eje.seleccionar(null);
+    eje.dibujar();
+    var estilo = getComputedStyle(this.el);
+    var v = function (n) { return estilo.getPropertyValue(n).trim(); };
+    var colores = { fondo: v('--cg-fondo'), superficie: v('--cg-superficie'), texto: v('--cg-texto'), suave: v('--cg-suave'), linea: v('--cg-linea'), lineaFuerte: v('--cg-linea-fuerte'), acento: v('--cg-acento') };
+    var fuente = v('--cg-fuente') || 'sans-serif';
+    var pctFondo = parseFloat(v('--cg-era-fondo')) || 11, pctFranja = parseFloat(v('--cg-era-franja')) || 42;
+
+    function posicion(elm) {
+      var t = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(elm.style.transform) || /translateX\((-?[\d.]+)px\)/.exec(elm.style.transform);
+      return t ? { x: parseFloat(t[1]), y: t[2] != null ? parseFloat(t[2]) : 0 } : { x: 0, y: 0 };
+    }
+    function visible(elm) { return elm.style.display !== 'none' && !elm.hidden; }
+
+    // Las miniaturas, cargadas de nuevo para poder dibujarlas en el lienzo.
+    var sinFotos = false;
+    var cargas = {};
+    m.hechos.forEach(function (h) {
+      var t = eje.tarjetas[h.id];
+      if (!h.imagen || !visible(t)) return;
+      cargas[h.id] = new Promise(function (resolver) {
+        var img = new Image();
+        if (/^https?:/i.test(h.imagen.src)) img.crossOrigin = 'anonymous';
+        img.onload = function () { resolver(img); };
+        img.onerror = function () { resolver(null); };
+        img.src = h.imagen.src;
+        setTimeout(function () { resolver(null); }, 6000);
+      });
+    });
+    var ids = Object.keys(cargas);
+    return Promise.all(ids.map(function (k) { return cargas[k]; })).then(function (imgs) {
+      var miniaturas = {};
+      ids.forEach(function (k, i) { if (imgs[i]) miniaturas[k] = imgs[i]; });
+
+      function dibujar(conFotos) {
+        var lienzo = document.createElement('canvas');
+        lienzo.width = ANCHO * ESCALA; lienzo.height = (CABEZA + ALTO_EJE + PIE) * ESCALA;
+        var c = lienzo.getContext('2d');
+        c.scale(ESCALA, ESCALA);
+        c.fillStyle = colores.fondo; c.fillRect(0, 0, ANCHO, CABEZA + ALTO_EJE + PIE);
+        // Cabecera: título y descripción.
+        c.fillStyle = colores.texto; c.font = '700 28px ' + fuente; c.textBaseline = 'alphabetic';
+        c.fillText(recortar(c, m.titulo, ANCHO - 48), 24, 42);
+        if (m.descripcion) { c.fillStyle = colores.suave; c.font = '400 16px ' + fuente; c.fillText(recortar(c, m.descripcion, ANCHO - 48), 24, 66); }
+        c.save();
+        c.translate(0, CABEZA);
+        c.beginPath(); c.rect(0, 0, ANCHO, ALTO_EJE); c.clip();
+        // Eras.
+        eje.bandas.forEach(function (b) {
+          if (!visible(b.el)) return;
+          var p = posicion(b.el), w = parseFloat(b.el.style.width) || 0;
+          c.fillStyle = mezclar(b.era.color, pctFondo / 100, colores.fondo); c.fillRect(p.x, 26, w, ALTO_EJE - 26);
+          c.fillStyle = mezclar(b.era.color, pctFranja / 100, colores.superficie); c.fillRect(p.x, 26, w, 24);
+          c.fillStyle = mezclar(b.era.color, 0.75, colores.fondo); c.fillRect(p.x, 26, 2, ALTO_EJE - 26);
+          if (!b.nombre.hidden) { c.fillStyle = colores.texto; c.font = '700 11.5px ' + fuente; c.fillText(recortar(c, b.era.nombre.toUpperCase(), w - 16), p.x + 8, 42); }
+        });
+        // Rejilla y escala.
+        c.fillStyle = colores.superficie; c.fillRect(0, 0, ANCHO, 26);
+        c.fillStyle = colores.linea; c.fillRect(0, 25, ANCHO, 1);
+        [].forEach.call(eje.capaEscala.children, function (et) {
+          var x = posicion(et).x;
+          c.fillStyle = colores.linea; c.fillRect(x, 26, 1, ALTO_EJE - 26);
+          c.fillStyle = colores.lineaFuerte; c.fillRect(x, 15, 1, 11);
+          var fuerte = et.classList.contains('cg-marca-fuerte');
+          c.fillStyle = fuerte ? colores.texto : colores.suave; c.font = (fuerte ? '600' : '400') + ' 12px ' + fuente;
+          c.fillText(et.textContent, x + 5, 17);
+        });
+        // Carriles.
+        eje.rotulos.forEach(function (r) {
+          if (!visible(r.el)) return;
+          var y = posicion(r.el).y;
+          c.fillStyle = colores.linea; c.fillRect(0, y, ANCHO, 1);
+          c.fillStyle = r.carril.color; c.beginPath(); c.arc(16, y + 12, 4.5, 0, Math.PI * 2); c.fill();
+          c.fillStyle = colores.suave; c.font = '600 12px ' + fuente; c.fillText(r.carril.nombre, 27, y + 16);
+        });
+        // Periodos y hechos ocultos.
+        m.hechos.forEach(function (h) {
+          var b = eje.barras[h.id];
+          if (b && visible(b)) { var p = posicion(b); c.globalAlpha = 0.55; c.fillStyle = h.carril.color; redondo(c, p.x, p.y, parseFloat(b.style.width) || 0, 5, 3); c.fill(); c.globalAlpha = 1; }
+          var o = eje.marcasOcultas[h.id];
+          if (o && visible(o)) { var q = posicion(o); c.globalAlpha = 0.45; c.fillStyle = h.carril.color; c.beginPath(); c.arc(q.x + 4, q.y + 4, 4, 0, Math.PI * 2); c.fill(); c.globalAlpha = 1; }
+        });
+        // Tarjetas.
+        m.hechos.forEach(function (h) {
+          var t = eje.tarjetas[h.id];
+          if (!visible(t)) return;
+          var p = posicion(t), w = parseFloat(t.style.width), al = parseFloat(t.style.height);
+          c.save();
+          c.shadowColor = 'rgba(0,0,0,0.12)'; c.shadowBlur = 6; c.shadowOffsetY = 1;
+          c.fillStyle = colores.superficie; redondo(c, p.x, p.y, w, al, 8); c.fill();
+          c.restore();
+          c.strokeStyle = colores.linea; c.lineWidth = 1; redondo(c, p.x + 0.5, p.y + 0.5, w - 1, al - 1, 8); c.stroke();
+          c.fillStyle = h.carril.color; c.fillRect(p.x, p.y, 4, al);
+          var x = p.x + 4;
+          var foto = conFotos && miniaturas[h.id];
+          if (h.imagen) {
+            if (foto) {
+              var lado = Math.min(foto.naturalWidth, foto.naturalHeight * 54 / al);
+              var alto = lado * al / 54;
+              c.drawImage(foto, (foto.naturalWidth - lado) / 2, (foto.naturalHeight - alto) / 2, lado, alto, x, p.y, 54, al);
+            } else { c.fillStyle = colores.linea; c.fillRect(x, p.y, 54, al); }
+            x += 54;
+          }
+          var fecha = t.querySelector('.cg-hecho-fecha');
+          c.fillStyle = colores.suave; c.font = '600 11px ' + fuente;
+          c.fillText(recortar(c, fecha ? fecha.textContent : '', w - (x - p.x) - 16), x + 8, p.y + 15);
+          c.fillStyle = colores.texto; c.font = '600 13.5px ' + fuente;
+          lineas(c, h.titulo, w - (x - p.x) - 16, 2).forEach(function (l, i) { c.fillText(l, x + 8, p.y + 32 + i * 16.5); });
+        });
+        c.restore();
+        // Pie: qué es, qué zona y dónde verla.
+        var yPie = CABEZA + ALTO_EJE;
+        c.fillStyle = colores.linea; c.fillRect(0, yPie, ANCHO, 1);
+        c.fillStyle = colores.suave; c.font = '400 14px ' + fuente;
+        var zona = textoAnio(Math.floor(eje.t0), T) + ' – ' + textoAnio(Math.floor(eje.t1), T);
+        c.fillText(recortar(c, m.titulo + ' · ' + zona, ANCHO - 420), 24, yPie + 28);
+        c.textAlign = 'right'; c.fillStyle = colores.acento; c.font = '600 14px ' + fuente;
+        c.fillText(T.hechaCon + ' · cronografia.github.io', ANCHO - 24, yPie + 28);
+        c.textAlign = 'left';
+        return lienzo;
+      }
+
+      function aBlob(lienzo) {
+        return new Promise(function (resolver, rechazar) {
+          try { lienzo.toBlob(function (b) { b ? resolver(b) : rechazar(new Error('PNG')); }, 'image/png'); } catch (e) { rechazar(e); }
+        });
+      }
+      return aBlob(dibujar(true)).catch(function () {
+        // Lienzo «contaminado» (fotos desde el disco): se repite sin fotos.
+        sinFotos = true;
+        return aBlob(dibujar(false));
+      }).then(function (blob) {
+        fuera.remove();
+        return { blob: blob, sinFotos: sinFotos };
+      }, function (e) { fuera.remove(); throw e; });
+    });
+  };
+
+  function recortar(c, texto, ancho) {
+    texto = String(texto || '');
+    if (c.measureText(texto).width <= ancho) return texto;
+    while (texto.length > 1 && c.measureText(texto + '…').width > ancho) texto = texto.slice(0, -1);
+    return texto + '…';
+  }
+  function lineas(c, texto, ancho, maximo) {
+    var palabras = String(texto || '').split(/\s+/), res = [], linea = '';
+    for (var i = 0; i < palabras.length; i++) {
+      var prueba = linea ? linea + ' ' + palabras[i] : palabras[i];
+      if (c.measureText(prueba).width > ancho && linea) {
+        res.push(linea); linea = palabras[i];
+        if (res.length === maximo) { res[maximo - 1] = recortar(c, res[maximo - 1] + ' ' + palabras.slice(i).join(' '), ancho); return res; }
+      } else linea = prueba;
+    }
+    if (linea) res.push(res.length === maximo - 1 ? recortar(c, linea, ancho) : linea);
+    return res.slice(0, maximo);
+  }
+  function redondo(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  /* Mezcla un color #rrggbb con otro (cualquier formato CSS) en la proporción dada. */
+  function mezclar(hex, proporcion, base) {
+    var a = aRgb(hex), b = aRgb(base) || [255, 255, 255];
+    if (!a) return base;
+    return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(a[i] * proporcion + b[i] * (1 - proporcion)); }).join(',') + ')';
+  }
+  function aRgb(col) {
+    col = String(col || '').trim();
+    var m = /^#([0-9a-f]{6})$/i.exec(col);
+    if (m) { var n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    m = /^#([0-9a-f]{3})$/i.exec(col);
+    if (m) return m[1].split('').map(function (x) { return parseInt(x + x, 16); });
+    m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(col);
+    return m ? [+m[1], +m[2], +m[3]] : null;
+  }
 
   /* ======================================================================
    * Preferencias del lector (tema y última vista), en su navegador.

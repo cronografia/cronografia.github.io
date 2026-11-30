@@ -199,7 +199,11 @@ export const T = {
   preparandoPaquete: 'Preparando el paquete…',
   paqueteListo: (n, peso) => `Paquete «${n}» listo (${peso}).`,
   estiloPropio: 'Este paquete lleva un estilo propio (estilo.css), que se conserva al descargarlo.',
-  quitarEstiloPropio: 'Quitar el estilo propio'
+  quitarEstiloPropio: 'Quitar el estilo propio',
+  imagenPNG: 'Guardar el eje como imagen (PNG)',
+  imagenPNGAyuda: 'Lo que se ve ahora en la vista previa, con un pie que dice qué es y dónde verla.',
+  imprimir: 'Imprimir o guardar en PDF',
+  imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.'
 };
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',

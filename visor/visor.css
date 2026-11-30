@@ -675,9 +675,7 @@
   .cg-raiz *, .cg-raiz *::before, .cg-raiz *::after { animation: none !important; transition: none !important; }
 }
 
-@media print {
-  .cg-mandos, .cg-minimapa, .cg-acciones, .cg-vistas, .cg-nav { display: none !important; }
-}
+
 
 /* ======================================================================
  * Estilos de serie (datos.estilo.base). «claro» es el de arriba, que sigue
@@ -786,4 +784,56 @@
 @media (max-width: 760px) {
   .cg-inmersivo .cg-diapo { padding-top: 58px; }
   .cg-inmersivo .cg-diapo-portada { padding-top: 14px; }
+}
+
+/* ---------- Guardar o imprimir ---------- */
+.cg-menu {
+  position: absolute; top: calc(var(--cg-cabecera) - 4px); right: 10px; z-index: 20;
+  width: min(360px, calc(100% - 20px)); padding: 6px;
+  background: var(--cg-superficie); border: 1px solid var(--cg-linea); border-radius: 14px;
+  box-shadow: var(--cg-sombra-alta);
+}
+.cg-menu-opcion {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; text-align: left; cursor: pointer;
+}
+.cg-menu-opcion:hover, .cg-menu-opcion:focus-visible { background: var(--cg-superficie-2); }
+.cg-menu-opcion .cg-icono { margin-top: 2px; color: var(--cg-acento); }
+.cg-menu-opcion strong { display: block; font-size: 15px; }
+.cg-menu-opcion small { display: block; margin-top: 2px; color: var(--cg-suave); font-size: 13px; line-height: 1.35; }
+@media (max-width: 760px) {
+  .cg-menu { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; border-radius: 18px; }
+}
+.cg-aviso {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100% - 24px);
+  padding: 11px 14px 11px 18px; border-radius: 12px;
+  background: #24262b; color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); cursor: pointer; font-size: 14.5px;
+}
+.cg-aviso-accion { border: 0; background: transparent; color: #9cc0ff; font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+
+/* ---------- Hoja para imprimir (ADR 12) ---------- */
+.cg-impresion { display: none; }
+@media print {
+  @page { margin: 16mm 15mm; }
+  html, body { height: auto !important; background: #fff !important; }
+  .cg-raiz { height: auto !important; overflow: visible !important; display: block !important; background: #fff !important; color: #111 !important;
+    --cg-texto: #111; --cg-suave: #555; --cg-linea: #ccc; --cg-superficie: #fff; --cg-fondo: #fff; }
+  .cg-raiz > :not(.cg-impresion) { display: none !important; }
+  .cg-impresion { display: block !important; font-size: 10.5pt; line-height: 1.45; color: #111; }
+  .cg-impresion h1 { font-size: 22pt; margin: 0 0 4pt; line-height: 1.15; }
+  .cg-imp-descripcion { font-size: 12pt; color: #444; margin: 0 0 4pt; }
+  .cg-imp-meta { color: #555; margin: 0 0 8pt; font-size: 9.5pt; }
+  .cg-imp-leyenda { display: flex; flex-wrap: wrap; gap: 4pt; margin: 0 0 6pt; }
+  .cg-imp-leyenda .cg-chip { border-color: #ccc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cg-imp-era { font-size: 11pt; text-transform: uppercase; letter-spacing: 0.06em; color: #555; margin: 14pt 0 6pt; padding-bottom: 3pt; border-bottom: 1px solid #ccc; break-after: avoid; }
+  .cg-imp-hecho { display: flow-root; break-inside: avoid; margin: 0 0 9pt; padding: 2pt 0 2pt 9pt; border-left: 3pt solid var(--cg-color);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cg-imp-hecho img { float: right; width: 34mm; max-height: 42mm; object-fit: cover; margin: 0 0 4pt 8pt; border-radius: 3pt; }
+  .cg-imp-fecha { margin: 0; font-weight: 700; font-size: 9.5pt; color: #444; }
+  .cg-imp-hecho h3 { margin: 1pt 0 2pt; font-size: 12.5pt; break-after: avoid; }
+  .cg-imp-texto p { margin: 0 0 3pt; }
+  .cg-imp-fuentes { margin: 2pt 0 0; font-size: 8.5pt; color: #555; overflow-wrap: anywhere; }
+  .cg-imp-creditos { font-size: 8.5pt; color: #555; padding-left: 14pt; overflow-wrap: anywhere; }
+  .cg-imp-pie { margin-top: 14pt; font-size: 8.5pt; color: #777; }
 }

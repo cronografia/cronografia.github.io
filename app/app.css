@@ -325,3 +325,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
     animation: ap-aviso 0.2s ease-out;
   }
 }
+
+/* Al imprimir desde el editor sale solo la hoja del visor (ADR 12). */
+@media print {
+  .ap-raiz-editor { height: auto !important; overflow: visible !important; display: block !important; }
+  .ap-barra, .ap-lateral, .ap-aviso, .ap-menu { display: none !important; }
+  .ap-cuerpo, .ap-previa, .ap-visor { display: block !important; height: auto !important; }
+  .ap-raiz-editor[data-modo="editar"] .ap-previa { display: block !important; }
+}
