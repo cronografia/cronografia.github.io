@@ -317,3 +317,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .ap-rotulo-compartir { display: none; }
   .ap-boton-compartir { width: 40px; padding: 0; }
 }
+/* En el móvil, el menú de compartir sale abajo, a todo lo ancho (como la ficha). */
+@media (max-width: 820px) {
+  .ap-menu {
+    position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto;
+    padding: 8px; border-radius: 18px; box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.25);
+    animation: ap-aviso 0.2s ease-out;
+  }
+}
