@@ -40,7 +40,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
       codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
       datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
-      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa'
+      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)'
     },
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
@@ -61,7 +61,7 @@
       avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
       codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
       datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
-      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa'
+      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)'
     },
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
@@ -82,7 +82,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
       codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
       datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
-      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa'
+      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)'
     },
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
@@ -103,7 +103,7 @@
       avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
       codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
       datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
-      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik'
+      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)'
     },
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
@@ -124,7 +124,7 @@
       avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
       codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
       datosNoValidos: 'The timeline data could not be read.',
-      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen'
+      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)'
     }
   };
 
@@ -1483,8 +1483,19 @@
     el.appendChild(this.panel);
 
     el.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !self.panel.hidden) { self.cerrarPanel(); ev.preventDefault(); }
+      if (ev.key !== 'Escape') return;
+      if (!self.panel.hidden) { self.cerrarPanel(); ev.preventDefault(); }
+      else if (self.vista === 'presentacion') { self.salirPresentacion(); ev.preventDefault(); ev.stopPropagation(); }
     });
+    // En la página del visor, Escape funciona aunque el foco no esté dentro.
+    if (this.enDireccion && !this.escuchaEscape) {
+      this.escuchaEscape = true;
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Escape' || ev.defaultPrevented || self.el.contains(ev.target)) return;
+        if (!self.panel.hidden) self.cerrarPanel();
+        else if (self.vista === 'presentacion') self.salirPresentacion();
+      });
+    }
 
     if (!m.hechos.length) {
       this.cuerpo.appendChild(crear('p', 'cg-vacio', T.datosVacios));
@@ -1527,12 +1538,14 @@
     }
   };
   Visor.prototype.actualizarBotonPantalla = function () {
-    if (!this.botonPantalla) return;
     var dentro = elementoEnPantalla() === this.el;
     var rotulo = dentro ? this.T.salirPantalla : this.T.pantalla;
-    this.botonPantalla.innerHTML = icono(dentro ? 'salirPantalla' : 'pantalla');
-    this.botonPantalla.title = rotulo;
-    this.botonPantalla.setAttribute('aria-label', rotulo);
+    [this.botonPantalla, this.botonPantallaPres].forEach(function (b) {
+      if (!b) return;
+      b.innerHTML = icono(dentro ? 'salirPantalla' : 'pantalla');
+      b.title = rotulo;
+      b.setAttribute('aria-label', rotulo);
+    });
   };
 
   /* --- Tema claro u oscuro: de serie, el del sistema --- */
@@ -1620,7 +1633,10 @@
       self.botonesVista[k].setAttribute('aria-selected', activo ? 'true' : 'false');
     });
     var verAnterior = this.eje ? [this.eje.t0, this.eje.t1] : null;
+    if (vista === 'presentacion' && this.vista && this.vista !== 'presentacion') this.vistaAntes = this.vista;
     this.vista = vista;
+    // La presentación ocupa todo: sin la barra de arriba (ADR 8).
+    this.el.classList.toggle('cg-inmersivo', vista === 'presentacion');
     if (this.enDireccion) guardarPreferencia('vista', vista);
     this.cuerpo.textContent = '';
     this.cuerpo.className = 'cg-cuerpo cg-cuerpo-' + vista;
@@ -1896,6 +1912,16 @@
     escena.appendChild(this.botonAnterior);
     escena.appendChild(this.diapo);
     escena.appendChild(this.botonSiguiente);
+    var salida = crear('div', 'cg-salida');
+    if (this.el.requestFullscreen || this.el.webkitRequestFullscreen) {
+      this.botonPantallaPres = crear('button', 'cg-boton cg-boton-icono');
+      this.botonPantallaPres.type = 'button';
+      this.botonPantallaPres.addEventListener('click', function () { self.alternarPantalla(); });
+      salida.appendChild(this.botonPantallaPres);
+      this.actualizarBotonPantalla();
+    }
+    salida.appendChild(this.botonIcono('cerrar', T.salirPresentacion, function () { self.salirPresentacion(); }));
+    escena.appendChild(salida);
     this.cuerpo.appendChild(escena);
 
     var tira = crear('div', 'cg-tira');
@@ -1933,6 +1959,10 @@
     var indice = opciones.hecho ? opciones.hecho.orden : (this.seleccion && m.porId[this.seleccion] ? m.porId[this.seleccion].orden : -1);
     this.irA(indice, { sinAnimar: true, sinMover: !!ver });
     this.eje.dibujar();
+  };
+
+  Visor.prototype.salirPresentacion = function () {
+    this.cambiarVista(this.vistaAntes && this.vistaAntes !== 'presentacion' ? this.vistaAntes : 'eje');
   };
 
   Visor.prototype.irA = function (indice, opciones) {
