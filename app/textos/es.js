@@ -243,6 +243,7 @@ export default {
   transicion: 'Transición de las diapositivas',
   ayudaTransicion: 'Cómo se pasa de una diapositiva a otra en la presentación.',
   transiciones: { deslizar: 'Deslizar', fundido: 'Fundido', acercar: 'Acercar', ninguna: 'Ninguna' },
+  comoVerla: 'Para verla, descomprime el zip y abre index.html. Para seguir editándola, ábrelo con «Abrir archivo».',
   versionN: (v) => 'versión ' + v,
   rutaIA: 'ia/',
   fraseSinWeb: 'Siguiendo estas instrucciones, hazme una línea de tiempo sobre: ',

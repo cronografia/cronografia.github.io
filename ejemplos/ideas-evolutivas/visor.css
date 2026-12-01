@@ -816,6 +816,8 @@
   padding: 11px 14px 11px 18px; border-radius: 12px;
   background: #24262b; color: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); cursor: pointer; font-size: 14.5px;
 }
+.cg-aviso-fijo { max-width: min(560px, calc(100% - 24px)); line-height: 1.4; }
+.cg-aviso-fijo::after { content: "✕"; margin-left: 4px; opacity: 0.7; }
 .cg-aviso-accion { border: 0; background: transparent; color: #9cc0ff; font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
 
 /* ---------- Hoja para imprimir (ADR 12) ---------- */

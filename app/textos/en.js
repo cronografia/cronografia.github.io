@@ -242,6 +242,7 @@ export default {
   transicion: 'Slide transition',
   ayudaTransicion: 'How the slides change in the presentation.',
   transiciones: { deslizar: 'Slide', fundido: 'Fade', acercar: 'Zoom', ninguna: 'None' },
+  comoVerla: 'To view it, unzip the file and open index.html. To keep editing it, open it with “Open file”.',
   versionN: (v) => 'version ' + v,
   rutaIA: 'ia/en/',
   fraseSinWeb: 'Following these instructions, make me a timeline about: ',

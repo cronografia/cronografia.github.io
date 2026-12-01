@@ -242,6 +242,7 @@ export default {
   transicion: 'Diapositiben trantsizioa',
   ayudaTransicion: 'Aurkezpenean diapositiba batetik bestera nola igarotzen den.',
   transiciones: { deslizar: 'Irristatu', fundido: 'Urtu', acercar: 'Hurbildu', ninguna: 'Bat ere ez' },
+  comoVerla: 'Ikusteko, deskonprimitu zipa eta ireki index.html. Editatzen jarraitzeko, ireki «Ireki fitxategia» erabilita.',
   versionN: (v) => v + ' bertsioa',
   rutaIA: 'ia/eu/',
   fraseSinWeb: 'Jarraibide hauei jarraituz, egidazu denbora-lerro bat gai honi buruz: ',

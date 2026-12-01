@@ -242,6 +242,7 @@ export default {
   transicion: 'Transició de les diapositives',
   ayudaTransicion: 'Com es passa d\u2019una diapositiva a una altra a la presentació.',
   transiciones: { deslizar: 'Lliscar', fundido: 'Fos', acercar: 'Apropar', ninguna: 'Cap' },
+  comoVerla: 'Per veure-la, descomprimeix el zip i obre index.html. Per continuar editant-la, obre\u2019l amb «Obrir fitxer».',
   versionN: (v) => 'versió ' + v,
   rutaIA: 'ia/ca/',
   fraseSinWeb: 'Seguint aquestes instruccions, fes-me una línia de temps sobre: ',

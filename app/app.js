@@ -83,7 +83,8 @@ function fechaRelativa(ms) {
 
 /* Avisos que aparecen abajo y se cierran al tocarlos (o solos, a los 7 s). */
 let avisoActual = null;
-function avisar(texto, accion) {
+/* fijo: se queda hasta que se toca (para lo que hay que leer con calma). */
+function avisar(texto, accion, fijo) {
   if (avisoActual) avisoActual.remove();
   const caja = el('div', { clase: 'ap-aviso', role: 'status', title: T.cerrarAviso },
     el('span', { texto }));
@@ -96,7 +97,8 @@ function avisar(texto, accion) {
   caja.addEventListener('click', () => caja.remove());
   document.body.append(caja);
   avisoActual = caja;
-  setTimeout(() => { if (caja.isConnected) caja.remove(); }, 7000);
+  if (fijo) caja.classList.add('ap-aviso-fijo');
+  else setTimeout(() => { if (caja.isConnected) caja.remove(); }, 7000);
 }
 
 /* ========================================================================
@@ -703,7 +705,7 @@ class Editor {
       for (const m of await almacen.listarMedios(this.id)) blobs.set(m.ruta, m.blob);
       const { bytes, nombre } = await crearPaquete(this.datos, blobs, this.datos.estiloCss || null);
       descargarArchivo(bytes, nombre);
-      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)));
+      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)) + ' ' + T.comoVerla, null, true);
     } catch (e) {
       avisar(T.error + ((e && e.message) || e));
     }

@@ -2,6 +2,11 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.2.1] - 2026-12-01
+
+- Al guardar en el disco, el aviso explica cómo verla (descomprimir el zip y abrir
+  index.html) y cómo seguir editándola, y se queda hasta que se toca.
+
 ## [1.2.0] - 2026-12-01
 
 - **Guardar en el disco desde cualquier página que enseña una línea** (el
