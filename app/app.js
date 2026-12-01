@@ -440,8 +440,8 @@ class Editor {
       alinput: (ev) => this.cambiar('titulo', (d) => { d.titulo = ev.target.value; }, { sinPintar: true })
     });
     this.botonesModo = el('div', { clase: 'ap-modo-movil', role: 'tablist' },
-      el('button', { type: 'button', 'data-modo': 'editar', alclick: () => this.cambiarModoMovil('editar') }, icono('lapiz'), T.verEditar),
-      el('button', { type: 'button', 'data-modo': 'ver', alclick: () => this.cambiarModoMovil('ver') }, icono('ojo'), T.verPrevia));
+      el('button', { type: 'button', role: 'tab', 'data-modo': 'editar', alclick: () => this.cambiarModoMovil('editar') }, icono('lapiz'), T.verEditar),
+      el('button', { type: 'button', role: 'tab', 'data-modo': 'ver', alclick: () => this.cambiarModoMovil('ver') }, icono('ojo'), T.verPrevia));
     const barra = el('header', { clase: 'ap-barra' },
       el('a', { clase: 'ap-boton-icono', href: '#/', title: T.volver, 'aria-label': T.volver }, icono('atras')),
       this.campoTitulo,
@@ -461,7 +461,7 @@ class Editor {
     this.lateral = el('aside', { clase: 'ap-lateral' }, this.pestanas, this.contenido);
     this.contenedorPrevia = el('div', { clase: 'ap-visor' });
     this.previa = el('section', { clase: 'ap-previa', 'aria-label': T.previa }, this.contenedorPrevia);
-    this.cuerpo = el('div', { clase: 'ap-cuerpo' }, this.lateral, this.previa);
+    this.cuerpo = el('main', { clase: 'ap-cuerpo' }, el('h1', { clase: 'ap-solo-lector', texto: this.datos.titulo || T.sinTitulo }), this.lateral, this.previa);
     raiz.append(barra, this.cuerpo);
 
     this.visor = C.montar(this.contenedorPrevia, this.datos, {
@@ -970,7 +970,7 @@ class Editor {
 
     // Texto con botones de formato
     const area = el('textarea', {
-      rows: '6', 'data-foco': 'texto-' + id,
+      rows: '6', 'data-foco': 'texto-' + id, 'aria-label': T.texto,
       alinput: (ev) => editar('texto', (x) => { x.texto = ev.target.value; })
     });
     area.value = h.texto || '';

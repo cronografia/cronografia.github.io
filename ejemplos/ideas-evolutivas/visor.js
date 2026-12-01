@@ -767,7 +767,8 @@
       b.dataset.id = h.id;
       b.style.setProperty('--cg-color', h.carril.color);
       var fecha = textoFechasHecho(h, T);
-      b.setAttribute('aria-label', fecha + ': ' + h.titulo);
+      // En la tira compacta solo se ve el título: el nombre lo lleva delante, y luego la fecha.
+      if (self.compacto) b.setAttribute('aria-label', h.titulo + ', ' + fecha);
       b.title = fecha + ' · ' + h.titulo;
       if (h.imagen && !self.compacto) {
         var marco = crear('span', 'cg-hecho-img');
@@ -1601,7 +1602,7 @@
     this.actualizarBotonTema();
 
     // Cuerpo
-    this.cuerpo = crear('main', 'cg-cuerpo');
+    this.cuerpo = crear(this.enDireccion ? 'main' : 'div', 'cg-cuerpo');
     el.appendChild(this.cuerpo);
 
     // Panel lateral (ficha o información)
@@ -2052,7 +2053,7 @@
     this.botonSiguiente = crear('button', 'cg-nav cg-nav-siguiente');
     [this.botonAnterior, this.botonSiguiente].forEach(function (b, i) {
       b.type = 'button';
-      b.innerHTML = icono(i ? 'siguiente' : 'anterior') + '<span class="cg-nav-txt"><span class="cg-nav-fecha"></span><span class="cg-nav-titulo"></span></span>';
+      b.innerHTML = icono(i ? 'siguiente' : 'anterior') + '<span class="cg-solo-lector"></span><span class="cg-nav-txt"><span class="cg-nav-fecha"></span><span class="cg-nav-titulo"></span></span>';
       b.addEventListener('click', function () { self.irA(self.indice + (i ? 1 : -1)); });
     });
     this.diapo = crear('article', 'cg-diapo');
@@ -2070,6 +2071,7 @@
     }
     salida.appendChild(this.botonIcono('cerrar', T.salirPresentacion, function () { self.salirPresentacion(); }));
     escena.appendChild(salida);
+    if (this.enDireccion) escena.appendChild(crear('h1', 'cg-solo-lector', m.titulo));
     this.cuerpo.appendChild(escena);
 
     var tira = crear('div', 'cg-tira');
@@ -2166,10 +2168,9 @@
     boton.disabled = desactivado;
     boton.querySelector('.cg-nav-fecha').textContent = h ? textoFechasHecho(h, T) : '';
     boton.querySelector('.cg-nav-titulo').textContent = h ? h.titulo : (esPortada ? T.portada : '');
-    var rotulo = (boton.classList.contains('cg-nav-anterior') ? T.anterior : T.siguiente) +
-      (h ? ': ' + h.titulo : (esPortada ? ': ' + T.portada : ''));
-    boton.title = rotulo;
-    boton.setAttribute('aria-label', rotulo);
+    var direccion = boton.classList.contains('cg-nav-anterior') ? T.anterior : T.siguiente;
+    boton.querySelector('.cg-solo-lector').textContent = direccion + (h || esPortada ? ': ' : '') + (!h && esPortada ? T.portada : '');
+    boton.title = direccion + (h ? ': ' + h.titulo : (esPortada ? ': ' + T.portada : ''));
   };
 
   /* ======================================================================

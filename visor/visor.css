@@ -557,7 +557,7 @@
 .cg-diapo-medio .cg-figura img { max-height: min(56vh, 520px); }
 .cg-diapo-texto { max-width: 640px; }
 .cg-diapo-texto .cg-ficha-titulo { font-size: clamp(26px, 3.2vw, 38px); }
-.cg-diapo-texto .cg-ficha-fecha { font-size: 16px; color: var(--cg-color, var(--cg-acento)); filter: saturate(1.1); }
+.cg-diapo-texto .cg-ficha-fecha { font-size: 16px; color: color-mix(in srgb, var(--cg-color, var(--cg-acento)) 55%, var(--cg-texto)); }
 .cg-diapo-texto .cg-ficha-texto { font-size: 18px; }
 .cg-diapo-portada { justify-items: center; text-align: center; }
 .cg-portada { max-width: 760px; }
@@ -837,3 +837,6 @@
   .cg-imp-creditos { font-size: 8.5pt; color: #555; padding-left: 14pt; overflow-wrap: anywhere; }
   .cg-imp-pie { margin-top: 14pt; font-size: 8.5pt; color: #777; }
 }
+
+/* Texto solo para lectores de pantalla. */
+.cg-solo-lector { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

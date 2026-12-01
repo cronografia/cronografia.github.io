@@ -58,7 +58,7 @@ Si eres una persona: copia la frase que te da la aplicación con el botón «Hac
 
 <h2>5. Formato</h2>
 <p>Primero, los datos de la línea; después, un bloque por hecho, que empieza con <code>HECHO:</code>. Cada dato va en su línea, con su clave en mayúsculas seguida de dos puntos. El texto puede ocupar varias líneas.</p>
-<pre><code>TÍTULO: Las ideas evolutivas
+<pre tabindex="0"><code>TÍTULO: Las ideas evolutivas
 DESCRIPCIÓN: De Aristóteles a la genómica: cómo se ha llegado a entender que las especies cambian.
 IDIOMA: es
 TEMA: Ideas y teorías
@@ -123,13 +123,13 @@ FUENTE: Scala naturae (Wikipedia) | https://es.wikipedia.org/wiki/Scala_naturae<
 
 <h2>7. Si puedes ejecutar código: el enlace</h2>
 <p>El enlace es <code>https://cronografia.github.io/ver/#d=</code> seguido del texto del bloque comprimido con <em>deflate</em> sin cabeceras y codificado en base64 para direcciones (sin los <code>=</code> finales). En Python:</p>
-<pre><code>import zlib, base64
+<pre tabindex="0"><code>import zlib, base64
 texto = '''…aquí, el texto del bloque…'''
 c = zlib.compressobj(9, zlib.DEFLATED, -15)
 datos = c.compress(texto.encode('utf-8')) + c.flush()
 print('https://cronografia.github.io/ver/#d=' + base64.urlsafe_b64encode(datos).decode().rstrip('='))</code></pre>
 <p>En JavaScript (navegador o Node 18 o posterior):</p>
-<pre><code>const texto = `…aquí, el texto del bloque…`;
+<pre tabindex="0"><code>const texto = `…aquí, el texto del bloque…`;
 const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
 const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
 let binario = ''; for (const b of bytes) binario += String.fromCharCode(b);
