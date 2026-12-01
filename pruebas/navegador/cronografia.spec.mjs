@@ -126,3 +126,29 @@ test('accesibilidad: sin fallos de axe en las pantallas principales', async ({ p
   await page.goto('ia/');
   await sinFallosDeAccesibilidad(page, '/ia');
 });
+
+test('el visor comparte: copiar el enlace desde el ejemplo y abrirlo', async ({ page, context, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit no deja leer el portapapeles en las pruebas');
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje');
+  await page.getByRole('button', { name: 'Guardar o compartir' }).click();
+  await expect(page.getByRole('menuitem', { name: /Copiar el enlace/ })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: /incrustarla/ })).toBeVisible();
+  await page.getByRole('menuitem', { name: /Copiar el enlace/ }).click();
+  await expect(page.locator('.cg-aviso')).toContainText('Enlace copiado');
+  const enlace = await page.evaluate(() => navigator.clipboard.readText());
+  expect(enlace).toContain('/ver/#d=');
+  await page.goto(enlace.replace('https://cronografia.github.io/', 'http://localhost:4291/'));
+  await expect(page.locator('.cg-hecho')).toHaveCount(36);
+});
+
+test('«Editar una copia» desde el ejemplo guarda la línea con sus imágenes', async ({ page }) => {
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje');
+  await page.getByRole('button', { name: 'Editar una copia' }).click();
+  await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(36, { timeout: 20000 });
+  const medios = await page.evaluate(async () => {
+    const db = await new Promise((r) => { const q = indexedDB.open('cronografia'); q.onsuccess = () => r(q.result); });
+    return new Promise((r) => { const q = db.transaction('medios').objectStore('medios').count(); q.onsuccess = () => r(q.result); });
+  });
+  expect(medios).toBe(19);
+});

@@ -22,7 +22,9 @@ for (const nombre of readdirSync(join(raiz, 'ejemplos'))) {
   copyFileSync(join(visor, 'visor.js'), join(carpeta, 'visor.js'));
   copyFileSync(join(visor, 'visor.css'), join(carpeta, 'visor.css'));
   if (!existsSync(join(carpeta, 'estilo.css'))) copyFileSync(join(visor, 'estilo.css'), join(carpeta, 'estilo.css'));
+  // Los ejemplos están dentro de la aplicación: el visor ofrece «Editar una copia».
   const html = plantilla
+    .replace('<link rel="stylesheet" href="visor.css">', '<meta name="cronografia-app" content="../../">\n<link rel="stylesheet" href="visor.css">')
     .replaceAll('{{IDIOMA}}', escapar(datos.idioma || 'es'))
     .replaceAll('{{VERSION}}', version)
     .replaceAll('{{TITULO}}', escapar(datos.titulo || 'Cronografía'));

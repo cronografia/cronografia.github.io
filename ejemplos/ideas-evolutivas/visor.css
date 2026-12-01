@@ -801,6 +801,8 @@
 .cg-menu-opcion .cg-icono { margin-top: 2px; color: var(--cg-acento); }
 .cg-menu-opcion strong { display: block; font-size: 15px; }
 .cg-menu-opcion small { display: block; margin-top: 2px; color: var(--cg-suave); font-size: 13px; line-height: 1.35; }
+.cg-menu-opcion small.cg-menu-aviso { margin-top: 4px; color: #b26b00; font-weight: 600; }
+.cg-raiz[data-tema="oscuro"] .cg-menu-opcion small.cg-menu-aviso { color: #f0b25a; }
 @media (max-width: 760px) {
   .cg-menu { position: fixed; top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; border-radius: 18px; }
 }

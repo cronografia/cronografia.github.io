@@ -35,16 +35,9 @@ async function empezar() {
     error(T.verIlegible);
     return;
   }
-  window.Cronografia.montar(caja, resultado.datos, {
-    botones: [{
-      texto: T.verEditarCopia,
-      titulo: T.verEditarCopiaAyuda,
-      alPulsar: () => {
-        localStorage.setItem('cronografia-importar', JSON.stringify(resultado));
-        location.href = '../#/importar';
-      }
-    }]
-  });
+  // «Editar una copia» lo pone el visor (por <meta name="cronografia-app">); se le
+  // pasan las imágenes por buscar y los avisos, si el enlace lleva texto de una IA.
+  window.Cronografia.montar(caja, resultado.datos, { importar: { buscar: resultado.buscar, avisos: resultado.avisos } });
 }
 
 empezar();

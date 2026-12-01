@@ -40,7 +40,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
       codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
       datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
-      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)', guardarImprimir: 'Guardar o imprimir', imagenPNG: 'Guardar como imagen (PNG)', imagenPNGAyuda: 'El eje tal como se ve ahora, con un pie que dice qué es y dónde verlo.', copiarImagen: 'Copiar la imagen', imagenCopiada: 'Imagen copiada.', imprimir: 'Imprimir o guardar en PDF', imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.', sinFotosPNG: 'La imagen sale sin las fotos: el navegador no deja usarlas al abrir el paquete desde el disco.', creditosImpresion: 'Créditos de las imágenes', verEn: 'Ver en', hechaCon: 'Hecha con Cronografía'
+      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)', guardarImprimir: 'Guardar o imprimir', imagenPNG: 'Guardar como imagen (PNG)', imagenPNGAyuda: 'El eje tal como se ve ahora, con un pie que dice qué es y dónde verlo.', copiarImagen: 'Copiar la imagen', imagenCopiada: 'Imagen copiada.', imprimir: 'Imprimir o guardar en PDF', imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.', sinFotosPNG: 'La imagen sale sin las fotos: el navegador no deja usarlas al abrir el paquete desde el disco.', creditosImpresion: 'Créditos de las imágenes', verEn: 'Ver en', hechaCon: 'Hecha con Cronografía', guardarCompartir: 'Guardar o compartir', copiarEnlace: 'Copiar el enlace para verla', copiarEnlaceAyuda: 'Quien lo abra la ve en su navegador, sin cuenta; va todo en el enlace. Lleva las imágenes de Wikimedia Commons y las puestas con su dirección, no las fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'El enlace, con el menú de compartir del dispositivo.', incrustar: 'Copiar el código para incrustarla', incrustarAyuda: 'Para ponerla dentro de un blog, un aula virtual o una web.', enlaceCopiado: 'Enlace copiado.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto de esta línea no irá en el enlace.' : n + ' fotos de esta línea no irán en el enlace.'; }, editarCopia: 'Editar una copia', editarCopiaAyuda: 'Abre una copia en Cronografía para cambiarla; se guarda en tu navegador'
     },
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
@@ -61,7 +61,7 @@
       avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
       codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
       datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
-      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)', guardarImprimir: 'Desar o imprimir', imagenPNG: 'Desar com a imatge (PNG)', imagenPNGAyuda: 'L\u2019eix tal com es veu ara, amb un peu que diu què és i on veure\u2019l.', copiarImagen: 'Copiar la imatge', imagenCopiada: 'Imatge copiada.', imprimir: 'Imprimir o desar en PDF', imprimirAyuda: 'Tots els fets, per eres, amb les imatges i les fonts.', sinFotosPNG: 'La imatge surt sense les fotos: el navegador no deixa fer-les servir en obrir el paquet des del disc.', creditosImpresion: 'Crèdits de les imatges', verEn: 'Veure a', hechaCon: 'Feta amb Cronografía'
+      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)', guardarImprimir: 'Desar o imprimir', imagenPNG: 'Desar com a imatge (PNG)', imagenPNGAyuda: 'L\u2019eix tal com es veu ara, amb un peu que diu què és i on veure\u2019l.', copiarImagen: 'Copiar la imatge', imagenCopiada: 'Imatge copiada.', imprimir: 'Imprimir o desar en PDF', imprimirAyuda: 'Tots els fets, per eres, amb les imatges i les fonts.', sinFotosPNG: 'La imatge surt sense les fotos: el navegador no deixa fer-les servir en obrir el paquet des del disc.', creditosImpresion: 'Crèdits de les imatges', verEn: 'Veure a', hechaCon: 'Feta amb Cronografía', guardarCompartir: 'Desar o compartir', copiarEnlace: 'Copiar l\u2019enllaç per veure-la', copiarEnlaceAyuda: 'Qui l\u2019obri la veu al navegador, sense compte; tot va a l\u2019enllaç. Porta les imatges de Wikimedia Commons i les posades amb la seva adreça, no les fotos pujades des d\u2019un equip.', enviar: 'Enviar…', enviarAyuda: 'L\u2019enllaç, amb el menú de compartir del dispositiu.', incrustar: 'Copiar el codi per incrustar-la', incrustarAyuda: 'Per posar-la dins d\u2019un blog, una aula virtual o un web.', enlaceCopiado: 'Enllaç copiat.', codigoCopiado: 'Codi copiat.', fotosFuera: function (n) { return n === 1 ? '1 foto d\u2019aquesta línia no anirà a l\u2019enllaç.' : n + ' fotos d\u2019aquesta línia no aniran a l\u2019enllaç.'; }, editarCopia: 'Editar una còpia', editarCopiaAyuda: 'Obre una còpia a Cronografía per canviar-la; es desa al teu navegador'
     },
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
@@ -82,7 +82,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
       codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
       datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
-      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)', guardarImprimir: 'Gardar ou imprimir', imagenPNG: 'Gardar como imaxe (PNG)', imagenPNGAyuda: 'O eixo tal como se ve agora, cun pé que di que é e onde velo.', copiarImagen: 'Copiar a imaxe', imagenCopiada: 'Imaxe copiada.', imprimir: 'Imprimir ou gardar en PDF', imprimirAyuda: 'Todos os feitos, por eras, coas súas imaxes e fontes.', sinFotosPNG: 'A imaxe sae sen as fotos: o navegador non deixa usalas ao abrir o paquete desde o disco.', creditosImpresion: 'Créditos das imaxes', verEn: 'Ver en', hechaCon: 'Feita con Cronografía'
+      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)', guardarImprimir: 'Gardar ou imprimir', imagenPNG: 'Gardar como imaxe (PNG)', imagenPNGAyuda: 'O eixo tal como se ve agora, cun pé que di que é e onde velo.', copiarImagen: 'Copiar a imaxe', imagenCopiada: 'Imaxe copiada.', imprimir: 'Imprimir ou gardar en PDF', imprimirAyuda: 'Todos os feitos, por eras, coas súas imaxes e fontes.', sinFotosPNG: 'A imaxe sae sen as fotos: o navegador non deixa usalas ao abrir o paquete desde o disco.', creditosImpresion: 'Créditos das imaxes', verEn: 'Ver en', hechaCon: 'Feita con Cronografía', guardarCompartir: 'Gardar ou compartir', copiarEnlace: 'Copiar a ligazón para vela', copiarEnlaceAyuda: 'Quen a abra véa no seu navegador, sen conta; todo vai na ligazón. Leva as imaxes de Wikimedia Commons e as postas co seu enderezo, non as fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'A ligazón, co menú de compartir do dispositivo.', incrustar: 'Copiar o código para incrustala', incrustarAyuda: 'Para poñela dentro dun blog, unha aula virtual ou unha web.', enlaceCopiado: 'Ligazón copiada.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto desta liña non irá na ligazón.' : n + ' fotos desta liña non irán na ligazón.'; }, editarCopia: 'Editar unha copia', editarCopiaAyuda: 'Abre unha copia en Cronografía para cambiala; gárdase no teu navegador'
     },
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
@@ -103,7 +103,7 @@
       avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
       codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
       datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
-      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)', guardarImprimir: 'Gorde edo inprimatu', imagenPNG: 'Gorde irudi gisa (PNG)', imagenPNGAyuda: 'Ardatza orain ikusten den bezala, zer den eta non ikusi esaten duen oin batekin.', copiarImagen: 'Kopiatu irudia', imagenCopiada: 'Irudia kopiatuta.', imprimir: 'Inprimatu edo gorde PDFan', imprimirAyuda: 'Gertaera guztiak, aroka, irudi eta iturriekin.', sinFotosPNG: 'Irudia argazkirik gabe ateratzen da: nabigatzaileak ez du uzten diskotik irekitako paketean erabiltzen.', creditosImpresion: 'Irudien kredituak', verEn: 'Ikusi hemen:', hechaCon: 'Cronografíarekin egina'
+      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)', guardarImprimir: 'Gorde edo inprimatu', imagenPNG: 'Gorde irudi gisa (PNG)', imagenPNGAyuda: 'Ardatza orain ikusten den bezala, zer den eta non ikusi esaten duen oin batekin.', copiarImagen: 'Kopiatu irudia', imagenCopiada: 'Irudia kopiatuta.', imprimir: 'Inprimatu edo gorde PDFan', imprimirAyuda: 'Gertaera guztiak, aroka, irudi eta iturriekin.', sinFotosPNG: 'Irudia argazkirik gabe ateratzen da: nabigatzaileak ez du uzten diskotik irekitako paketean erabiltzen.', creditosImpresion: 'Irudien kredituak', verEn: 'Ikusi hemen:', hechaCon: 'Cronografíarekin egina', guardarCompartir: 'Gorde edo partekatu', copiarEnlace: 'Kopiatu ikusteko esteka', copiarEnlaceAyuda: 'Irekitzen duenak bere nabigatzailean ikusten du, konturik gabe; dena estekan doa. Wikimedia Commonseko irudiak eta helbidearekin jarritakoak daramatza, ez ordenagailu batetik igotako argazkiak.', enviar: 'Bidali…', enviarAyuda: 'Esteka, gailuaren partekatzeko menuarekin.', incrustar: 'Kopiatu txertatzeko kodea', incrustarAyuda: 'Blog, ikasgela birtual edo web baten barruan jartzeko.', enlaceCopiado: 'Esteka kopiatuta.', codigoCopiado: 'Kodea kopiatuta.', fotosFuera: function (n) { return n === 1 ? 'Lerro honetako argazki 1 ez da estekan joango.' : 'Lerro honetako ' + n + ' argazki ez dira estekan joango.'; }, editarCopia: 'Editatu kopia bat', editarCopiaAyuda: 'Kopia bat irekitzen du Cronografían aldatzeko; zure nabigatzailean gordetzen da'
     },
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
@@ -124,7 +124,7 @@
       avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
       codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
       datosNoValidos: 'The timeline data could not be read.',
-      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)', guardarImprimir: 'Save or print', imagenPNG: 'Save as an image (PNG)', imagenPNGAyuda: 'The axis as it looks now, with a caption saying what it is and where to see it.', copiarImagen: 'Copy the image', imagenCopiada: 'Image copied.', imprimir: 'Print or save as PDF', imprimirAyuda: 'Every event, by era, with its images and sources.', sinFotosPNG: 'The image has no photos: the browser does not allow them when the package is opened from disk.', creditosImpresion: 'Image credits', verEn: 'See it at', hechaCon: 'Made with Cronografía'
+      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)', guardarImprimir: 'Save or print', imagenPNG: 'Save as an image (PNG)', imagenPNGAyuda: 'The axis as it looks now, with a caption saying what it is and where to see it.', copiarImagen: 'Copy the image', imagenCopiada: 'Image copied.', imprimir: 'Print or save as PDF', imprimirAyuda: 'Every event, by era, with its images and sources.', sinFotosPNG: 'The image has no photos: the browser does not allow them when the package is opened from disk.', creditosImpresion: 'Image credits', verEn: 'See it at', hechaCon: 'Made with Cronografía', guardarCompartir: 'Save or share', copiarEnlace: 'Copy the link to view it', copiarEnlaceAyuda: 'Whoever opens it sees it in their browser, with no account; everything travels in the link. It carries Wikimedia Commons images and those added by address, not photos uploaded from a device.', enviar: 'Send…', enviarAyuda: 'The link, with the device\u2019s share menu.', incrustar: 'Copy the embed code', incrustarAyuda: 'To put it inside a blog, a virtual classroom or a website.', enlaceCopiado: 'Link copied.', codigoCopiado: 'Code copied.', fotosFuera: function (n) { return n === 1 ? '1 photo in this timeline will not go in the link.' : n + ' photos in this timeline will not go in the link.'; }, editarCopia: 'Edit a copy', editarCopiaAyuda: 'Opens a copy in Cronografía to change it; it is saved in your browser'
     }
   };
 
@@ -155,6 +155,10 @@
     descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
     imprimir: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
     imagenIcono: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
+    compartir: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+    cadena: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    enviar: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+    codigo: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
     enlace: '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
   };
 
@@ -1502,6 +1506,7 @@
     this.el = elemento;
     this.op = opciones || {};
     this.enDireccion = this.op.enDireccion !== false;
+    this.datos = datos;
     try {
       this.modelo = preparar(datos, opciones);
     } catch (e) {
@@ -1586,7 +1591,18 @@
       acciones.appendChild(b);
     });
     if (this.enDireccion) {
-      this.botonGuardar = this.botonIcono('descargar', T.guardarImprimir, function (ev) { ev.stopPropagation(); self.alternarMenuGuardar(); });
+      // «Editar una copia» donde hay una aplicación a la que llevarla: la página de
+      // los enlaces y el ejemplo (lo dice <meta name="cronografia-app">).
+      var meta = document.querySelector('meta[name="cronografia-app"]');
+      if (meta && /^https?:/.test(location.protocol)) {
+        this.urlApp = new URL(meta.content, location.href).href;
+        var editar = crear('button', 'cg-boton cg-boton-texto', T.editarCopia);
+        editar.type = 'button';
+        editar.title = T.editarCopiaAyuda;
+        editar.addEventListener('click', function () { self.editarCopia(); });
+        acciones.appendChild(editar);
+      }
+      this.botonGuardar = this.botonIcono('compartir', T.guardarCompartir, function (ev) { ev.stopPropagation(); self.alternarMenuGuardar(); });
       this.botonGuardar.setAttribute('aria-haspopup', 'menu');
       acciones.appendChild(this.botonGuardar);
     }
@@ -1936,6 +1952,7 @@
     } catch (e) {
       return;
     }
+    this.datos = datos;
     this.T = this.modelo.T;
     var sel = this.seleccion;
     this.eje = null;
@@ -2181,16 +2198,21 @@
     if (this.menuGuardar) { this.cerrarMenuGuardar(); return; }
     var menu = crear('div', 'cg-menu');
     menu.setAttribute('role', 'menu');
-    function opcion(ic, rotulo, ayuda, accion) {
+    function opcion(ic, rotulo, ayuda, accion, aviso) {
       var b = crear('button', 'cg-menu-opcion');
       b.type = 'button';
       b.setAttribute('role', 'menuitem');
       b.innerHTML = icono(ic) + '<span><strong></strong><small></small></span>';
       b.querySelector('strong').textContent = rotulo;
       b.querySelector('small').textContent = ayuda;
+      if (aviso) b.lastChild.appendChild(crear('small', 'cg-menu-aviso', aviso));
       b.addEventListener('click', function () { self.cerrarMenuGuardar(); accion(); });
       menu.appendChild(b);
     }
+    var fuera = datosParaEnlace(this.datos, location.href).sinImagen;
+    opcion('cadena', T.copiarEnlace, T.copiarEnlaceAyuda, function () { self.copiarEnlace(); }, fuera ? T.fotosFuera(fuera) : null);
+    if (navigator.share) opcion('enviar', T.enviar, T.enviarAyuda, function () { self.enviarEnlace(); });
+    opcion('codigo', T.incrustar, T.incrustarAyuda, function () { self.copiarIncrustar(); });
     opcion('imagenIcono', T.imagenPNG, T.imagenPNGAyuda, function () { self.guardarImagen(); });
     opcion('imprimir', T.imprimir, T.imprimirAyuda, function () { self.imprimir(); });
     this.el.appendChild(menu);
@@ -2212,6 +2234,43 @@
     this.menuGuardar = null;
     document.removeEventListener('click', this.alCerrarMenuGuardar);
     document.removeEventListener('keydown', this.alCerrarMenuGuardar);
+  };
+
+  /* --- Compartir desde el visor (ADR 11) --- */
+  Visor.prototype.crearEnlace = function () {
+    return crearEnlace(this.datos, this.op.baseEnlace || BASE_ENLACE, location.href);
+  };
+  Visor.prototype.copiarEnlace = function () {
+    var self = this, T = this.T;
+    this.crearEnlace().then(function (r) {
+      return copiarTexto(r.enlace).then(function () {
+        self.avisar(T.enlaceCopiado + (r.sinImagen ? ' ' + T.fotosFuera(r.sinImagen) : ''));
+      });
+    });
+  };
+  Visor.prototype.enviarEnlace = function () {
+    var self = this;
+    this.crearEnlace().then(function (r) {
+      return navigator.share({ title: self.modelo.titulo, url: r.enlace });
+    }).catch(function () { /* cancelado */ });
+  };
+  Visor.prototype.copiarIncrustar = function () {
+    var self = this, T = this.T;
+    this.crearEnlace().then(function (r) {
+      return copiarTexto(codigoIncrustar(r.enlace, self.modelo.titulo)).then(function () {
+        self.avisar(T.codigoCopiado + (r.sinImagen ? ' ' + T.fotosFuera(r.sinImagen) : ''));
+      });
+    });
+  };
+  /* Pasa la línea a la aplicación: las imágenes del paquete, con su dirección completa. */
+  Visor.prototype.editarCopia = function () {
+    var copia = JSON.parse(JSON.stringify(this.datos));
+    (copia.hechos || []).forEach(function (h) {
+      if (h.imagen && h.imagen.src && !/^https?:/i.test(h.imagen.src)) h.imagen.src = new URL(h.imagen.src, location.href).href;
+    });
+    var extra = this.op.importar || {};
+    localStorage.setItem('cronografia-importar', JSON.stringify({ datos: copia, avisos: extra.avisos || [], buscar: extra.buscar || {} }));
+    location.href = this.urlApp + '#/importar';
   };
 
   /* Aviso breve abajo, que se cierra al tocarlo. */
@@ -2526,6 +2585,73 @@
   }
 
   /* ======================================================================
+   * El enlace con la línea dentro (ADR 11): deflate sin cabeceras y base64
+   * de URL detrás de «#d=», que nunca llega a ningún servidor.
+   * ==================================================================== */
+  var BASE_ENLACE = 'https://cronografia.github.io/ver/';
+
+  /*
+   * Lo que viaja en el enlace: los datos sin las imágenes guardadas aparte. Las
+   * de Wikimedia Commons pasan a su dirección pública; las relativas de una
+   * página publicada, a su dirección completa; las subidas desde un equipo no
+   * caben. Devuelve { datos, sinImagen }.
+   */
+  function datosParaEnlace(datos, dondeEstoy) {
+    var copia = JSON.parse(JSON.stringify(datos || {}));
+    delete copia.estiloCss;
+    var sinImagen = 0;
+    var publicada = /^https?:/.test(String(dondeEstoy || ''));
+    (copia.hechos || []).forEach(function (h) {
+      var img = h.imagen;
+      if (!img || !img.src || /^https?:/i.test(img.src)) return;
+      var m = /^https:\/\/commons\.wikimedia\.org\/wiki\/(?:File|Archivo):(.+)$/i.exec(img.fuente || '');
+      if (m) img.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + m[1] + '?width=1280';
+      else if (publicada && dondeEstoy && /^media\//.test(img.src) && !/^blob:/.test(dondeEstoy) && !/#\/editar\//.test(dondeEstoy)) img.src = new URL(img.src, dondeEstoy).href;
+      else { delete h.imagen; sinImagen++; }
+    });
+    return { datos: copia, sinImagen: sinImagen };
+  }
+
+  function comprimir(texto) {
+    var flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Response(flujo).arrayBuffer().then(function (b) {
+      var bytes = new Uint8Array(b), binario = '';
+      for (var i = 0; i < bytes.length; i += 0x8000) binario += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    });
+  }
+
+  /* Devuelve una promesa de { enlace, sinImagen, largo }. */
+  function crearEnlace(datos, base, dondeEstoy) {
+    var r = datosParaEnlace(datos, dondeEstoy);
+    return comprimir(JSON.stringify(r.datos)).then(function (codigo) {
+      return { enlace: (base || BASE_ENLACE) + '#d=' + codigo, sinImagen: r.sinImagen, largo: codigo.length };
+    });
+  }
+
+  function codigoIncrustar(enlace, titulo) {
+    var t = String(titulo || 'Cronografía').replace(/"/g, '&quot;');
+    return '<iframe src="' + enlace + '" title="' + t + '" width="100%" height="620" style="border:0;border-radius:12px" allow="fullscreen" allowfullscreen loading="lazy"></iframe>';
+  }
+
+  function copiarTexto(texto) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(texto).catch(function () { copiarConSeleccion(texto); });
+    }
+    copiarConSeleccion(texto);
+    return Promise.resolve();
+  }
+  function copiarConSeleccion(texto) {
+    var a = crear('textarea');
+    a.value = texto;
+    a.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(a);
+    a.select();
+    try { document.execCommand('copy'); } catch (e) { /* sin portapapeles */ }
+    a.remove();
+  }
+
+  /* ======================================================================
    * Preferencias del lector (tema y última vista), en su navegador.
    * ==================================================================== */
   function leerPreferencia(clave) {
@@ -2549,7 +2675,8 @@
     _interno: {
       leerFecha: leerFecha, textoFecha: textoFecha, textosPara: textosPara, preparar: preparar,
       marcasEscala: marcasEscala, aDecimal: aDecimal, deDecimal: deDecimal, textoAHtml: textoAHtml,
-      leerHuso: leerHuso, textoHuso: textoHuso, textoFechasHecho: textoFechasHecho
+      leerHuso: leerHuso, textoHuso: textoHuso, textoFechasHecho: textoFechasHecho,
+      datosParaEnlace: datosParaEnlace, crearEnlace: crearEnlace, codigoIncrustar: codigoIncrustar
     }
   };
 })();

@@ -385,6 +385,19 @@ async function instruccionesCompletas(peticion) {
 /* Crea una línea nueva con lo que ha dado la IA y abre el editor, que buscará las imágenes. */
 async function crearDesdeIA(resultado) {
   const id = almacen.nuevoId();
+  // Las imágenes de una copia hecha desde una página de esta misma web (el
+  // ejemplo) se guardan dentro de la línea, como las de un paquete.
+  for (const h of resultado.datos.hechos || []) {
+    const src = h.imagen && h.imagen.src;
+    if (!src || !src.startsWith(location.origin + '/')) continue;
+    try {
+      const r = await fetch(src);
+      if (!r.ok) continue;
+      const ruta = 'media/' + src.split('/').pop();
+      await almacen.guardarMedio(id, ruta, await r.blob());
+      h.imagen.src = ruta;
+    } catch (e) { /* se queda con su dirección */ }
+  }
   await almacen.guardarLinea(id, resultado.datos);
   guardarPendientes(id, resultado.buscar);
   sessionStorage.setItem('cronografia-avisos-' + id, JSON.stringify([T.importados(resultado.datos.hechos.length)].concat(resultado.avisos)));
