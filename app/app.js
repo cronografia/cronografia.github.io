@@ -5,7 +5,7 @@
 
 import * as almacen from './almacen.js';
 import { reducirImagen, tamanoLegible } from './imagenes.js';
-import { T, MESES } from './textos.js';
+import { T, MESES, IDIOMA, IDIOMAS, cambiarIdioma } from './textos.js';
 import { leerRespuestaIA } from './importar.js';
 import { buscarImagenes, descargar } from './commons.js';
 import { crearPaquete, leerPaquete, descargar as descargarArchivo } from './paquete.js';
@@ -74,11 +74,11 @@ function clonar(o) { return JSON.parse(JSON.stringify(o)); }
 function fechaRelativa(ms) {
   const d = new Date(ms), hoy = new Date();
   const mismoDia = d.toDateString() === hoy.toDateString();
-  const hora = d.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
-  if (mismoDia) return 'hoy a las ' + hora;
+  const hora = d.toLocaleTimeString(T.locale, { hour: '2-digit', minute: '2-digit' });
+  if (mismoDia) return T.hoyALas(hora);
   const opciones = { day: 'numeric', month: 'long' };
   if (d.getFullYear() !== hoy.getFullYear()) opciones.year = 'numeric';
-  return 'el ' + d.toLocaleDateString('es-ES', opciones);
+  return T.elDia(d.toLocaleDateString(T.locale, opciones));
 }
 
 /* Avisos que aparecen abajo y se cierran al tocarlos (o solos, a los 7 s). */
@@ -107,9 +107,9 @@ const COLORES_ERA = ['#c2a36b', '#a08cc0', '#9aa36b', '#c48a8a', '#8a9bb0', '#a8
 
 function lineaNueva() {
   return {
-    formato: 'cronografia', version: 1, idioma: 'es',
+    formato: 'cronografia', version: 1, idioma: IDIOMA,
     titulo: T.sinTitulo, descripcion: '', autoria: '', licencia: 'CC BY-SA 4.0',
-    carriles: [{ id: 'general', nombre: 'General', color: COLORES_TEMA[0] }],
+    carriles: [{ id: 'general', nombre: T.temaGeneral, color: COLORES_TEMA[0] }],
     eras: [], hechos: []
   };
 }
@@ -148,12 +148,14 @@ window.addEventListener('hashchange', ir);
  * ====================================================================== */
 async function mostrarInicio() {
   document.title = T.app;
+  document.documentElement.lang = IDIOMA;
   raiz.className = 'ap-raiz ap-raiz-inicio';
   raiz.textContent = '';
   const lista = el('div', { clase: 'ap-tarjetas' });
   raiz.append(
     el('header', { clase: 'ap-cabecera-inicio' },
-      el('div', { clase: 'ap-marca' }, marca(), el('span', { texto: T.app }))),
+      el('div', { clase: 'ap-marca' }, marca(), el('span', { texto: T.app })),
+      selectorIdioma()),
     el('main', { clase: 'ap-inicio' },
       el('section', { clase: 'ap-portada' },
         el('h1', { texto: T.lema }),
@@ -170,10 +172,18 @@ async function mostrarInicio() {
         lista)),
     el('footer', { clase: 'ap-pie' },
       el('p', {}, '© 2026 ', el('a', { href: 'https://bilateria.org', texto: 'Juan José de Haro' }),
-        ' · Código: ', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'AGPL v3' }),
-        ' · Contenidos: CC BY-SA 4.0'),
+        ' · ' + T.codigo + ': ', el('a', { href: 'https://www.gnu.org/licenses/agpl-3.0.html', texto: 'AGPL v3' }),
+        ' (', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'GitHub' }), ')',
+        ' · ' + T.contenidos + ': ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', texto: 'CC BY-SA 4.0' })),
       el('p', { texto: T.avisoIA })));
   await pintarLineas(lista);
+}
+
+/* El idioma de la aplicación: de serie, el del sistema; se recuerda en este navegador (ADR 13). */
+function selectorIdioma() {
+  const sel = el('select', { clase: 'ap-idioma', 'aria-label': T.idiomaInterfaz, title: T.idiomaInterfaz, alchange: (ev) => cambiarIdioma(ev.target.value) });
+  for (const [c, n] of Object.entries(IDIOMAS)) sel.append(el('option', { value: c, texto: n, selected: c === IDIOMA, lang: c }));
+  return sel;
 }
 
 function marca() {
@@ -322,7 +332,7 @@ function abrirPanelIA(opciones = {}) {
   dialogo.append(
     el('div', { clase: 'ap-dialogo-cabeza' },
       el('h2', { id: 'titulo-ia', texto: opciones.titulo || T.hacerConIA }),
-      botonIcono('cerrar', T.cerrarAviso.replace('Pulsa para cerrar', 'Cerrar'), () => dialogo.close())),
+      botonIcono('cerrar', T.cerrar, () => dialogo.close())),
     el('ol', { clase: 'ap-pasos' },
       el('li', {}, el('p', { texto: T.paso0 }), peticion),
       el('li', {},
@@ -331,7 +341,7 @@ function abrirPanelIA(opciones = {}) {
         el('p', { clase: 'ap-nota' }, T.sinWeb + ' ',
           el('button', {
             type: 'button', clase: 'ap-enlace',
-            alclick: async () => { await copiarTexto(await instruccionesCompletas(completa())); avisar(T.instruccionesCopiadas); }
+            alclick: async () => { await copiarTexto(await instruccionesCompletas((opciones.fraseSinWeb || T.fraseSinWeb) + peticion.value.trim())); avisar(T.instruccionesCopiadas); }
           }, T.copiarInstrucciones))),
       el('li', {}, el('p', { texto: T.paso2 }), area, error, el('div', { clase: 'ap-fila' }, crear))));
   dialogo.addEventListener('close', () => dialogo.remove());
@@ -355,8 +365,8 @@ async function copiarTexto(texto) {
 }
 
 /* Las instrucciones de /ia como texto, para las IA que no pueden abrir páginas. */
-async function instruccionesCompletas(frase) {
-  const html = await (await fetch('ia/')).text();
+async function instruccionesCompletas(peticion) {
+  const html = await (await fetch(T.rutaIA)).text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   const partes = [];
   for (const nodo of doc.querySelectorAll('#instrucciones > *')) {
@@ -367,7 +377,7 @@ async function instruccionesCompletas(frase) {
     else if (t === 'TABLE') nodo.querySelectorAll('tr').forEach((tr) => partes.push([...tr.children].map((c) => c.textContent.trim()).join(' | ')));
     else partes.push(nodo.textContent.replace(/\s+/g, ' ').trim());
   }
-  return partes.join('\n').trim() + '\n\n' + frase.replace(/^Lee https:\/\/cronografia\.github\.io\/ia y h/, 'H');
+  return partes.join('\n').trim() + '\n\n' + peticion;
 }
 
 /* Crea una línea nueva con lo que ha dado la IA y abre el editor, que buscará las imágenes. */
@@ -434,7 +444,7 @@ class Editor {
     raiz.textContent = '';
     this.estadoGuardado = el('span', { clase: 'ap-guardado', texto: T.guardado, 'aria-live': 'polite' });
     this.botonDeshacer = botonIcono('deshacer', T.deshacer + ' (Ctrl+Z)', () => this.deshacer());
-    this.botonRehacer = botonIcono('rehacer', T.rehacer + ' (Ctrl+Mayús+Z)', () => this.rehacer());
+    this.botonRehacer = botonIcono('rehacer', T.rehacer + ' (' + T.atajoRehacer + ')', () => this.rehacer());
     this.campoTitulo = el('input', {
       clase: 'ap-titulo', type: 'text', value: this.datos.titulo, 'aria-label': T.tituloLinea,
       alinput: (ev) => this.cambiar('titulo', (d) => { d.titulo = ev.target.value; }, { sinPintar: true })
@@ -504,7 +514,7 @@ class Editor {
   mostrarInforme(lineas) {
     const caja = el('div', { clase: 'ap-informe', role: 'status' },
       el('ul', {}, lineas.map((l) => el('li', { texto: l }))),
-      botonIcono('cerrar', 'Cerrar', () => caja.remove()));
+      botonIcono('cerrar', T.cerrar, () => caja.remove()));
     this.lateral.insertBefore(caja, this.contenido);
   }
 
@@ -832,7 +842,8 @@ class Editor {
       el('button', {
         type: 'button', clase: 'ap-boton-icono ap-boton-ia', title: T.anadirConIA, 'aria-label': T.anadirConIA,
         alclick: () => abrirPanelIA({
-          titulo: T.anadirConIA, frase: T.fraseAnadir(this.datos.titulo, temas), explicacion: T.paso1Anadir, ejemplo: T.ejemploAnadir,
+          titulo: T.anadirConIA, frase: T.fraseAnadir(this.datos.titulo, temas), fraseSinWeb: T.fraseAnadirSinWeb(this.datos.titulo, temas),
+          explicacion: T.paso1Anadir, ejemplo: T.ejemploAnadir,
           boton: T.anadirHechos, alLeer: (r) => this.anadirDesdeIA(r)
         })
       }, icono('ia')),
@@ -946,7 +957,7 @@ class Editor {
       'data-foco': 'tema-' + id,
       alchange: (ev) => {
         if (ev.target.value === '__nuevo') {
-          const nuevo = { id: 'tema-' + almacen.nuevoId(), nombre: 'Tema ' + (this.datos.carriles.length + 1), color: COLORES_TEMA[this.datos.carriles.length % COLORES_TEMA.length] };
+          const nuevo = { id: 'tema-' + almacen.nuevoId(), nombre: T.temaN(this.datos.carriles.length + 1), color: COLORES_TEMA[this.datos.carriles.length % COLORES_TEMA.length] };
           this.cambiar(null, (d) => { d.carriles.push(nuevo); d.hechos.find((y) => y.id === id).carril = nuevo.id; });
           avisar(T.temaCreado, { rotulo: T.irAhi, hacer: () => this.cambiarPestana('temas') });
         } else {
@@ -1100,7 +1111,7 @@ class Editor {
     const panel = el('div', { clase: 'ap-commons' },
       el('div', { clase: 'ap-fila-edicion' }, entrada,
         el('button', { type: 'button', clase: 'ap-boton ap-boton-pequeno', alclick: () => this.lanzarBusquedaCommons() }, T.buscarBoton),
-        botonIcono('cerrar', 'Cerrar', () => { this.commons = null; this.pintar(); })));
+        botonIcono('cerrar', T.cerrar, () => { this.commons = null; this.pintar(); })));
     if (c.cargando) panel.append(el('p', { clase: 'ap-nota', texto: c.cargando }));
     else if (c.error) panel.append(el('p', { clase: 'ap-error', texto: c.error }));
     else if (c.resultados && !c.resultados.length) panel.append(el('p', { clase: 'ap-nota', texto: T.sinImagenesCommons }));
@@ -1178,7 +1189,7 @@ class Editor {
     });
     temas.append(el('button', {
       type: 'button', clase: 'ap-boton ap-boton-pequeno',
-      alclick: () => this.cambiar(null, (dd) => dd.carriles.push({ id: 'tema-' + almacen.nuevoId(), nombre: 'Tema ' + (dd.carriles.length + 1), color: COLORES_TEMA[dd.carriles.length % COLORES_TEMA.length] }))
+      alclick: () => this.cambiar(null, (dd) => dd.carriles.push({ id: 'tema-' + almacen.nuevoId(), nombre: T.temaN(dd.carriles.length + 1), color: COLORES_TEMA[dd.carriles.length % COLORES_TEMA.length] }))
     }, icono('mas'), T.anadirTema));
 
     const eras = el('section', { clase: 'ap-seccion' }, el('h2', { texto: T.eras }), el('p', { clase: 'ap-nota', texto: T.ayudaEras }));
@@ -1201,7 +1212,7 @@ class Editor {
       type: 'button', clase: 'ap-boton ap-boton-pequeno',
       alclick: () => this.cambiar(null, (dd) => {
         dd.eras = dd.eras || [];
-        dd.eras.push({ id: 'era-' + almacen.nuevoId(), nombre: 'Era ' + (dd.eras.length + 1), inicio: '', fin: '', color: COLORES_ERA[dd.eras.length % COLORES_ERA.length] });
+        dd.eras.push({ id: 'era-' + almacen.nuevoId(), nombre: T.eraN(dd.eras.length + 1), inicio: '', fin: '', color: COLORES_ERA[dd.eras.length % COLORES_ERA.length] });
       })
     }, icono('mas'), T.anadirEra));
     this.contenido.append(temas, eras);

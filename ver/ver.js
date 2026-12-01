@@ -4,6 +4,9 @@
 
 import { descomprimir } from '../app/enlace.js';
 import { leerRespuestaIA } from '../app/importar.js';
+import { T, IDIOMA } from '../app/textos.js';
+
+document.documentElement.lang = IDIOMA;
 
 const caja = document.getElementById('cronografia');
 const codigo = (/[#&]d=([A-Za-z0-9_-]+)/.exec(location.hash) || [])[1];
@@ -15,13 +18,13 @@ function error(texto) {
   p.textContent = texto;
   const a = document.createElement('a');
   a.href = '../';
-  a.textContent = 'Ir a Cronografía';
+  a.textContent = T.verIr;
   p.append(document.createElement('br'), a);
   caja.append(p);
 }
 
 async function empezar() {
-  if (!codigo) { error('Este enlace no lleva ninguna línea de tiempo.'); return; }
+  if (!codigo) { error(T.verSinLinea); return; }
   let resultado;
   try {
     const texto = await descomprimir(codigo);
@@ -29,13 +32,13 @@ async function empezar() {
     // ella misma si puede ejecutar código, como explica /ia).
     resultado = leerRespuestaIA(texto);
   } catch (e) {
-    error('No se ha podido leer este enlace: puede que esté cortado. Pide a quien te lo mandó que lo copie entero.');
+    error(T.verIlegible);
     return;
   }
   window.Cronografia.montar(caja, resultado.datos, {
     botones: [{
-      texto: 'Editar una copia',
-      titulo: 'Abre una copia en Cronografía para cambiarla; se guarda en tu navegador',
+      texto: T.verEditarCopia,
+      titulo: T.verEditarCopiaAyuda,
       alPulsar: () => {
         localStorage.setItem('cronografia-importar', JSON.stringify(resultado));
         location.href = '../#/importar';

@@ -34,5 +34,5 @@ export async function reducirImagen(archivo) {
 export function tamanoLegible(bytes) {
   if (bytes < 1024) return bytes + ' B';
   if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
-  return (bytes / 1024 / 1024).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' MB';
+  return (bytes / 1024 / 1024).toLocaleString(document.documentElement.lang || 'es', { maximumFractionDigits: 1 }) + ' MB';
 }

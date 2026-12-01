@@ -4,6 +4,8 @@
 // lo que le ha dado una IA; no se manda nada más que el término de búsqueda
 // (ADR 10).
 
+import { T } from './textos.js';
+
 const API = 'https://commons.wikimedia.org/w/api.php';
 
 function limpiarHtml(h) {
@@ -22,7 +24,7 @@ async function api(parametros, intentos = 4) {
     if (!r.ok) throw new Error('Wikimedia Commons: ' + r.status);
     return r.json();
   }
-  throw new Error('Wikimedia Commons no responde ahora; prueba dentro de un rato.');
+  throw new Error(T.commonsNoResponde);
 }
 
 /* Solo licencias que permiten reutilizar: dominio público, CC0, CC BY y CC BY-SA. */
@@ -68,14 +70,14 @@ async function buscarUnaVez(termino, cuantas) {
     const licencia = limpiarHtml((m.LicenseShortName || {}).value);
     if (!licenciaLibre(licencia) || !/^image\/(jpeg|png|webp|gif|tiff)/.test(ii.mime || '')) continue;
     let autor = limpiarHtml((m.Artist || {}).value) || limpiarHtml((m.Credit || {}).value);
-    if (/^unknown author/i.test(autor)) autor = 'Autor desconocido';
+    if (/^unknown author/i.test(autor)) autor = T.autorDesconocido;
     resultado.push({
       titulo: p.title.replace(/^File:/, ''),
       miniatura: (ii.thumburl || ii.url).replace(/\/\d+px-/, '/330px-'),
       imagen: ii.thumburl || ii.url,
       pagina: ii.descriptionurl,
       autor: autor.slice(0, 140),
-      licencia: /public domain|dominio p|^PD/i.test(licencia) ? 'Dominio público' : licencia
+      licencia: /public domain|dominio p|^PD/i.test(licencia) ? T.dominioPublico : licencia
     });
     if (resultado.length >= cuantas) break;
   }
@@ -87,8 +89,8 @@ export async function descargar(direccion) {
   for (let i = 0; i < 4; i++) {
     const r = await fetch(direccion);
     if (r.status === 429 || r.status >= 500) { await espera(1500 * (i + 1)); continue; }
-    if (!r.ok) throw new Error('No se ha podido descargar la imagen (' + r.status + ').');
+    if (!r.ok) throw new Error(T.noSeDescarga(r.status));
     return r.blob();
   }
-  throw new Error('Wikimedia Commons no responde ahora; prueba dentro de un rato.');
+  throw new Error(T.commonsNoResponde);
 }

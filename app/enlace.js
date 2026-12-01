@@ -3,6 +3,8 @@
 // El contenido va comprimido (deflate sin cabeceras) y en base64 de URL detrás
 // de «#d=», así que nunca llega a ningún servidor: lo lee el navegador.
 
+import { T } from './textos.js';
+
 const RAIZ = new URL('../', import.meta.url);
 
 function aBase64Url(bytes) {
@@ -59,6 +61,6 @@ export async function crearEnlace(datos) {
 }
 
 export function codigoIncrustar(enlace, titulo) {
-  const t = String(titulo || 'Línea de tiempo').replace(/"/g, '&quot;');
+  const t = String(titulo || T.lineaSinTitulo).replace(/"/g, '&quot;');
   return `<iframe src="${enlace}" title="${t}" width="100%" height="620" style="border:0;border-radius:12px" allow="fullscreen" allowfullscreen loading="lazy"></iframe>`;
 }

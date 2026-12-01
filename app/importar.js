@@ -5,6 +5,8 @@
 // de Markdown, entiende fechas escritas de otras formas y avisa de lo que no
 // ha podido leer en vez de rechazarlo todo (ADR 5).
 
+import { T } from './textos.js';
+
 const COLORES_TEMA = ['#3b82f6', '#e4572e', '#17a398', '#9b5de5', '#e09f1f', '#d81159', '#5c946e', '#8d6a9f'];
 const COLORES_ERA = ['#c2a36b', '#a08cc0', '#9aa36b', '#c48a8a', '#8a9bb0', '#a8917e'];
 
@@ -139,7 +141,7 @@ function limpiarTexto(texto) {
  */
 export function leerRespuestaIA(texto) {
   const limpio = limpiarTexto(texto).trim();
-  if (!limpio) throw new Error('No hay nada que leer.');
+  if (!limpio) throw new Error(T.impNadaQueLeer);
   if (limpio.startsWith('{') || /window\.CRONOGRAFIA\s*=/.test(limpio)) return leerJson(limpio);
   return leerTexto(limpio);
 }
@@ -155,7 +157,7 @@ function leerJson(t) {
     cuerpo = cuerpo.replace(/,\s*([}\]])/g, '$1');
     datos = JSON.parse(cuerpo);
   }
-  if (!Array.isArray(datos.hechos)) throw new Error('El JSON no tiene la lista «hechos».');
+  if (!Array.isArray(datos.hechos)) throw new Error(T.impSinHechosJson);
   datos.formato = 'cronografia';
   datos.version = datos.version || 1;
   const avisos = [], buscar = {};
@@ -239,7 +241,7 @@ function leerTexto(t) {
           const era = { id: 'era-' + slug(nombre), nombre, inicio: fi.valor, color: COLORES_ERA[datos.eras.length % COLORES_ERA.length] };
           if (ff) era.fin = ff.valor;
           datos.eras.push(era);
-        } else if (nombre) avisos.push(`La era «${nombre}» no tiene una fecha de inicio que se pueda leer; no se ha añadido.`);
+        } else if (nombre) avisos.push(T.impEraSinFecha(nombre));
       }
       continue;
     }
@@ -261,12 +263,12 @@ function leerTexto(t) {
   }
 
   if (!reconocidas || !datos.hechos.length) {
-    throw new Error('No se ha encontrado ningún hecho. La respuesta tiene que tener líneas que empiecen por «HECHO:».');
+    throw new Error(T.impSinHechos);
   }
   datos.hechos.forEach((h) => {
     h.texto = h.texto.replace(/\n{3,}/g, '\n\n').replace(/ \n/g, '\n').trim();
     if (h.fechaIlegible) {
-      avisos.push(`«${h.titulo}»: no se ha entendido la fecha «${h.fechaIlegible}»; ponla a mano.`);
+      avisos.push(T.impFechaIlegible(h.titulo, h.fechaIlegible));
       delete h.fechaIlegible;
     }
   });
@@ -276,7 +278,7 @@ function leerTexto(t) {
 
 /* Lo que falte: título, un tema para los hechos sin tema y los avisos generales. */
 function completar(datos, avisos) {
-  if (!datos.titulo) datos.titulo = 'Línea de tiempo';
+  if (!datos.titulo) datos.titulo = T.lineaSinTitulo;
   if (!Array.isArray(datos.carriles)) datos.carriles = [];
   if (!Array.isArray(datos.eras)) datos.eras = [];
   const ids = new Set(datos.carriles.map((c) => c.id));
@@ -284,13 +286,13 @@ function completar(datos, avisos) {
   if (sinTema.length) {
     let general = datos.carriles[0];
     if (!general) {
-      general = { id: 'general', nombre: 'General', color: COLORES_TEMA[0] };
+      general = { id: 'general', nombre: T.temaGeneral, color: COLORES_TEMA[0] };
       datos.carriles.push(general);
     }
     sinTema.forEach((h) => { h.carril = general.id; });
   }
   const sinFecha = datos.hechos.filter((h) => !h.inicio).length;
   const sinFuente = datos.hechos.filter((h) => !(h.fuentes || []).length).length;
-  if (sinFecha) avisos.push(sinFecha === 1 ? '1 hecho no tiene fecha: aparece marcado en la lista.' : `${sinFecha} hechos no tienen fecha: aparecen marcados en la lista.`);
-  if (sinFuente) avisos.push(sinFuente === 1 ? '1 hecho no tiene fuente.' : `${sinFuente} hechos no tienen fuente.`);
+  if (sinFecha) avisos.push(T.impSinFecha(sinFecha));
+  if (sinFuente) avisos.push(T.impSinFuente(sinFuente));
 }

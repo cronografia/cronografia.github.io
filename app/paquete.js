@@ -3,6 +3,7 @@
 // clic (ADR 2), y que la aplicación vuelve a abrir para editarlo.
 
 import { createZip, readZipEntries, mimeForPath } from './zip.js';
+import { T } from './textos.js';
 
 const RAIZ = new URL('../', import.meta.url); // carpeta de la aplicación
 
@@ -59,13 +60,13 @@ export async function leerPaquete(bytes) {
     const m = /^(.*?)datos\.js$/.exec(nombre);
     if (m && (prefijo === null || m[1].length < prefijo.length)) prefijo = m[1];
   }
-  if (prefijo === null) throw new Error('Este zip no es un paquete de Cronografía: no tiene datos.js.');
+  if (prefijo === null) throw new Error(T.noEsCronografia);
   const decodificar = (b) => new TextDecoder().decode(b);
   const fuente = decodificar(entradas.get(prefijo + 'datos.js'));
   const a = fuente.indexOf('{'), z = fuente.lastIndexOf('}');
   const datos = JSON.parse(fuente.slice(a, z + 1));
   if (datos.formato !== 'cronografia' || !Array.isArray(datos.hechos)) {
-    throw new Error('Este zip no es un paquete de Cronografía.');
+    throw new Error(T.noEsCronografia2);
   }
   const medios = new Map();
   for (const [nombre, contenido] of entradas) {
