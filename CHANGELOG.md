@@ -2,6 +2,12 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.4.1] - 2026-12-01
+
+- El paquete zip lleva un LEEME.txt (LLEGEIX-ME, LEME, IRAKURRI o README, según el
+  idioma del contenido) que explica cómo verlo, publicarlo y editarlo.
+- El informe de la evaluación VCER, en el repositorio (evaluacion-vcer.md).
+
 ## [1.4.0] - 2026-12-01
 
 - La ayuda, en catalán, gallego, euskera e inglés, con las capturas de la

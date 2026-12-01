@@ -43,6 +43,11 @@ python3 -m http.server 8766
 
 O abrir `ejemplos/ideas-evolutivas/index.html` con doble clic.
 
+## Evaluación
+
+Rúbrica VCER (vibe coding educativo responsable): Recomendable (100 %) en la
+versión 1.0.0. Informe completo en [evaluacion-vcer.md](evaluacion-vcer.md).
+
 ## Licencias
 
 - Código: [GNU AGPL v3 o posterior](LICENSE).

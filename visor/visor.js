@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.4.0';
+  var VERSION = '1.4.1';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -2659,6 +2659,24 @@
   var EXTENSIONES = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
 
   /*
+   * Instrucciones que van dentro del zip, en el idioma del contenido: quien lo
+   * recibe puede no conocer Cronografía.
+   */
+  var LEEME = {
+    es: ['LEEME.txt', '{t}\n\nEsta carpeta es una línea de tiempo hecha con Cronografía (https://cronografia.github.io).\n\nCÓMO VERLA\n1. Descomprime el zip (en Windows: botón derecho y «Extraer todo»; en un Mac o en Linux, doble clic).\n2. Abre el archivo index.html de la carpeta, con doble clic. Se abre en el navegador y funciona sin internet.\n\nCÓMO PUBLICARLA\nSube la carpeta descomprimida a cualquier web o a un aula virtual, como cualquier página: no necesita nada más.\n\nCÓMO EDITARLA\nEntra en https://cronografia.github.io, pulsa «Abrir archivo» y elige este zip (sin descomprimir).\n'],
+    ca: ['LLEGEIX-ME.txt', '{t}\n\nAquesta carpeta és una línia de temps feta amb Cronografía (https://cronografia.github.io).\n\nCOM VEURE-LA\n1. Descomprimeix el zip (al Windows: botó dret i «Extreu-ho tot»; en un Mac o al Linux, doble clic).\n2. Obre el fitxer index.html de la carpeta, amb doble clic. S\'obre al navegador i funciona sense internet.\n\nCOM PUBLICAR-LA\nPuja la carpeta descomprimida a qualsevol web o a una aula virtual, com qualsevol pàgina: no necessita res més.\n\nCOM EDITAR-LA\nEntra a https://cronografia.github.io, prem «Obrir fitxer» i tria aquest zip (sense descomprimir).\n'],
+    gl: ['LEME.txt', '{t}\n\nEste cartafol é unha liña do tempo feita con Cronografía (https://cronografia.github.io).\n\nCOMO VELA\n1. Descomprime o zip (en Windows: botón dereito e «Extraer todo»; nun Mac ou en Linux, dobre clic).\n2. Abre o ficheiro index.html do cartafol, con dobre clic. Ábrese no navegador e funciona sen internet.\n\nCOMO PUBLICALA\nSobe o cartafol descomprimido a calquera web ou a unha aula virtual, como calquera páxina: non precisa nada máis.\n\nCOMO EDITALA\nEntra en https://cronografia.github.io, preme «Abrir ficheiro» e escolle este zip (sen descomprimir).\n'],
+    eu: ['IRAKURRI.txt', '{t}\n\nKarpeta hau Cronografía-rekin egindako denbora-lerro bat da (https://cronografia.github.io).\n\nNOLA IKUSI\n1. Deskonprimatu zip-a (Windows-en: eskuineko botoia eta «Erauzi dena»; Mac batean edo Linux-en, klik bikoitza).\n2. Ireki karpetako index.html fitxategia, klik bikoitzarekin. Nabigatzailean irekitzen da eta internetik gabe dabil.\n\nNOLA ARGITARATU\nIgo deskonprimatutako karpeta edozein webgunetara edo ikasgela birtual batera, beste edozein orri bezala: ez du beste ezer behar.\n\nNOLA EDITATU\nSartu https://cronografia.github.io helbidean, sakatu «Ireki fitxategia» eta aukeratu zip hau (deskonprimatu gabe).\n'],
+    en: ['README.txt', '{t}\n\nThis folder is a timeline made with Cronografía (https://cronografia.github.io).\n\nHOW TO VIEW IT\n1. Unzip it (on Windows: right-click and “Extract All”; on a Mac or Linux, double-click).\n2. Open the index.html file in the folder by double-clicking it. It opens in your browser and works offline.\n\nHOW TO PUBLISH IT\nUpload the unzipped folder to any website or virtual classroom, like any web page: it needs nothing else.\n\nHOW TO EDIT IT\nGo to https://cronografia.github.io, press “Open file” and choose this zip (without unzipping it).\n']
+  };
+  function leemePara(datos) {
+    var l = LEEME[String(datos.idioma || '').toLowerCase().split('-')[0]] || LEEME.es;
+    var titulo = String(datos.titulo || 'Cronografía');
+    // Con la marca de UTF-8 delante, para que el Bloc de notas antiguo muestre bien las tildes.
+    return [l[0], '\ufeff' + l[1].replace('{t}', titulo + '\n' + new Array(Math.min(titulo.length, 70) + 1).join('=')).replace(/\n/g, '\r\n')];
+  }
+
+  /*
    * opciones: medios (Map ruta → Blob, las imágenes guardadas en el navegador),
    * estiloCss (texto), base (dirección desde la que leer las imágenes relativas)
    * y traerExternas (descargar las de otras webs para que el paquete vaya
@@ -2713,7 +2731,8 @@
         ['visor.js', r[0]],
         ['visor.css', r[1]],
         ['estilo.css', r[2]],
-        ['datos.js', 'window.CRONOGRAFIA = ' + JSON.stringify(copia, null, 2) + ';\n']
+        ['datos.js', 'window.CRONOGRAFIA = ' + JSON.stringify(copia, null, 2) + ';\n'],
+        leemePara(copia)
       ].concat(archivos);
       return crearZip(todos).then(function (bytes) { return { bytes: bytes, nombre: nombrePaquete(copia.titulo), fuera: fuera }; });
     });

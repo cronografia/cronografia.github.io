@@ -79,6 +79,8 @@ test('guardar en el disco con Ctrl+S y volver a abrir el paquete', async ({ page
   const [descarga] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Control+s')]);
   const ruta = info.outputPath('paquete.zip');
   await descarga.saveAs(ruta);
+  // Lleva las instrucciones para quien lo recibe (los nombres van sin comprimir en el zip).
+  expect((await import('node:fs')).readFileSync(ruta).includes('LEEME.txt')).toBe(true);
   await page.goto('./#/');
   const [selector] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Abrir archivo' }).click()]);
   await selector.setFiles(ruta);
