@@ -2,51 +2,17 @@
 // Cronografía · el paquete: un .zip que, descomprimido, se ve solo con doble
 // clic (ADR 2), y que la aplicación vuelve a abrir para editarlo.
 
-import { createZip, readZipEntries, mimeForPath } from './zip.js';
+import { readZipEntries, mimeForPath } from './zip.js';
 import { T } from './textos.js';
 
-const RAIZ = new URL('../', import.meta.url); // carpeta de la aplicación
-
-function escaparHtml(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-}
-
-async function texto(ruta) {
-  const r = await fetch(new URL(ruta, RAIZ));
-  if (!r.ok) throw new Error('No se ha podido leer ' + ruta);
-  return r.text();
-}
 
 /*
  * datos: la línea; medios: Map ruta → Blob; estiloCss: texto o null.
+ * El paquete lo hace el visor (visor.js), que también lo hace en sus páginas.
  * Devuelve { bytes, nombre }.
  */
-export async function crearPaquete(datos, medios, estiloCss) {
-  const [visorJs, visorCss, plantilla, estiloDeSerie] = await Promise.all([
-    texto('visor/visor.js'), texto('visor/visor.css'), texto('visor/plantilla.html'), texto('visor/estilo.css')
-  ]);
-  const version = (/var VERSION = '([^']+)'/.exec(visorJs) || [])[1] || '';
-  const limpio = Object.assign({}, datos);
-  delete limpio.estiloCss;
-  const archivos = new Map();
-  archivos.set('index.html', plantilla
-    .replaceAll('{{IDIOMA}}', escaparHtml(datos.idioma || 'es'))
-    .replaceAll('{{VERSION}}', version)
-    .replaceAll('{{TITULO}}', escaparHtml(datos.titulo || 'Cronografía')));
-  archivos.set('visor.js', visorJs);
-  archivos.set('visor.css', visorCss);
-  archivos.set('estilo.css', estiloCss || estiloDeSerie);
-  archivos.set('datos.js', 'window.CRONOGRAFIA = ' + JSON.stringify(limpio, null, 2) + ';\n');
-  // Solo las imágenes que usa algún hecho.
-  const usadas = new Set((datos.hechos || []).map((h) => h.imagen && h.imagen.src).filter((s) => s && !/^https?:/i.test(s)));
-  for (const ruta of usadas) {
-    const blob = medios.get(ruta);
-    if (blob) archivos.set(ruta, new Uint8Array(await blob.arrayBuffer()));
-  }
-  const bytes = await createZip(archivos);
-  const nombre = (String(datos.titulo || 'linea-de-tiempo').normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'linea-de-tiempo') + '.zip';
-  return { bytes, nombre };
+export function crearPaquete(datos, medios, estiloCss) {
+  return window.Cronografia._interno.crearPaquete(datos, { medios, estiloCss: estiloCss == null ? null : estiloCss });
 }
 
 /*

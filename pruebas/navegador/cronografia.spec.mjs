@@ -152,3 +152,24 @@ test('«Editar una copia» desde el ejemplo guarda la línea con sus imágenes',
   });
   expect(medios).toBe(19);
 });
+
+test('guardar en el disco desde la página de un enlace, con las imágenes dentro', async ({ page }, info) => {
+  test.skip(info.project.name === 'movil', 'la descarga ya se prueba en escritorio');
+  await page.goto('./');
+  const enlace = await page.evaluate(async () => {
+    const texto = await (await fetch('ejemplos/ideas-evolutivas/datos.js')).text();
+    const datos = JSON.parse(texto.slice(texto.indexOf('{'), texto.lastIndexOf('}') + 1));
+    datos.hechos = datos.hechos.slice(0, 3); // tres hechos, para no depender de muchas descargas
+    const { crearEnlace } = await import('./app/enlace.js');
+    return (await crearEnlace(datos)).enlace;
+  });
+  await page.goto(enlace);
+  await page.getByRole('button', { name: 'Guardar o compartir' }).click();
+  const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('menuitem', { name: /Guardar en el disco/ }).click()]);
+  const ruta = info.outputPath('desde-enlace.zip');
+  await descarga.saveAs(ruta);
+  await page.goto('./#/');
+  const [selector] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Abrir archivo' }).click()]);
+  await selector.setFiles(ruta);
+  await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(3, { timeout: 20000 });
+});

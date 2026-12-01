@@ -16,7 +16,7 @@ La aplicación lee el mismo archivo quitándole esa primera asignación.
 
 ```
 nombre.zip
-├── index.html   visor (plantilla de visor/plantilla.html)
+├── index.html   visor (plantilla `PLANTILLA` de visor/visor.js)
 ├── visor.js
 ├── visor.css
 ├── datos.js     la línea de tiempo

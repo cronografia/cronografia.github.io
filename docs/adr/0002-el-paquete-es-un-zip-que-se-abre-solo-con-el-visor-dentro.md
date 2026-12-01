@@ -22,6 +22,15 @@ cualquier sistema.
 - Cada paquete lleva su propio visor, así que lo publicado no se rompe al
   cambiar la aplicación.
 
+- **Quién lo hace (01-12-2026):** el paquete lo crea el propio visor
+  (`crearPaquete`, con su plantilla y su escritor de zip, que viene de
+  EdiMarkdown), así que se puede guardar en el disco desde cualquier página que
+  enseña una línea y esté en una web (el ejemplo, un enlace, un paquete publicado);
+  el editor usa la misma función con las imágenes guardadas en el navegador. Desde
+  una página de enlace, las imágenes de otras webs (Commons) se descargan y van
+  dentro, para que el paquete funcione sin internet. Abierto desde el disco no se
+  ofrece: el navegador no deja leer los archivos, y además ya se tienen.
+
 ## Alternativas descartadas
 
 - **Extensión propia (`.linea`)**: obliga a renombrar el archivo para

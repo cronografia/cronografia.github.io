@@ -2,6 +2,14 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.2.0] - 2026-12-01
+
+- **Guardar en el disco desde cualquier página que enseña una línea** (el
+  ejemplo, un enlace compartido, un paquete publicado en una web): el menú
+  «Guardar o compartir» del visor crea el mismo paquete .zip que el editor. Desde
+  un enlace, las fotos de Wikimedia Commons se descargan, se reducen y van dentro,
+  así que el paquete se ve entero sin internet.
+
 ## [1.1.0] - 2026-12-01
 
 - **Transiciones en la presentación**: las diapositivas se deslizan en el sentido

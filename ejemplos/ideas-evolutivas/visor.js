@@ -12,7 +12,9 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
+  // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
+  var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
 
   /* ======================================================================
@@ -40,7 +42,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 del MIAE): su autor decide qué hace el programa, prueba cada cambio y corrige lo que no funciona.',
       codigo: 'Código', iconos: 'Iconos', datosVacios: 'Esta línea de tiempo no tiene hechos.',
       datosNoValidos: 'No se han podido leer los datos de la línea de tiempo.',
-      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)', guardarImprimir: 'Guardar o imprimir', imagenPNG: 'Guardar como imagen (PNG)', imagenPNGAyuda: 'El eje tal como se ve ahora, con un pie que dice qué es y dónde verlo.', copiarImagen: 'Copiar la imagen', imagenCopiada: 'Imagen copiada.', imprimir: 'Imprimir o guardar en PDF', imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.', sinFotosPNG: 'La imagen sale sin las fotos: el navegador no deja usarlas al abrir el paquete desde el disco.', creditosImpresion: 'Créditos de las imágenes', verEn: 'Ver en', hechaCon: 'Hecha con Cronografía', guardarCompartir: 'Guardar o compartir', copiarEnlace: 'Copiar el enlace para verla', copiarEnlaceAyuda: 'Quien lo abra la ve en su navegador, sin cuenta; va todo en el enlace. Lleva las imágenes de Wikimedia Commons y las puestas con su dirección, no las fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'El enlace, con el menú de compartir del dispositivo.', incrustar: 'Copiar el código para incrustarla', incrustarAyuda: 'Para ponerla dentro de un blog, un aula virtual o una web.', enlaceCopiado: 'Enlace copiado.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto de esta línea no irá en el enlace.' : n + ' fotos de esta línea no irán en el enlace.'; }, editarCopia: 'Editar una copia', editarCopiaAyuda: 'Abre una copia en Cronografía para cambiarla; se guarda en tu navegador'
+      carriles: 'Temas', imagen: 'Imagen', pantalla: 'Pantalla completa', salirPantalla: 'Salir de la pantalla completa', salirPresentacion: 'Salir de la presentación (Esc)', guardarImprimir: 'Guardar o imprimir', imagenPNG: 'Guardar como imagen (PNG)', imagenPNGAyuda: 'El eje tal como se ve ahora, con un pie que dice qué es y dónde verlo.', copiarImagen: 'Copiar la imagen', imagenCopiada: 'Imagen copiada.', imprimir: 'Imprimir o guardar en PDF', imprimirAyuda: 'Todos los hechos, por eras, con sus imágenes y fuentes.', sinFotosPNG: 'La imagen sale sin las fotos: el navegador no deja usarlas al abrir el paquete desde el disco.', creditosImpresion: 'Créditos de las imágenes', verEn: 'Ver en', hechaCon: 'Hecha con Cronografía', guardarCompartir: 'Guardar o compartir', guardarDisco: 'Guardar en el disco (.zip)', guardarDiscoAyuda: 'Toda la línea, con las imágenes, para verla sin internet o editarla en Cronografía con «Abrir archivo».', preparandoPaquete: 'Preparando el paquete…', paqueteListo: function (n) { return 'Paquete «' + n + '» listo.'; }, copiarEnlace: 'Copiar el enlace para verla', copiarEnlaceAyuda: 'Quien lo abra la ve en su navegador, sin cuenta; va todo en el enlace. Lleva las imágenes de Wikimedia Commons y las puestas con su dirección, no las fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'El enlace, con el menú de compartir del dispositivo.', incrustar: 'Copiar el código para incrustarla', incrustarAyuda: 'Para ponerla dentro de un blog, un aula virtual o una web.', enlaceCopiado: 'Enlace copiado.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto de esta línea no irá en el enlace.' : n + ' fotos de esta línea no irán en el enlace.'; }, editarCopia: 'Editar una copia', editarCopiaAyuda: 'Abre una copia en Cronografía para cambiarla; se guarda en tu navegador'
     },
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
@@ -61,7 +63,7 @@
       avisoIA: 'Cronografía està programada en diàleg amb assistents d\u2019IA (nivell 4 del MIAE): el seu autor decideix què fa el programa, prova cada canvi i corregeix el que no funciona.',
       codigo: 'Codi', iconos: 'Icones', datosVacios: 'Aquesta línia de temps no té fets.',
       datosNoValidos: 'No s\u2019han pogut llegir les dades de la línia de temps.',
-      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)', guardarImprimir: 'Desar o imprimir', imagenPNG: 'Desar com a imatge (PNG)', imagenPNGAyuda: 'L\u2019eix tal com es veu ara, amb un peu que diu què és i on veure\u2019l.', copiarImagen: 'Copiar la imatge', imagenCopiada: 'Imatge copiada.', imprimir: 'Imprimir o desar en PDF', imprimirAyuda: 'Tots els fets, per eres, amb les imatges i les fonts.', sinFotosPNG: 'La imatge surt sense les fotos: el navegador no deixa fer-les servir en obrir el paquet des del disc.', creditosImpresion: 'Crèdits de les imatges', verEn: 'Veure a', hechaCon: 'Feta amb Cronografía', guardarCompartir: 'Desar o compartir', copiarEnlace: 'Copiar l\u2019enllaç per veure-la', copiarEnlaceAyuda: 'Qui l\u2019obri la veu al navegador, sense compte; tot va a l\u2019enllaç. Porta les imatges de Wikimedia Commons i les posades amb la seva adreça, no les fotos pujades des d\u2019un equip.', enviar: 'Enviar…', enviarAyuda: 'L\u2019enllaç, amb el menú de compartir del dispositiu.', incrustar: 'Copiar el codi per incrustar-la', incrustarAyuda: 'Per posar-la dins d\u2019un blog, una aula virtual o un web.', enlaceCopiado: 'Enllaç copiat.', codigoCopiado: 'Codi copiat.', fotosFuera: function (n) { return n === 1 ? '1 foto d\u2019aquesta línia no anirà a l\u2019enllaç.' : n + ' fotos d\u2019aquesta línia no aniran a l\u2019enllaç.'; }, editarCopia: 'Editar una còpia', editarCopiaAyuda: 'Obre una còpia a Cronografía per canviar-la; es desa al teu navegador'
+      carriles: 'Temes', imagen: 'Imatge', pantalla: 'Pantalla completa', salirPantalla: 'Sortir de la pantalla completa', salirPresentacion: 'Sortir de la presentació (Esc)', guardarImprimir: 'Desar o imprimir', imagenPNG: 'Desar com a imatge (PNG)', imagenPNGAyuda: 'L\u2019eix tal com es veu ara, amb un peu que diu què és i on veure\u2019l.', copiarImagen: 'Copiar la imatge', imagenCopiada: 'Imatge copiada.', imprimir: 'Imprimir o desar en PDF', imprimirAyuda: 'Tots els fets, per eres, amb les imatges i les fonts.', sinFotosPNG: 'La imatge surt sense les fotos: el navegador no deixa fer-les servir en obrir el paquet des del disc.', creditosImpresion: 'Crèdits de les imatges', verEn: 'Veure a', hechaCon: 'Feta amb Cronografía', guardarCompartir: 'Desar o compartir', guardarDisco: 'Desar al disc (.zip)', guardarDiscoAyuda: 'Tota la línia, amb les imatges, per veure-la sense internet o editar-la a Cronografía amb «Obrir fitxer».', preparandoPaquete: 'Preparant el paquet…', paqueteListo: function (n) { return 'Paquet «' + n + '» a punt.'; }, copiarEnlace: 'Copiar l\u2019enllaç per veure-la', copiarEnlaceAyuda: 'Qui l\u2019obri la veu al navegador, sense compte; tot va a l\u2019enllaç. Porta les imatges de Wikimedia Commons i les posades amb la seva adreça, no les fotos pujades des d\u2019un equip.', enviar: 'Enviar…', enviarAyuda: 'L\u2019enllaç, amb el menú de compartir del dispositiu.', incrustar: 'Copiar el codi per incrustar-la', incrustarAyuda: 'Per posar-la dins d\u2019un blog, una aula virtual o un web.', enlaceCopiado: 'Enllaç copiat.', codigoCopiado: 'Codi copiat.', fotosFuera: function (n) { return n === 1 ? '1 foto d\u2019aquesta línia no anirà a l\u2019enllaç.' : n + ' fotos d\u2019aquesta línia no aniran a l\u2019enllaç.'; }, editarCopia: 'Editar una còpia', editarCopiaAyuda: 'Obre una còpia a Cronografía per canviar-la; es desa al teu navegador'
     },
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
@@ -82,7 +84,7 @@
       avisoIA: 'Cronografía está programada en diálogo con asistentes de IA (nivel 4 do MIAE): o seu autor decide que fai o programa, proba cada cambio e corrixe o que non funciona.',
       codigo: 'Código', iconos: 'Iconas', datosVacios: 'Esta liña do tempo non ten feitos.',
       datosNoValidos: 'Non se puideron ler os datos da liña do tempo.',
-      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)', guardarImprimir: 'Gardar ou imprimir', imagenPNG: 'Gardar como imaxe (PNG)', imagenPNGAyuda: 'O eixo tal como se ve agora, cun pé que di que é e onde velo.', copiarImagen: 'Copiar a imaxe', imagenCopiada: 'Imaxe copiada.', imprimir: 'Imprimir ou gardar en PDF', imprimirAyuda: 'Todos os feitos, por eras, coas súas imaxes e fontes.', sinFotosPNG: 'A imaxe sae sen as fotos: o navegador non deixa usalas ao abrir o paquete desde o disco.', creditosImpresion: 'Créditos das imaxes', verEn: 'Ver en', hechaCon: 'Feita con Cronografía', guardarCompartir: 'Gardar ou compartir', copiarEnlace: 'Copiar a ligazón para vela', copiarEnlaceAyuda: 'Quen a abra véa no seu navegador, sen conta; todo vai na ligazón. Leva as imaxes de Wikimedia Commons e as postas co seu enderezo, non as fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'A ligazón, co menú de compartir do dispositivo.', incrustar: 'Copiar o código para incrustala', incrustarAyuda: 'Para poñela dentro dun blog, unha aula virtual ou unha web.', enlaceCopiado: 'Ligazón copiada.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto desta liña non irá na ligazón.' : n + ' fotos desta liña non irán na ligazón.'; }, editarCopia: 'Editar unha copia', editarCopiaAyuda: 'Abre unha copia en Cronografía para cambiala; gárdase no teu navegador'
+      carriles: 'Temas', imagen: 'Imaxe', pantalla: 'Pantalla completa', salirPantalla: 'Saír da pantalla completa', salirPresentacion: 'Saír da presentación (Esc)', guardarImprimir: 'Gardar ou imprimir', imagenPNG: 'Gardar como imaxe (PNG)', imagenPNGAyuda: 'O eixo tal como se ve agora, cun pé que di que é e onde velo.', copiarImagen: 'Copiar a imaxe', imagenCopiada: 'Imaxe copiada.', imprimir: 'Imprimir ou gardar en PDF', imprimirAyuda: 'Todos os feitos, por eras, coas súas imaxes e fontes.', sinFotosPNG: 'A imaxe sae sen as fotos: o navegador non deixa usalas ao abrir o paquete desde o disco.', creditosImpresion: 'Créditos das imaxes', verEn: 'Ver en', hechaCon: 'Feita con Cronografía', guardarCompartir: 'Gardar ou compartir', guardarDisco: 'Gardar no disco (.zip)', guardarDiscoAyuda: 'Toda a liña, coas imaxes, para vela sen internet ou editala en Cronografía con «Abrir ficheiro».', preparandoPaquete: 'Preparando o paquete…', paqueteListo: function (n) { return 'Paquete «' + n + '» listo.'; }, copiarEnlace: 'Copiar a ligazón para vela', copiarEnlaceAyuda: 'Quen a abra véa no seu navegador, sen conta; todo vai na ligazón. Leva as imaxes de Wikimedia Commons e as postas co seu enderezo, non as fotos subidas desde un equipo.', enviar: 'Enviar…', enviarAyuda: 'A ligazón, co menú de compartir do dispositivo.', incrustar: 'Copiar o código para incrustala', incrustarAyuda: 'Para poñela dentro dun blog, unha aula virtual ou unha web.', enlaceCopiado: 'Ligazón copiada.', codigoCopiado: 'Código copiado.', fotosFuera: function (n) { return n === 1 ? '1 foto desta liña non irá na ligazón.' : n + ' fotos desta liña non irán na ligazón.'; }, editarCopia: 'Editar unha copia', editarCopiaAyuda: 'Abre unha copia en Cronografía para cambiala; gárdase no teu navegador'
     },
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
@@ -103,7 +105,7 @@
       avisoIA: 'Cronografía AA laguntzaileekin elkarrizketan programatuta dago (MIAEren 4. maila): egileak erabakitzen du programak zer egiten duen, aldaketa bakoitza probatzen du eta huts egiten duena zuzentzen du.',
       codigo: 'Kodea', iconos: 'Ikonoak', datosVacios: 'Denbora-lerro honek ez du gertaerarik.',
       datosNoValidos: 'Ezin izan dira denbora-lerroaren datuak irakurri.',
-      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)', guardarImprimir: 'Gorde edo inprimatu', imagenPNG: 'Gorde irudi gisa (PNG)', imagenPNGAyuda: 'Ardatza orain ikusten den bezala, zer den eta non ikusi esaten duen oin batekin.', copiarImagen: 'Kopiatu irudia', imagenCopiada: 'Irudia kopiatuta.', imprimir: 'Inprimatu edo gorde PDFan', imprimirAyuda: 'Gertaera guztiak, aroka, irudi eta iturriekin.', sinFotosPNG: 'Irudia argazkirik gabe ateratzen da: nabigatzaileak ez du uzten diskotik irekitako paketean erabiltzen.', creditosImpresion: 'Irudien kredituak', verEn: 'Ikusi hemen:', hechaCon: 'Cronografíarekin egina', guardarCompartir: 'Gorde edo partekatu', copiarEnlace: 'Kopiatu ikusteko esteka', copiarEnlaceAyuda: 'Irekitzen duenak bere nabigatzailean ikusten du, konturik gabe; dena estekan doa. Wikimedia Commonseko irudiak eta helbidearekin jarritakoak daramatza, ez ordenagailu batetik igotako argazkiak.', enviar: 'Bidali…', enviarAyuda: 'Esteka, gailuaren partekatzeko menuarekin.', incrustar: 'Kopiatu txertatzeko kodea', incrustarAyuda: 'Blog, ikasgela birtual edo web baten barruan jartzeko.', enlaceCopiado: 'Esteka kopiatuta.', codigoCopiado: 'Kodea kopiatuta.', fotosFuera: function (n) { return n === 1 ? 'Lerro honetako argazki 1 ez da estekan joango.' : 'Lerro honetako ' + n + ' argazki ez dira estekan joango.'; }, editarCopia: 'Editatu kopia bat', editarCopiaAyuda: 'Kopia bat irekitzen du Cronografían aldatzeko; zure nabigatzailean gordetzen da'
+      carriles: 'Gaiak', imagen: 'Irudia', pantalla: 'Pantaila osoa', salirPantalla: 'Irten pantaila osotik', salirPresentacion: 'Irten aurkezpenetik (Esc)', guardarImprimir: 'Gorde edo inprimatu', imagenPNG: 'Gorde irudi gisa (PNG)', imagenPNGAyuda: 'Ardatza orain ikusten den bezala, zer den eta non ikusi esaten duen oin batekin.', copiarImagen: 'Kopiatu irudia', imagenCopiada: 'Irudia kopiatuta.', imprimir: 'Inprimatu edo gorde PDFan', imprimirAyuda: 'Gertaera guztiak, aroka, irudi eta iturriekin.', sinFotosPNG: 'Irudia argazkirik gabe ateratzen da: nabigatzaileak ez du uzten diskotik irekitako paketean erabiltzen.', creditosImpresion: 'Irudien kredituak', verEn: 'Ikusi hemen:', hechaCon: 'Cronografíarekin egina', guardarCompartir: 'Gorde edo partekatu', guardarDisco: 'Gorde diskoan (.zip)', guardarDiscoAyuda: 'Lerro osoa, irudiekin, internetik gabe ikusteko edo Cronografían «Ireki fitxategia» erabilita editatzeko.', preparandoPaquete: 'Paketea prestatzen…', paqueteListo: function (n) { return '«' + n + '» paketea prest.'; }, copiarEnlace: 'Kopiatu ikusteko esteka', copiarEnlaceAyuda: 'Irekitzen duenak bere nabigatzailean ikusten du, konturik gabe; dena estekan doa. Wikimedia Commonseko irudiak eta helbidearekin jarritakoak daramatza, ez ordenagailu batetik igotako argazkiak.', enviar: 'Bidali…', enviarAyuda: 'Esteka, gailuaren partekatzeko menuarekin.', incrustar: 'Kopiatu txertatzeko kodea', incrustarAyuda: 'Blog, ikasgela birtual edo web baten barruan jartzeko.', enlaceCopiado: 'Esteka kopiatuta.', codigoCopiado: 'Kodea kopiatuta.', fotosFuera: function (n) { return n === 1 ? 'Lerro honetako argazki 1 ez da estekan joango.' : 'Lerro honetako ' + n + ' argazki ez dira estekan joango.'; }, editarCopia: 'Editatu kopia bat', editarCopiaAyuda: 'Kopia bat irekitzen du Cronografían aldatzeko; zure nabigatzailean gordetzen da'
     },
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
@@ -124,7 +126,7 @@
       avisoIA: 'Cronografía is programmed in dialogue with AI assistants (MIAE level 4): its author decides what the program does, tests every change and fixes what does not work.',
       codigo: 'Code', iconos: 'Icons', datosVacios: 'This timeline has no events.',
       datosNoValidos: 'The timeline data could not be read.',
-      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)', guardarImprimir: 'Save or print', imagenPNG: 'Save as an image (PNG)', imagenPNGAyuda: 'The axis as it looks now, with a caption saying what it is and where to see it.', copiarImagen: 'Copy the image', imagenCopiada: 'Image copied.', imprimir: 'Print or save as PDF', imprimirAyuda: 'Every event, by era, with its images and sources.', sinFotosPNG: 'The image has no photos: the browser does not allow them when the package is opened from disk.', creditosImpresion: 'Image credits', verEn: 'See it at', hechaCon: 'Made with Cronografía', guardarCompartir: 'Save or share', copiarEnlace: 'Copy the link to view it', copiarEnlaceAyuda: 'Whoever opens it sees it in their browser, with no account; everything travels in the link. It carries Wikimedia Commons images and those added by address, not photos uploaded from a device.', enviar: 'Send…', enviarAyuda: 'The link, with the device\u2019s share menu.', incrustar: 'Copy the embed code', incrustarAyuda: 'To put it inside a blog, a virtual classroom or a website.', enlaceCopiado: 'Link copied.', codigoCopiado: 'Code copied.', fotosFuera: function (n) { return n === 1 ? '1 photo in this timeline will not go in the link.' : n + ' photos in this timeline will not go in the link.'; }, editarCopia: 'Edit a copy', editarCopiaAyuda: 'Opens a copy in Cronografía to change it; it is saved in your browser'
+      carriles: 'Topics', imagen: 'Image', pantalla: 'Full screen', salirPantalla: 'Exit full screen', salirPresentacion: 'Leave the slides (Esc)', guardarImprimir: 'Save or print', imagenPNG: 'Save as an image (PNG)', imagenPNGAyuda: 'The axis as it looks now, with a caption saying what it is and where to see it.', copiarImagen: 'Copy the image', imagenCopiada: 'Image copied.', imprimir: 'Print or save as PDF', imprimirAyuda: 'Every event, by era, with its images and sources.', sinFotosPNG: 'The image has no photos: the browser does not allow them when the package is opened from disk.', creditosImpresion: 'Image credits', verEn: 'See it at', hechaCon: 'Made with Cronografía', guardarCompartir: 'Save or share', guardarDisco: 'Save to disk (.zip)', guardarDiscoAyuda: 'The whole timeline, with its images, to view offline or edit in Cronografía with “Open file”.', preparandoPaquete: 'Preparing the package…', paqueteListo: function (n) { return 'Package “' + n + '” ready.'; }, copiarEnlace: 'Copy the link to view it', copiarEnlaceAyuda: 'Whoever opens it sees it in their browser, with no account; everything travels in the link. It carries Wikimedia Commons images and those added by address, not photos uploaded from a device.', enviar: 'Send…', enviarAyuda: 'The link, with the device\u2019s share menu.', incrustar: 'Copy the embed code', incrustarAyuda: 'To put it inside a blog, a virtual classroom or a website.', enlaceCopiado: 'Link copied.', codigoCopiado: 'Code copied.', fotosFuera: function (n) { return n === 1 ? '1 photo in this timeline will not go in the link.' : n + ' photos in this timeline will not go in the link.'; }, editarCopia: 'Edit a copy', editarCopiaAyuda: 'Opens a copy in Cronografía to change it; it is saved in your browser'
     }
   };
 
@@ -2242,6 +2244,7 @@
       b.addEventListener('click', function () { self.cerrarMenuGuardar(); accion(); });
       menu.appendChild(b);
     }
+    if (/^https?:/.test(location.protocol)) opcion('descargar', T.guardarDisco, T.guardarDiscoAyuda, function () { self.guardarPaquete(); });
     var fuera = datosParaEnlace(this.datos, location.href).sinImagen;
     opcion('cadena', T.copiarEnlace, T.copiarEnlaceAyuda, function () { self.copiarEnlace(); }, fuera ? T.fotosFuera(fuera) : null);
     if (navigator.share) opcion('enviar', T.enviar, T.enviarAyuda, function () { self.enviarEnlace(); });
@@ -2267,6 +2270,16 @@
     this.menuGuardar = null;
     document.removeEventListener('click', this.alCerrarMenuGuardar);
     document.removeEventListener('keydown', this.alCerrarMenuGuardar);
+  };
+
+  /* --- Guardar en el disco: el paquete, hecho desde la propia página --- */
+  Visor.prototype.guardarPaquete = function () {
+    var self = this, T = this.T;
+    this.avisar(T.preparandoPaquete);
+    crearPaquete(this.datos, { base: location.href, traerExternas: true }).then(function (r) {
+      descargarBytes(r.bytes, r.nombre, 'application/zip');
+      self.avisar(T.paqueteListo(r.nombre));
+    }).catch(function (e) { self.avisar(String((e && e.message) || e)); });
   };
 
   /* --- Compartir desde el visor (ADR 11) --- */
@@ -2618,6 +2631,204 @@
   }
 
   /* ======================================================================
+   * El paquete (ADR 2): lo hace el visor, en sus páginas y para el editor.
+   * ==================================================================== */
+  var PLANTILLA = "<!doctype html>\n<html lang=\"{{IDIOMA}}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"generator\" content=\"Cronografía {{VERSION}}\">\n<title>{{TITULO}}</title>\n<link rel=\"stylesheet\" href=\"visor.css\">\n<link rel=\"stylesheet\" href=\"estilo.css\">\n<style>html, body { margin: 0; height: 100%; } #cronografia { height: 100%; }</style>\n</head>\n<body>\n<div id=\"cronografia\"></div>\n<noscript><p style=\"padding:20px;font-family:sans-serif\">Para ver esta línea de tiempo hay que activar JavaScript.</p></noscript>\n<script src=\"datos.js\"></script>\n<script src=\"visor.js\"></script>\n<script>Cronografia.montar(document.getElementById('cronografia'), window.CRONOGRAFIA);</script>\n</body>\n</html>\n";
+
+  function escaparHtmlPlantilla(t) {
+    return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  }
+  function rellenarPlantilla(datos) {
+    return PLANTILLA.split('{{IDIOMA}}').join(escaparHtmlPlantilla(datos.idioma || 'es'))
+      .split('{{VERSION}}').join(VERSION)
+      .split('{{TITULO}}').join(escaparHtmlPlantilla(datos.titulo || 'Cronografía'));
+  }
+  function nombrePaquete(titulo) {
+    return (String(titulo || 'linea-de-tiempo').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'linea-de-tiempo') + '.zip';
+  }
+  function traerTexto(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.text(); });
+  }
+  function traerBytes(url) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(url + ': ' + r.status); return r.arrayBuffer(); })
+      .then(function (b) { return new Uint8Array(b); });
+  }
+  var EXTENSIONES = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
+
+  /*
+   * opciones: medios (Map ruta → Blob, las imágenes guardadas en el navegador),
+   * estiloCss (texto), base (dirección desde la que leer las imágenes relativas)
+   * y traerExternas (descargar las de otras webs para que el paquete vaya
+   * completo sin internet). Devuelve una promesa de { bytes, nombre }.
+   */
+  function crearPaquete(datos, opciones) {
+    opciones = opciones || {};
+    var carpeta = SCRIPT_VISOR ? SCRIPT_VISOR.replace(/[^/]*$/, '') : '';
+    var copia = JSON.parse(JSON.stringify(datos || {}));
+    delete copia.estiloCss;
+    var archivos = [];
+    var usadas = {};
+    // Las de Wikimedia Commons llegan como Special:FilePath, que no deja descargarlas
+    // desde otra web: se pide antes su dirección directa, todas en una consulta.
+    var directas = opciones.traerExternas ? direccionesDeCommons(copia.hechos || []) : Promise.resolve({});
+    return directas.then(function (directa) {
+    var tareas = (copia.hechos || []).map(function (h, i) {
+      var img = h.imagen;
+      if (!img || !img.src) return Promise.resolve();
+      var src = img.src;
+      if (!/^https?:/i.test(src)) {
+        if (usadas[src]) return Promise.resolve();
+        usadas[src] = true;
+        var blob = opciones.medios && opciones.medios.get(src);
+        var bytes = blob ? blob.arrayBuffer().then(function (b) { return new Uint8Array(b); })
+          : (opciones.base ? traerBytes(new URL(src, opciones.base).href) : Promise.reject(new Error('sin imagen')));
+        return bytes.then(function (b) { archivos.push([src, b]); }, function () { /* se queda sin ella */ });
+      }
+      if (!opciones.traerExternas) return Promise.resolve();
+      // Imagen de otra web: se trae para que el paquete funcione sin internet.
+      return fetch(directa[src] || src).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.blob();
+      }).then(reducirImagen).then(function (blob) {
+        var tipo = (blob.type || '').split(';')[0];
+        return blob.arrayBuffer().then(function (b) {
+          var ruta = 'media/' + (h.id || ('hecho-' + i)).replace(/[^\w-]+/g, '-') + '.' + (EXTENSIONES[tipo] || 'jpg');
+          archivos.push([ruta, new Uint8Array(b)]);
+          img.src = ruta;
+        });
+      }).catch(function () { /* sin CORS o sin red: se queda con su dirección */ });
+    });
+    return Promise.all([
+      traerTexto(carpeta + 'visor.js'),
+      traerTexto(carpeta + 'visor.css'),
+      opciones.estiloCss != null ? Promise.resolve(opciones.estiloCss) : traerTexto(carpeta + 'estilo.css').catch(function () { return ''; }),
+      Promise.all(tareas)
+    ]).then(function (r) {
+      var todos = [
+        ['index.html', rellenarPlantilla(copia)],
+        ['visor.js', r[0]],
+        ['visor.css', r[1]],
+        ['estilo.css', r[2]],
+        ['datos.js', 'window.CRONOGRAFIA = ' + JSON.stringify(copia, null, 2) + ';\n']
+      ].concat(archivos);
+      return crearZip(todos).then(function (bytes) { return { bytes: bytes, nombre: nombrePaquete(copia.titulo) }; });
+    });
+    });
+  }
+
+  /*
+   * Como el editor al subir una imagen (ADR 9): como mucho 1200 px de lado, en
+   * WebP (o JPEG si el navegador no sabe), para que el paquete pese poco.
+   */
+  function reducirImagen(blob) {
+    if (typeof createImageBitmap !== 'function') return Promise.resolve(blob);
+    return createImageBitmap(blob).then(function (mapa) {
+      var escala = Math.min(1, 1200 / Math.max(mapa.width, mapa.height));
+      var lienzo = document.createElement('canvas');
+      lienzo.width = Math.round(mapa.width * escala);
+      lienzo.height = Math.round(mapa.height * escala);
+      var c = lienzo.getContext('2d');
+      c.fillStyle = '#ffffff';
+      c.fillRect(0, 0, lienzo.width, lienzo.height);
+      c.drawImage(mapa, 0, 0, lienzo.width, lienzo.height);
+      if (mapa.close) mapa.close();
+      return new Promise(function (r) { lienzo.toBlob(r, 'image/webp', 0.82); }).then(function (b) {
+        if (b && b.type === 'image/webp') return b;
+        return new Promise(function (r) { lienzo.toBlob(r, 'image/jpeg', 0.82); });
+      }).then(function (b) { return b && b.size < blob.size ? b : blob; });
+    }, function () { return blob; });
+  }
+
+  /* Special:FilePath/<archivo> → dirección directa, con la API de Commons. */
+  function direccionesDeCommons(hechos) {
+    var porNombre = {};
+    hechos.forEach(function (h) {
+      var m = h.imagen && /^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?]+)/.exec(h.imagen.src || '');
+      if (m) porNombre['File:' + decodeURIComponent(m[1]).replace(/_/g, ' ')] = h.imagen.src;
+    });
+    var titulos = Object.keys(porNombre), resultado = {};
+    if (!titulos.length) return Promise.resolve(resultado);
+    var tandas = [];
+    for (var i = 0; i < titulos.length; i += 40) tandas.push(titulos.slice(i, i + 40));
+    return Promise.all(tandas.map(function (tanda) {
+      var url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&origin=*&prop=imageinfo&iiprop=url&iiurlwidth=1280&titles=' +
+        encodeURIComponent(tanda.join('|'));
+      return fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+        var normalizados = {};
+        ((d.query && d.query.normalized) || []).forEach(function (n) { normalizados[n.to] = n.from; });
+        ((d.query && d.query.pages) || []).forEach(function (pg) {
+          var ii = pg.imageinfo && pg.imageinfo[0];
+          var original = porNombre[pg.title] || porNombre[normalizados[pg.title]];
+          if (ii && original) resultado[original] = ii.thumburl || ii.url;
+        });
+      }).catch(function () { /* sin red: se quedan con su dirección */ });
+    })).then(function () { return resultado; });
+  }
+
+  function descargarBytes(bytes, nombre, tipo) {
+    var url = URL.createObjectURL(new Blob([bytes], { type: tipo }));
+    var a = crear('a');
+    a.href = url; a.download = nombre;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+  }
+
+  /*
+   * Escritor de zip mínimo, tomado de EdiMarkdown (zip-writer.js, mismo autor y
+   * licencia, commit 5dd1d0b): comprime cada entrada si sale a cuenta y guarda
+   * los nombres en UTF-8. archivos: [[nombre, Uint8Array | texto], …].
+   */
+  var CRC_TABLA = (function () {
+    var t = new Uint32Array(256);
+    for (var i = 0; i < 256; i++) { var c = i; for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; }
+    return t;
+  })();
+  function crc32(b) {
+    var crc = 0xffffffff;
+    for (var i = 0; i < b.length; i++) crc = CRC_TABLA[(crc ^ b[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function deflar(bytes) {
+    if (typeof CompressionStream !== 'function' || !bytes.length) return Promise.resolve(null);
+    var flujo = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Response(flujo).arrayBuffer().then(function (b) {
+      var c = new Uint8Array(b);
+      return c.length < bytes.length ? c : null;
+    }, function () { return null; });
+  }
+  function crearZip(archivos) {
+    var codificar = new TextEncoder();
+    var entradas = archivos.map(function (a) { return [a[0], typeof a[1] === 'string' ? codificar.encode(a[1]) : a[1]]; });
+    return Promise.all(entradas.map(function (e) { return deflar(e[1]); })).then(function (comprimidos) {
+      var locales = [], centrales = [], desplazamiento = 0;
+      entradas.forEach(function (e, i) {
+        var nombre = codificar.encode(e[0]), datos = e[1], crc = crc32(datos);
+        var carga = comprimidos[i] || datos, metodo = comprimidos[i] ? 8 : 0;
+        var local = new Uint8Array(30 + nombre.length + carga.length), vl = new DataView(local.buffer);
+        vl.setUint32(0, 0x04034b50, true); vl.setUint16(4, 20, true); vl.setUint16(6, 0x0800, true); vl.setUint16(8, metodo, true);
+        vl.setUint32(14, crc, true); vl.setUint32(18, carga.length, true); vl.setUint32(22, datos.length, true); vl.setUint16(26, nombre.length, true);
+        local.set(nombre, 30); local.set(carga, 30 + nombre.length);
+        locales.push(local);
+        var central = new Uint8Array(46 + nombre.length), vc = new DataView(central.buffer);
+        vc.setUint32(0, 0x02014b50, true); vc.setUint16(6, 20, true); vc.setUint16(8, 0x0800, true); vc.setUint16(10, metodo, true);
+        vc.setUint32(16, crc, true); vc.setUint32(20, carga.length, true); vc.setUint32(24, datos.length, true); vc.setUint16(28, nombre.length, true);
+        vc.setUint32(42, desplazamiento, true);
+        central.set(nombre, 46);
+        centrales.push(central);
+        desplazamiento += local.length;
+      });
+      var tamCentral = centrales.reduce(function (s, c) { return s + c.length; }, 0);
+      var fin = new Uint8Array(22), vf = new DataView(fin.buffer);
+      vf.setUint32(0, 0x06054b50, true); vf.setUint16(8, centrales.length, true); vf.setUint16(10, centrales.length, true);
+      vf.setUint32(12, tamCentral, true); vf.setUint32(16, desplazamiento, true);
+      var total = new Uint8Array(desplazamiento + tamCentral + 22), cursor = 0;
+      locales.concat(centrales, [fin]).forEach(function (parte) { total.set(parte, cursor); cursor += parte.length; });
+      return total;
+    });
+  }
+
+  /* ======================================================================
    * El enlace con la línea dentro (ADR 11): deflate sin cabeceras y base64
    * de URL detrás de «#d=», que nunca llega a ningún servidor.
    * ==================================================================== */
@@ -2709,7 +2920,8 @@
       leerFecha: leerFecha, textoFecha: textoFecha, textosPara: textosPara, preparar: preparar,
       marcasEscala: marcasEscala, aDecimal: aDecimal, deDecimal: deDecimal, textoAHtml: textoAHtml,
       leerHuso: leerHuso, textoHuso: textoHuso, textoFechasHecho: textoFechasHecho,
-      datosParaEnlace: datosParaEnlace, crearEnlace: crearEnlace, codigoIncrustar: codigoIncrustar
+      datosParaEnlace: datosParaEnlace, crearEnlace: crearEnlace, codigoIncrustar: codigoIncrustar,
+      crearPaquete: crearPaquete, rellenarPlantilla: rellenarPlantilla
     }
   };
 })();

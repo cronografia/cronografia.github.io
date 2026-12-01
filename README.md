@@ -23,7 +23,7 @@ y compartirlas sin depender de ningún servidor.
 |---|---|
 | `visor/visor.js` | El visor. Va dentro de cada paquete; script clásico para que funcione desde el disco. |
 | `visor/visor.css` | Su aspecto, con todos los colores y medidas en variables `--cg-…`. |
-| `visor/plantilla.html` | El `index.html` de cada paquete. |
+| `visor/visor.js` (`PLANTILLA`) | También el `index.html` de cada paquete, que hace `crearPaquete`. |
 | `ejemplos/` | Paquetes de ejemplo, ya descomprimidos (se abren con doble clic). |
 | `herramientas/actualizar-ejemplos.mjs` | Copia el visor actual a cada ejemplo y rehace su `index.html`. |
 | `docs/formato.md` | Especificación del formato de los datos. |
