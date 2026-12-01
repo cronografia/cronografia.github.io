@@ -176,7 +176,8 @@ async function mostrarInicio() {
         ' (', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'GitHub' }), ')',
         ' · ' + T.contenidos + ': ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', texto: 'CC BY-SA 4.0' }),
         ' · ', el('a', { href: 'https://github.com/cronografia/cronografia.github.io/blob/main/CHANGELOG.md', texto: T.versionN(C.version) })),
-      el('p', { texto: T.avisoIA })));
+      el('p', { texto: T.avisoIA }),
+      el('p', {}, el('a', { href: 'https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&p=100&f=2026-12&v=1.0.0&t=Cronograf%C3%ADa&u=https%3A%2F%2Fcronografia.github.io%2F', texto: T.evaluacionVcer }))));
   await pintarLineas(lista);
 }
 

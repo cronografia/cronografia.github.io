@@ -238,6 +238,7 @@ export default {
   verIr: 'Go to Cronografía',
   verEditarCopia: 'Edit a copy',
   verEditarCopiaAyuda: 'Opens a copy in Cronografía so you can change it; it is saved in your browser',
+  evaluacionVcer: 'VCER evaluation of version 1.0.0: Recommended (100%), December 2026',
   versionN: (v) => 'version ' + v,
   rutaIA: 'ia/en/',
   fraseSinWeb: 'Following these instructions, make me a timeline about: ',

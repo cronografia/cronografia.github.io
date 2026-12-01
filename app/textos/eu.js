@@ -238,6 +238,7 @@ export default {
   verIr: 'Joan Cronografíara',
   verEditarCopia: 'Editatu kopia bat',
   verEditarCopiaAyuda: 'Kopia bat irekitzen du Cronografían aldatzeko; zure nabigatzailean gordetzen da',
+  evaluacionVcer: '1.0.0 bertsioaren VCER ebaluazioa: Gomendagarria (% 100), 2026ko abendua',
   versionN: (v) => v + ' bertsioa',
   rutaIA: 'ia/eu/',
   fraseSinWeb: 'Jarraibide hauei jarraituz, egidazu denbora-lerro bat gai honi buruz: ',

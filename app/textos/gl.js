@@ -238,6 +238,7 @@ export default {
   verIr: 'Ir a Cronografía',
   verEditarCopia: 'Editar unha copia',
   verEditarCopiaAyuda: 'Abre unha copia en Cronografía para cambiala; gárdase no teu navegador',
+  evaluacionVcer: 'Avaliación VCER da versión 1.0.0: Recomendable (100 %), decembro de 2026',
   versionN: (v) => 'versión ' + v,
   rutaIA: 'ia/gl/',
   fraseSinWeb: 'Seguindo estas instrucións, faime unha liña do tempo sobre: ',
