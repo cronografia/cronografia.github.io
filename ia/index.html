@@ -61,11 +61,17 @@ Si eres una persona: en la aplicación, pulsa «Hacer con IA», escribe lo que q
 </ul>
 
 <h2>3. Imágenes</h2>
-<p>No escribas direcciones de imágenes. En <code>IMAGEN</code> pon qué hay que buscar en Wikimedia Commons, en inglés y con pocas palabras (por ejemplo, <code>Charles Darwin portrait</code> o <code>HMS Beagle</code>). La aplicación la busca, la descarga con su licencia y su autoría, y la persona puede cambiarla. Pon imagen solo cuando aporte algo.</p>
+<p>Pon imagen en la mayoría de los hechos: el retrato de quien lo protagoniza, el lugar, el objeto, el documento o un mapa. Déjalo sin imagen solo cuando no haya nada que lo muestre.</p>
+<p>No escribas direcciones de imágenes. En <code>IMAGEN</code> pon una de estas dos cosas:</p>
+<ul>
+  <li><strong>El nombre exacto de un archivo de Wikimedia Commons</strong>, con su extensión (por ejemplo, <code>Charles Darwin seated crop.jpg</code>), solo si has comprobado que existe, buscando en internet o consultando Commons. Es lo mejor: todo el mundo ve la misma imagen.</li>
+  <li>Si no puedes comprobarlo, <strong>qué hay que buscar</strong> en Commons, en inglés y con pocas palabras (por ejemplo, <code>Charles Darwin portrait</code> o <code>HMS Beagle</code>).</li>
+</ul>
+<p>Cronografía la busca, la toma con su licencia y su autoría, y la persona puede cambiarla.</p>
 
 <h2>4. Qué entregar</h2>
 <p>Responde con <strong>un único bloque de código</strong> que contenga la línea de tiempo en el formato de abajo, sin nada más dentro del bloque. Después del bloque, dile a la persona en una frase: «Copia el bloque, vuelve a Cronografía, pégalo donde dice “Pega aquí la respuesta de la IA” y pulsa “Crear la línea de tiempo”».</p>
-<p><strong>Si puedes ejecutar código</strong>, crea además el enlace que la abre directamente (sección 7) y ponlo antes del bloque: «Ábrela aquí: …». Con el enlace se ve al momento; con «Editar una copia» la persona la pasa a Cronografía, que busca entonces las imágenes.</p>
+<p><strong>Si puedes ejecutar código</strong>, crea además el enlace que la abre directamente (sección 7) y ponlo antes del bloque: «Ábrela aquí: …». Con el enlace se ve al momento, con sus imágenes; con «Editar una copia» la persona la pasa a Cronografía para cambiarla.</p>
 
 <h2>5. Formato</h2>
 <p>Primero, los datos de la línea; después, un bloque por hecho, que empieza con <code>HECHO:</code>. Cada dato va en su línea, con su clave en mayúsculas seguida de dos puntos. El texto puede ocupar varias líneas.</p>
@@ -83,7 +89,7 @@ TEMA: Ideas y teorías
 IMPORTANCIA: 3
 TEXTO: Jean-Baptiste Lamarck presenta la primera teoría completa de la evolución:
 las especies se transforman a lo largo del tiempo.
-IMAGEN: Jean-Baptiste de Lamarck portrait
+IMAGEN: Jean-Baptiste de Lamarck.jpg
 FUENTE: Lamarckismo (Wikipedia) | https://es.wikipedia.org/wiki/Lamarckismo
 
 HECHO: El viaje del Beagle
@@ -114,7 +120,7 @@ FUENTE: Scala naturae (Wikipedia) | https://es.wikipedia.org/wiki/Scala_naturae<
   <tr><td><code>TEMA</code> (dentro de un hecho)</td><td>A qué tema pertenece; el nombre exacto de uno de los temas.</td></tr>
   <tr><td><code>IMPORTANCIA</code></td><td>1, 2 o 3.</td></tr>
   <tr><td><code>TEXTO</code></td><td>Explicación. Admite <code>**negrita**</code>, <code>*cursiva*</code> y <code>[enlace](https://…)</code>.</td></tr>
-  <tr><td><code>IMAGEN</code></td><td>Qué buscar en Wikimedia Commons, en inglés.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>El nombre exacto de un archivo de Wikimedia Commons o qué buscar allí, en inglés.</td></tr>
   <tr><td><code>FUENTE</code></td><td><code>título | dirección</code>. Puede haber varias.</td></tr>
   <tr><td><code>VÍDEO</code></td><td>Dirección de un vídeo, si lo hay.</td></tr>
 </table>

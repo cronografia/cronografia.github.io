@@ -2,6 +2,15 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.5.0] - 2026-12-01
+
+- El enlace que crea directamente una IA se abre con las imágenes: Cronografía las
+  busca en Wikimedia Commons al abrirlo. Antes solo aparecían al pasar la línea al
+  editor con «Editar una copia».
+- Las instrucciones para la IA piden imagen en la mayoría de los hechos y, si la IA
+  puede comprobarlo, el nombre exacto del archivo de Commons, para que todo el
+  mundo vea la misma imagen.
+
 ## [1.4.2] - 2026-12-01
 
 - La ayuda, las instrucciones para la IA y el ejemplo, en sus cinco idiomas donde

@@ -103,6 +103,39 @@ test('el enlace abre la línea y «Editar una copia» la pasa al editor', async 
   await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(36, { timeout: 20000 });
 });
 
+test('el enlace que crea una IA busca sus imágenes en Commons al abrirse', async ({ page }) => {
+  // Commons simulado: el nombre exacto de un archivo y una búsqueda, cada uno con su imagen.
+  const pedidas = [];
+  await page.route(/commons\.wikimedia\.org\/w\/api\.php/, (ruta) => {
+    const p = new URL(ruta.request().url()).searchParams;
+    pedidas.push(p.get('titles') || p.get('gsrsearch'));
+    const titulo = p.get('titles') ? p.get('titles') : 'File:Retrato de prueba.jpg';
+    const nombre = titulo.replace(/^File:/, '').replace(/ /g, '_');
+    ruta.fulfill({ json: { query: { pages: [{ title: titulo, index: 1, imageinfo: [{
+      url: 'https://upload.wikimedia.org/' + nombre, thumburl: 'https://upload.wikimedia.org/1280px-' + nombre,
+      descriptionurl: 'https://commons.wikimedia.org/wiki/File:' + nombre, mime: 'image/jpeg',
+      extmetadata: { LicenseShortName: { value: 'CC0' }, Artist: { value: 'Autoría de prueba' } } }] }] } } });
+  });
+  const png = readFileSync(new URL('../../iconos/icono-192.png', import.meta.url));
+  await page.route(/commons\.wikimedia\.org\/wiki\/Special:FilePath/, (ruta) => ruta.fulfill({ body: png, contentType: 'image/png' }));
+  await page.goto('./');
+  const enlace = await page.evaluate(async () => {
+    const texto = 'TÍTULO: Prueba\nHECHO: Uno\nFECHA: 1900\nIMAGEN: Archivo:Lamarck de prueba.jpg\n' +
+      'HECHO: Dos\nFECHA: 1950\nIMAGEN: test portrait\nHECHO: Tres\nFECHA: 2000\n';
+    const { comprimir } = await import('./app/enlace.js');
+    return 'ver/#d=' + await comprimir(texto);
+  });
+  await page.goto(enlace);
+  await expect(page.locator('.cg-hecho img')).toHaveCount(2, { timeout: 15000 });
+  expect(pedidas.sort()).toEqual(['File:Lamarck de prueba.jpg', 'filetype:bitmap test portrait']);
+  const srcs = await page.locator('.cg-hecho img').evaluateAll((l) => l.map((i) => decodeURIComponent(i.src)));
+  expect(srcs.some((s) => s.includes('Special:FilePath/Lamarck_de_prueba.jpg'))).toBe(true);
+  // «Editar una copia» no las vuelve a buscar.
+  await page.getByRole('button', { name: 'Editar una copia' }).click();
+  await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(3, { timeout: 20000 });
+  expect(pedidas.length).toBe(2);
+});
+
 test('hacer con IA: pegar la respuesta crea la línea, con horas', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Hacer con IA' }).click();

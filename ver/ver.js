@@ -37,7 +37,44 @@ async function empezar() {
   }
   // «Editar una copia» lo pone el visor (por <meta name="cronografia-app">); se le
   // pasan las imágenes por buscar y los avisos, si el enlace lleva texto de una IA.
-  window.Cronografia.montar(caja, resultado.datos, { importar: { buscar: resultado.buscar, avisos: resultado.avisos } });
+  const visor = window.Cronografia.montar(caja, resultado.datos, { importar: { buscar: resultado.buscar, avisos: resultado.avisos } });
+  ponerImagenes(visor, resultado.datos, resultado.buscar);
+}
+
+/*
+ * El texto de una IA trae en IMAGEN qué buscar en Wikimedia Commons (o el nombre
+ * exacto del archivo). Se buscan aquí, de tres en tres, y se ponen todas de una
+ * vez, para que la línea no se redibuje con cada una (ADR 10). Lo encontrado sale
+ * de «buscar», así que «Editar una copia» no lo vuelve a buscar.
+ */
+async function ponerImagenes(visor, datos, buscar) {
+  const ids = Object.keys(buscar || {});
+  if (!ids.length || !visor) return;
+  const { buscarImagenes } = await import('../app/commons.js');
+  let puestas = 0, siguiente = 0, parar = false;
+  async function trabajar() {
+    while (siguiente < ids.length && !parar) {
+      const id = ids[siguiente++];
+      const h = datos.hechos.find((x) => x.id === id);
+      if (!h || (h.imagen && h.imagen.src)) { delete buscar[id]; continue; }
+      try {
+        const [r] = await buscarImagenes(buscar[id], 1);
+        if (!r) continue;
+        const archivo = /\/wiki\/(?:File|Archivo):(.+)$/i.exec(r.pagina || '');
+        h.imagen = {
+          src: archivo ? 'https://commons.wikimedia.org/wiki/Special:FilePath/' + archivo[1] + '?width=1280' : r.imagen,
+          alt: r.titulo.replace(/\.[a-z]+$/i, '').replace(/_/g, ' '),
+          autor: r.autor, licencia: r.licencia, fuente: r.pagina
+        };
+        delete buscar[id];
+        puestas++;
+      } catch (e) {
+        parar = true; // Commons no responde: se ve sin imágenes, y el editor lo reintentará.
+      }
+    }
+  }
+  await Promise.all([trabajar(), trabajar(), trabajar()]);
+  if (puestas) visor.actualizar(datos);
 }
 
 empezar();

@@ -61,11 +61,17 @@ If you are a person: copy the sentence the application gives you with the “Mak
 </ul>
 
 <h2>3. Images</h2>
-<p>Do not write image addresses. In <code>IMAGEN</code> (image), put what to search for on Wikimedia Commons, in English and in a few words (for example, <code>Charles Darwin portrait</code> or <code>HMS Beagle</code>). The application searches for it, downloads it with its licence and author, and the person can change it. Add an image only when it adds something.</p>
+<p>Add an image to most events: a portrait of the person involved, the place, the object, the document or a map. Leave an event without an image only when nothing shows it.</p>
+<p>Do not write image addresses. In <code>IMAGEN</code> (image), put one of these two things:</p>
+<ul>
+  <li><strong>The exact name of a Wikimedia Commons file</strong>, with its extension (for example, <code>Charles Darwin seated crop.jpg</code>), only if you have checked that it exists, by searching the web or querying Commons. This is best: everyone sees the same image.</li>
+  <li>If you cannot check, <strong>what to search for</strong> on Commons, in English and in a few words (for example, <code>Charles Darwin portrait</code> or <code>HMS Beagle</code>).</li>
+</ul>
+<p>Cronografía searches for it, takes it with its licence and author, and the person can change it.</p>
 
 <h2>4. What to deliver</h2>
 <p>Reply with <strong>a single code block</strong> containing the timeline in the format below, with nothing else inside the block. After the block, tell the person in one sentence: “Copy the block, go back to Cronografía, paste it where it says ‘Paste the AI’s reply here’ and press ‘Create the timeline’.”</p>
-<p><strong>If you can run code</strong>, also create the link that opens it directly (section 7) and put it before the block: “Open it here: …”. With the link it can be seen straight away; with “Edit a copy” the person moves it into Cronografía, which then searches for the images.</p>
+<p><strong>If you can run code</strong>, also create the link that opens it directly (section 7) and put it before the block: “Open it here: …”. With the link it can be seen straight away, with its images; with “Edit a copy” the person moves it into Cronografía to change it.</p>
 
 <h2>5. Format</h2>
 <p>First, the details of the timeline; then one block per event, starting with <code>HECHO:</code> (event). Each item goes on its own line, with its key in capitals followed by a colon. The text can take up several lines.</p>
@@ -84,7 +90,7 @@ TEMA: Ideas and theories
 IMPORTANCIA: 3
 TEXTO: Jean-Baptiste Lamarck puts forward the first complete theory of evolution:
 species are transformed over time.
-IMAGEN: Jean-Baptiste de Lamarck portrait
+IMAGEN: Jean-Baptiste de Lamarck.jpg
 FUENTE: Lamarckism (Wikipedia) | https://en.wikipedia.org/wiki/Lamarckism
 
 HECHO: The voyage of the Beagle
@@ -115,7 +121,7 @@ FUENTE: Great chain of being (Wikipedia) | https://en.wikipedia.org/wiki/Great_c
   <tr><td><code>TEMA</code> (inside an event)</td><td>Which topic it belongs to; the exact name of one of the topics.</td></tr>
   <tr><td><code>IMPORTANCIA</code></td><td>Importance: 1, 2 or 3.</td></tr>
   <tr><td><code>TEXTO</code></td><td>Explanation. It accepts <code>**bold**</code>, <code>*italics*</code> and <code>[link](https://…)</code>.</td></tr>
-  <tr><td><code>IMAGEN</code></td><td>What to search for on Wikimedia Commons, in English.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>The exact name of a Wikimedia Commons file, or what to search for there, in English.</td></tr>
   <tr><td><code>FUENTE</code></td><td>Source: <code>title | address</code>. There can be several.</td></tr>
   <tr><td><code>VÍDEO</code></td><td>Address of a video, if there is one.</td></tr>
 </table>
