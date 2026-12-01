@@ -2,6 +2,11 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.3.1] - 2026-12-01
+
+- Ayuda: capturas numeradas del editor y de la ficha de un hecho, y apartados
+  plegables (se abre el que se pulsa; «Desplegar todo» los abre todos).
+
 ## [1.3.0] - 2026-12-01
 
 - **Página de ayuda** (de momento, en castellano): qué es cada parte de una línea
