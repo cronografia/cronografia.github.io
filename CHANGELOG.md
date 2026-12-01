@@ -2,6 +2,11 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.4.2] - 2026-12-01
+
+- La ayuda, las instrucciones para la IA y el ejemplo, en sus cinco idiomas donde
+  los hay, llevan la imagen y la descripción para redes sociales.
+
 ## [1.4.1] - 2026-12-01
 
 - El paquete zip lleva un LEEME.txt (LLEGEIX-ME, LEME, IRAKURRI o README, según el
