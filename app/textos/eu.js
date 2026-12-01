@@ -244,7 +244,7 @@ export default {
   transiciones: { deslizar: 'Irristatu', fundido: 'Urtu', acercar: 'Hurbildu', ninguna: 'Bat ere ez' },
   comoVerla: 'Ikusteko, deskonprimitu zipa eta ireki index.html. Editatzen jarraitzeko, ireki «Ireki fitxategia» erabilita.',
   ayuda: 'Laguntza',
-  rutaAyuda: 'ayuda/',
+  rutaAyuda: 'ayuda/eu/',
   imagenesFuera: (n) => (n === 1 ? 'Beste web bateko irudi 1 ezin da deskargatu: bere helbidearekin doa eta internetekin bakarrik ikusten da.' : 'Beste web batzuetako ' + n + ' irudi ezin dira deskargatu: beren helbidearekin doaz eta internetekin bakarrik ikusten dira.'),
   versionN: (v) => v + ' bertsioa',
   rutaIA: 'ia/eu/',

@@ -28,6 +28,10 @@ pasos acordados con Juanjo:
   `.github/workflows/pruebas.yml`.
 - `index.html`: la aplicación. El ejemplo se ve en `ejemplos/ideas-evolutivas/`.
 - `ver/`: la página de los enlaces (`#d=`), con «Editar una copia».
+- `ayuda/` y `ayuda/<idioma>/`: la ayuda para quien empieza, con capturas numeradas
+  de cada idioma; se rehacen con `herramientas/capturas-ayuda.cjs` y
+  `herramientas/numerar-capturas.py` (ver `herramientas/LEEME-capturas.md`). Si
+  cambia la interfaz, se rehacen las capturas y se repasa el texto de los cinco.
 - `ia/index.html`: las instrucciones que lee la IA. Es parte del producto:
   si cambia el formato o el importador, se cambia a la vez.
 

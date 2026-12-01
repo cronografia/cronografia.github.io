@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Cronografía</title>
+<meta name="description" content="How to make a timeline with Cronografía: events, topics, eras, periods, what is required and what is optional, saving and sharing.">
+<link rel="icon" href="../../iconos/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="cabecera">
+  <a class="volver" href="../../">← Cronografía</a>
+</header>
+<main>
+<h1>Help: how to make a timeline</h1>
+<p class="entrada">Cronografía is for telling a story through time: the history of an idea, a person’s life, an experiment, the stages of the Earth… You don’t need to know anything about timelines to get started. Here you’ll find what each thing means and what you really need to fill in.</p>
+
+<div class="herramientas">
+  <p>Click a section to open it.</p>
+  <span class="botones">
+    <button type="button" id="desplegar">Expand all</button>
+    <button type="button" id="imprimir">Print</button>
+  </span>
+</div>
+
+<details class="apartado" id="que-es">
+<summary><h2>1. What a timeline is</h2></summary>
+<div class="cuerpo">
+<p>It is a set of <strong>events</strong> placed at their dates along a line, so you can see at a glance what happened before, what came after and what happened at the same time. In Cronografía, you can also:</p>
+<ul>
+  <li>group events into <strong>topics</strong>, each in its own row and with its own colour;</li>
+  <li>divide the background into <strong>eras</strong>, large named stages that help you get your bearings;</li>
+  <li>make an event last a while (a <strong>period</strong>, such as a journey or a war) or be a single moment;</li>
+  <li>zoom in and out as on a map, from millions of years down to seconds.</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="partes">
+<summary><h2>2. The parts, in one picture</h2></summary>
+<div class="cuerpo">
+<figure>
+  <a class="ampliable" href="partes-del-eje.webp"><img src="partes-del-eje.webp" width="1280" height="760" alt="The axis of the example timeline, “Las ideas evolutivas”, with ten red numbers pointing to its parts, explained in the list below."></a>
+  <figcaption>The example timeline, “Las ideas evolutivas”, in the “Axis” view. Each number is explained below.</figcaption>
+</figure>
+<ol class="partes">
+  <li><strong>Views.</strong> The same timeline can be seen as an axis (the one in the picture), as slides (one event per screen) or as a list.</li>
+  <li><strong>Scale.</strong> The years, or the months, days and hours if you zoom right in.</li>
+  <li><strong>Era.</strong> A named stage that tints the background (“Antes de Darwin”, “Darwinismo y eclipse”…). It helps you get your bearings; it is not an event.</li>
+  <li><strong>Topic.</strong> Each row of the axis, with its colour. Events about the same subject go in the same topic (“Ideas y teorías”, “Observaciones y pruebas”…).</li>
+  <li><strong>Event.</strong> Each card: something that happened, with its date and title. Click it to open its panel, with the text, the image and the sources.</li>
+  <li><strong>Period.</strong> The bar under a card shows that the event lasts a while (here, Buffon’s <em>Historia natural</em>, from 1749 to 1788).</li>
+  <li><strong>Hidden events.</strong> The coloured dots are events that don’t fit at this zoom level. Low-importance events are hidden first; click a dot and the view zooms in so they appear.</li>
+  <li><strong>Minimap.</strong> The whole timeline in miniature, with a rectangle showing what you’re looking at. Drag it to move around and stretch its sides to zoom in or out.</li>
+  <li><strong>Zoom.</strong> Zoom in, zoom out and see the whole timeline. You can also zoom with the mouse wheel or by pinching the screen, and move around by dragging.</li>
+  <li><strong>Save or share.</strong> Save to disk, copy the link, embed it, save an image or print it (in the editor, this button is at the top right).</li>
+</ol>
+</div>
+</details>
+
+<details class="apartado" id="obligatorio">
+<summary><h2>3. What is required and what is optional</h2></summary>
+<div class="cuerpo">
+<p>Almost everything is optional. The only essential thing is that every event has <strong>a year</strong>: without a date it can’t be placed on the timeline (it is flagged with a warning in the editor’s list).</p>
+<table>
+  <thead><tr><th>Item</th><th>Needed?</th><th>What it’s for</th></tr></thead>
+  <tbody>
+    <tr><td>Year of the event</td><td class="si">Required</td><td>Placing it on the timeline. It can be BC or millions of years ago.</td></tr>
+    <tr><td>Title of the event</td><td class="casi">Strongly recommended</td><td>It is what you read on the card. Without one, it says “Untitled”.</td></tr>
+    <tr><td>Month, day and time</td><td class="no">Optional</td><td>More precision. Each one appears once you fill in the one before: the day when you choose the month, the time when you choose the day. Only add what you know.</td></tr>
+    <tr><td>Approximate date</td><td class="no">Optional</td><td>If you’re not sure of the date: it will show “c. 1500”.</td></tr>
+    <tr><td>End date</td><td class="no">Optional</td><td>Turns the event into a period (tick “Lasts a while”).</td></tr>
+    <tr><td>Topic</td><td class="no">Optional</td><td>Grouping events. With just one, they all go together.</td></tr>
+    <tr><td>Importance</td><td class="no">Optional (normal by default)</td><td>Deciding what is hidden first when you zoom out.</td></tr>
+    <tr><td>Text</td><td class="no">Optional</td><td>Explaining the event in its panel and in the slides.</td></tr>
+    <tr><td>Image</td><td class="no">Optional</td><td>Illustrating the card, the panel and the slide.</td></tr>
+    <tr><td>Video</td><td class="no">Optional</td><td>A link to a video, which opens separately.</td></tr>
+    <tr><td>Sources</td><td class="casi">Recommended</td><td>Saying where the information comes from. Events with no source have a warning in the editor.</td></tr>
+    <tr><td>Eras</td><td class="no">Optional</td><td>Background stages to help you get your bearings.</td></tr>
+    <tr><td>Style</td><td class="no">Optional</td><td>Colours, typeface and slide transition.</td></tr>
+    <tr><td>Title, description, author and licence of the timeline</td><td class="casi">Recommended</td><td>They appear on the cover of the slides and in the credits.</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<details class="apartado" id="empezar">
+<summary><h2>4. How to start</h2></summary>
+<div class="cuerpo">
+<p>The home page offers four ways in:</p>
+<ul>
+  <li><strong>New timeline:</strong> you start from scratch and add the events yourself.</li>
+  <li><strong>Make with AI:</strong> you write the topic (and anything else you want to ask for: the year group, how many events…), copy the text the app gives you, paste it into the AI of your choice (ChatGPT, Gemini, Claude…), and paste its reply where it says “Paste the AI’s reply here”. Images are found automatically. Always check what the AI does: it can get dates or facts wrong.</li>
+  <li><strong>Edit a copy of the example:</strong> to see how a complete timeline is made and learn by changing it.</li>
+  <li><strong>Open file:</strong> to carry on with a timeline you saved to disk (a .zip).</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="editar">
+<summary><h2>5. The editor, tab by tab</h2></summary>
+<div class="cuerpo">
+<p>You edit on the left; on the right you see the result straight away. On a phone, you switch between the two with the “Edit” and “View” buttons. Everything is saved automatically in your browser as you work.</p>
+<figure>
+  <a class="ampliable" href="editor.webp"><img src="editor.webp" width="1280" height="800" alt="The editor with the example timeline: on the left, the tabs and the list of events; on the right, the preview. Twelve red numbers point to its parts, explained in the list below."></a>
+  <figcaption>The editor, with the “Events” tab open. Each number is explained below.</figcaption>
+</figure>
+<ol class="partes">
+  <li><strong>Back</strong> to your timelines.</li>
+  <li><strong>Timeline title.</strong> Change it by typing over it.</li>
+  <li><strong>Undo and redo</strong> (also with Ctrl+Z and Ctrl+Shift+Z).</li>
+  <li><strong>Help:</strong> this page.</li>
+  <li><strong>Save or share:</strong> save to disk, copy the link, embed it, image and PDF (<a href="#guardar">section 7</a>).</li>
+  <li><strong>Tabs:</strong> “Events”, “Topics and eras”, “Style” and “Details” (explained below).</li>
+  <li><strong>Add event:</strong> creates a new one and opens its panel.</li>
+  <li><strong>Add with AI:</strong> asks an AI for more events for this same timeline.</li>
+  <li><strong>Search box:</strong> finds an event by its title or its text.</li>
+  <li><strong>An event in the list:</strong> its date, its title and, on the left, the colour of its topic. Click it to open its panel (below).</li>
+  <li><strong>Warning:</strong> the triangle marks events that are missing a date (they can’t be placed) or a source.</li>
+  <li><strong>Preview:</strong> the timeline as whoever opens it will see it. Click an event here and it opens in the editor too.</li>
+</ol>
+
+<h3>The event panel</h3>
+<div class="ficha">
+  <a class="ampliable" href="ficha-hecho.webp"><img src="ficha-hecho.webp" width="500" height="1935" alt="The panel for the event “El viaje del Beagle”, open in the editor, with eleven red numbers pointing to its fields, explained alongside."></a>
+  <ol class="partes">
+    <li><strong>Title:</strong> what you read on the card. Strongly recommended.</li>
+    <li><strong>Date:</strong> the year is the only required part. Next to it you choose “AD”, “BC” or “million years”. The month, day and time are optional and appear once you fill in the one before.</li>
+    <li><strong>Approximate date</strong> (it will show “c. …”) and <strong>Lasts a while</strong>, to turn it into a period.</li>
+    <li><strong>Until:</strong> the end date, only if it is a period.</li>
+    <li><strong>Topic:</strong> which row of the axis it goes in. You can create a new one from here.</li>
+    <li><strong>Importance:</strong> low, normal or high. When you zoom out, low-importance events are hidden first.</li>
+    <li><strong>Text:</strong> the explanation. The buttons add bold, italic or a link.</li>
+    <li><strong>Image:</strong> upload it, search Wikimedia Commons or use a web address, with “What it shows”, author, licence and source page (<a href="#imagenes">section 8</a>).</li>
+    <li><strong>Video:</strong> the address of a video, which opens separately.</li>
+    <li><strong>Sources:</strong> where the information comes from, with its title and address. You can add several.</li>
+    <li><strong>Duplicate</strong> the event or <strong>delete</strong> it (this can be undone).</li>
+  </ol>
+</div>
+
+<h3>The other tabs</h3>
+<dl>
+  <dt>Topics and eras</dt>
+  <dd>Create, rename, reorder and colour the topics, and create the eras with their start and end dates (or “To the present”). If you remove a topic, its events move to another one.</dd>
+  <dt>Style</dt>
+  <dd>Five built-in styles (Light, Blackboard, Parchment, Notebook and High contrast) and adjustments: colours, typeface, card corners and slide transition.</dd>
+  <dt>Details</dt>
+  <dd>Title, description, author, licence, content language and which part is shown when the timeline opens.</dd>
+</dl>
+</div>
+</details>
+
+<details class="apartado" id="ver">
+<summary><h2>6. How it looks: axis, slides and list</h2></summary>
+<div class="cuerpo">
+<ul>
+  <li><strong>Axis:</strong> the whole timeline, with zoom. Drag to move, use the wheel or pinch to zoom in, and click a card to read it.</li>
+  <li><strong>Slides:</strong> one event per screen, with the timeline at the bottom so you know where you are. Move on with the arrows, the keyboard or by swiping. It fills the whole screen; leave with Esc or the ✕.</li>
+  <li><strong>List:</strong> all the events one after another, by era. It is the most comfortable view for reading and for screen readers.</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="guardar">
+<summary><h2>7. Saving and sharing</h2></summary>
+<div class="cuerpo">
+<p>Everything is under the <strong>“Save or share”</strong> button:</p>
+<ul>
+  <li><strong>Save to disk (.zip):</strong> the whole timeline with its images. To view it, unzip the file and double-click <code>index.html</code>: it works offline. To keep editing it, open it in Cronografía with “Open file”. It is also your backup. Shortcut: Ctrl+S.</li>
+  <li><strong>Copy the link to view it:</strong> whoever opens it sees it in their browser, with no account. The whole timeline travels inside the link itself. It carries the images from Wikimedia Commons and those added by web address, but not the photos you upload from your device (those only go in the zip).</li>
+  <li><strong>Copy the embed code</strong> to put it in a blog, a virtual classroom (Moodle…) or a website.</li>
+  <li><strong>Save the axis as an image</strong> (PNG) and <strong>print or save as PDF</strong>.</li>
+</ul>
+<p>Anyone who receives a link can click “Edit a copy” to make their own version.</p>
+</div>
+</details>
+
+<details class="apartado" id="imagenes">
+<summary><h2>8. Images</h2></summary>
+<div class="cuerpo">
+<p>In each event’s panel you can add an image in three ways:</p>
+<ul>
+  <li><strong>Upload image</strong> from your device: it is shrunk automatically so the file stays small.</li>
+  <li><strong>Search Wikimedia Commons:</strong> free images, with their author and licence already filled in. Searching in English works best.</li>
+  <li><strong>Use a web address</strong> of an image on the internet: check that its licence allows you to use it and fill in the author and licence.</li>
+</ul>
+<p>When you save to disk, images added by web address are downloaded and go inside the zip, if the website they come from allows it. If it doesn’t, they keep their address: they can be seen as long as there is an internet connection and that website keeps them, and the message you get when saving tells you how many there are.</p>
+<p>Fill in “What it shows”: it is what people who can’t see the image will read.</p>
+</div>
+</details>
+
+<details class="apartado" id="privacidad">
+<summary><h2>9. Your data</h2></summary>
+<div class="cuerpo">
+<p>There are no accounts and no servers: what you do stays in your browser, and only leaves it when you save the zip or share the link. The app collects no data from anyone. It only connects to Wikimedia Commons when you search for images.</p>
+</div>
+</details>
+
+<details class="apartado" id="preguntas">
+<summary><h2>10. Frequently asked questions</h2></summary>
+<div class="cuerpo">
+<dl>
+  <dt>How do I enter a BC date?</dt>
+  <dd>Type the year and choose “BC” in the drop-down list next to it.</dd>
+  <dt>What about millions of years?</dt>
+  <dd>Choose “million years” and type the amount (for example, 65, or 3.2).</dd>
+  <dt>Can I add the time?</dt>
+  <dd>Yes: when you choose the day, the time appears, with its time zone (your device’s by default). With times, the zoom goes down to seconds.</dd>
+  <dt>What happens if I clear my browser data?</dt>
+  <dd>The timelines saved in it are deleted. Save to disk (Ctrl+S) anything you want to keep.</dd>
+  <dt>Does it work offline?</dt>
+  <dd>Yes, once the page is open. Without a connection you can’t search for images on Commons or create with AI.</dd>
+  <dt>How many topics or eras can I have?</dt>
+  <dd>As many as you like, although with more than four or five topics the axis gets crowded. With a single topic, all the events go together.</dd>
+  <dt>What language is it in?</dt>
+  <dd>The app, in your device’s language (you can change it on the home page). What people see when they open your timeline, in the language you choose under “Details”.</dd>
+</dl>
+</div>
+</details>
+</main>
+<footer class="pie">
+  <p><a href="../../">Cronografía</a> · © 2026 <a href="https://bilateria.org">Juan José de Haro</a> · Content: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</footer>
+<script>
+// Apartados plegables: el que señala la dirección (#imagenes…) se abre solo; al
+// imprimir, se abren todos.
+(function () {
+  var apartados = [].slice.call(document.querySelectorAll('details.apartado'));
+  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boton = document.getElementById('desplegar');
+  function abrirDeLaDireccion() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { cerrarLosDemas(d); d.open = true; d.scrollIntoView(); }
+  }
+  function rotular() {
+    boton.textContent = apartados.every(function (d) { return d.open; }) ? 'Collapse all' : 'Expand all';
+  }
+  boton.addEventListener('click', function () {
+    var abrir = !apartados.every(function (d) { return d.open; });
+    apartados.forEach(function (d) { d.open = abrir; });
+    rotular();
+  });
+  apartados.forEach(function (d) { d.addEventListener('toggle', rotular); });
+
+  // Se abre un apartado cada vez: al abrir uno se cierra el que estaba abierto y
+  // la página se coloca en su título. «Desplegar todo» sigue abriéndolos todos.
+  function cerrarLosDemas(d) {
+    apartados.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  }
+  function colocar(d) {
+    d.querySelector('summary').scrollIntoView({ block: 'start', behavior: reducido ? 'auto' : 'smooth' });
+  }
+
+  // Abrir y cerrar con una transición suave (altura y transparencia), salvo con
+  // «reducir movimiento» en el sistema.
+  apartados.forEach(function (d) {
+    var resumen = d.querySelector('summary'), cuerpo = d.querySelector('.cuerpo');
+    resumen.addEventListener('click', function (ev) {
+      var abrir = !d.open;
+      if (abrir) cerrarLosDemas(d);
+      if (reducido || !cuerpo.animate) {
+        if (abrir) setTimeout(function () { colocar(d); }, 0);
+        return;
+      }
+      ev.preventDefault();
+      if (d.dataset.animando) return;
+      d.dataset.animando = '1';
+      if (abrir) { d.open = true; colocar(d); }
+      var alto = cuerpo.scrollHeight;
+      var animacion = cuerpo.animate(
+        abrir ? [{ height: '0px', opacity: 0 }, { height: alto + 'px', opacity: 1 }]
+              : [{ height: alto + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: Math.min(450, 220 + alto / 12), easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+      cuerpo.style.overflow = 'hidden';
+      animacion.onfinish = function () {
+        cuerpo.style.overflow = '';
+        if (!abrir) d.open = false;
+        delete d.dataset.animando;
+        // Al acabar de crecer, el título vuelve arriba (antes la página aún no daba para ello).
+        // (directo: Firefox ignora un segundo desplazamiento suave mientras dura el primero)
+        if (abrir) d.querySelector('summary').scrollIntoView({ block: 'start' });
+      };
+    });
+  });
+
+  // Ver una imagen en grande: encima de la página; se cierra con un clic, Escape o la ✕.
+  var visor = document.createElement('dialog');
+  visor.className = 'ampliada';
+  visor.innerHTML = '<button type="button" class="cerrar" aria-label="Close">✕</button><img alt="">';
+  document.body.appendChild(visor);
+  var grande = visor.querySelector('img');
+  visor.addEventListener('click', function () { visor.close(); });
+  [].forEach.call(document.querySelectorAll('a.ampliable'), function (a) {
+    var pequena = a.querySelector('img');
+    a.title = 'View larger';
+    a.addEventListener('click', function (ev) {
+      if (!visor.showModal) return; // sin <dialog>: se abre la imagen sola
+      ev.preventDefault();
+      grande.src = a.href;
+      grande.alt = pequena.alt;
+      visor.showModal();
+    });
+  });
+
+  document.getElementById('imprimir').addEventListener('click', function () {
+    apartados.forEach(function (d) { d.open = true; });
+    rotular();
+    window.print();
+  });
+  window.addEventListener('hashchange', abrirDeLaDireccion);
+  window.addEventListener('beforeprint', function () { apartados.forEach(function (d) { d.open = true; }); });
+  abrirDeLaDireccion();
+  rotular();
+})();
+</script>
+</body>
+</html>

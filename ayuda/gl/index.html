@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axuda · Cronografía</title>
+<meta name="description" content="Como se fai unha liña do tempo con Cronografía: feitos, temas, eras, períodos, que é obrigatorio e que é opcional, gardar e compartir.">
+<link rel="icon" href="../../iconos/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../ayuda.css">
+</head>
+<body>
+<header class="cabecera">
+  <a class="volver" href="../../">← Cronografía</a>
+</header>
+<main>
+<h1>Axuda: como se fai unha liña do tempo</h1>
+<p class="entrada">Cronografía serve para contar algo no tempo: a historia dunha idea, a vida dunha persoa, un experimento, as etapas da Terra… Non fai falta saber nada de liñas do tempo para comezar. Aquí tes o que significa cada cousa e que hai que encher de verdade.</p>
+
+<div class="herramientas">
+  <p>Preme nun apartado para abrilo.</p>
+  <span class="botones">
+    <button type="button" id="desplegar">Despregar todo</button>
+    <button type="button" id="imprimir">Imprimir</button>
+  </span>
+</div>
+
+<details class="apartado" id="que-es">
+<summary><h2>1. Que é unha liña do tempo</h2></summary>
+<div class="cuerpo">
+<p>É un conxunto de <strong>feitos</strong> colocados na súa data sobre unha liña, para ver dunha ollada que pasou antes, que despois e que coincidiu. En Cronografía, ademais:</p>
+<ul>
+  <li>os feitos pódense agrupar por <strong>temas</strong>, cada un na súa fila e coa súa cor;</li>
+  <li>o fondo pódese dividir en <strong>eras</strong>, grandes etapas con nome que axudan a situarse;</li>
+  <li>un feito pode durar un tempo (un <strong>período</strong>, como unha viaxe ou unha guerra) ou ser un momento;</li>
+  <li>pódese achegar e afastar coma nun mapa, desde millóns de anos ata segundos.</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="partes">
+<summary><h2>2. As partes, nunha imaxe</h2></summary>
+<div class="cuerpo">
+<figure>
+  <a class="ampliable" href="partes-del-eje.webp"><img src="partes-del-eje.webp" width="1280" height="760" alt="O eixo da liña do tempo de exemplo, «Las ideas evolutivas», con dez números vermellos que sinalan as súas partes, explicadas na lista de embaixo."></a>
+  <figcaption>A liña de exemplo, «Las ideas evolutivas», na vista «Eixo». Cada número explícase embaixo.</figcaption>
+</figure>
+<ol class="partes">
+  <li><strong>Vistas.</strong> A mesma liña pódese ver como eixo (o da imaxe), como presentación (un feito por pantalla) ou como lista.</li>
+  <li><strong>Escala.</strong> Os anos, ou os meses, días e horas se te achegas moito.</li>
+  <li><strong>Era.</strong> Unha etapa con nome que tingue o fondo («Antes de Darwin», «Darwinismo y eclipse»…). Serve para situarse; non é un feito.</li>
+  <li><strong>Tema.</strong> Cada fila do eixo, coa súa cor. Os feitos dun mesmo asunto van no mesmo tema («Ideas y teorías», «Observaciones y pruebas»…).</li>
+  <li><strong>Feito.</strong> Cada tarxeta: algo que pasou, coa súa data e o seu título. Ao premela ábrese a súa ficha, co texto, a imaxe e as fontes.</li>
+  <li><strong>Período.</strong> A barra baixo unha tarxeta indica que o feito dura un tempo (aquí, a <em>Historia natural</em> de Buffon, de 1749 a 1788).</li>
+  <li><strong>Feitos agochados.</strong> Os puntos de cor son feitos que non caben con este zoom. Agóchanse primeiro os de importancia baixa; ao premer un punto, a vista achégase e aparecen.</li>
+  <li><strong>Minimapa.</strong> Toda a liña en pequeno, cun rectángulo que marca o que estás a ver. Arrástrase para moverse e estírase polos lados para achegar ou afastar.</li>
+  <li><strong>Zoom.</strong> Achegar, afastar e ver toda a liña. Tamén se achega coa roda do rato ou beliscando a pantalla, e móvese arrastrando.</li>
+  <li><strong>Gardar ou compartir.</strong> Gardar no disco, copiar a ligazón, incrustala, gardar unha imaxe ou imprimila (no editor, este botón está arriba á dereita).</li>
+</ol>
+</div>
+</details>
+
+<details class="apartado" id="obligatorio">
+<summary><h2>3. Que é obrigatorio e que é opcional</h2></summary>
+<div class="cuerpo">
+<p>Case todo é opcional. O único imprescindible é que cada feito teña <strong>un ano</strong>: sen data, non se pode colocar na liña (aparece marcado cun aviso na lista do editor).</p>
+<table>
+  <thead><tr><th>Dato</th><th>Fai falta?</th><th>Para que serve</th></tr></thead>
+  <tbody>
+    <tr><td>Ano do feito</td><td class="si">Obrigatorio</td><td>Colocalo na liña. Pode ser antes de Cristo ou en millóns de anos.</td></tr>
+    <tr><td>Título do feito</td><td class="casi">Moi recomendable</td><td>É o que se le na tarxeta. Sen el, sae «Sen título».</td></tr>
+    <tr><td>Mes, día e hora</td><td class="no">Opcional</td><td>Máis precisión. Cada un aparece ao pór o anterior: o día ao escoller o mes, a hora ao escoller o día. Pon só o que saibas.</td></tr>
+    <tr><td>Data aproximada</td><td class="no">Opcional</td><td>Se non tes clara a data: amosarase «cara a 1500».</td></tr>
+    <tr><td>Data de fin</td><td class="no">Opcional</td><td>Converte o feito nun período (marca «Dura un tempo»).</td></tr>
+    <tr><td>Tema</td><td class="no">Opcional</td><td>Agrupar feitos. Cun só, todos van xuntos.</td></tr>
+    <tr><td>Importancia</td><td class="no">Opcional (por defecto, normal)</td><td>Decidir que se agocha antes ao afastar o zoom.</td></tr>
+    <tr><td>Texto</td><td class="no">Opcional</td><td>Explicar o feito na ficha e na presentación.</td></tr>
+    <tr><td>Imaxe</td><td class="no">Opcional</td><td>Ilustrar a tarxeta, a ficha e a diapositiva.</td></tr>
+    <tr><td>Vídeo</td><td class="no">Opcional</td><td>Unha ligazón a un vídeo, que se abre á parte.</td></tr>
+    <tr><td>Fontes</td><td class="casi">Recomendable</td><td>Dicir de onde sae a información. Os feitos sen fonte levan un aviso no editor.</td></tr>
+    <tr><td>Eras</td><td class="no">Opcional</td><td>Etapas de fondo para situarse.</td></tr>
+    <tr><td>Estilo</td><td class="no">Opcional</td><td>Cores, tipografía e transición da presentación.</td></tr>
+    <tr><td>Título, descrición, autoría e licenza da liña</td><td class="casi">Recomendable</td><td>Aparecen na portada da presentación e nos créditos.</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
+
+<details class="apartado" id="empezar">
+<summary><h2>4. Como comezar</h2></summary>
+<div class="cuerpo">
+<p>Na páxina principal hai catro camiños:</p>
+<ul>
+  <li><strong>Nova liña do tempo:</strong> comezas desde cero e engades ti os feitos.</li>
+  <li><strong>Facer con IA:</strong> escribes o tema (e o que queiras pedir: o curso, cantos feitos…), copias o texto que che dá a aplicación, pégalo na IA que prefiras (ChatGPT, Gemini, Claude…) e pegas a súa resposta onde di «Pega aquí a resposta da IA». As imaxes búscanse soas. Revisa sempre o que fai a IA: pode equivocarse en datas ou datos.</li>
+  <li><strong>Editar unha copia do exemplo:</strong> para ver como está feita unha liña completa e aprender cambiándoa.</li>
+  <li><strong>Abrir ficheiro:</strong> para seguir cunha liña que gardaches no disco (un .zip).</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="editar">
+<summary><h2>5. O editor, lapela a lapela</h2></summary>
+<div class="cuerpo">
+<p>Á esquerda edítase; á dereita vese o resultado ao momento. No móbil, pásase dunha cousa a outra cos botóns «Editar» e «Ver». Todo se garda só no teu navegador mentres traballas.</p>
+<figure>
+  <a class="ampliable" href="editor.webp"><img src="editor.webp" width="1280" height="800" alt="O editor coa liña de exemplo: á esquerda, as lapelas e a lista de feitos; á dereita, a vista previa. Doce números vermellos sinalan as súas partes, explicadas na lista de embaixo."></a>
+  <figcaption>O editor, coa lapela «Feitos» aberta. Cada número explícase embaixo.</figcaption>
+</figure>
+<ol class="partes">
+  <li><strong>Volver</strong> ás túas liñas do tempo.</li>
+  <li><strong>Título da liña.</strong> Cámbiase escribindo enriba.</li>
+  <li><strong>Desfacer e refacer</strong> (tamén con Ctrl+Z e Ctrl+Maiús+Z).</li>
+  <li><strong>Axuda:</strong> esta páxina.</li>
+  <li><strong>Gardar ou compartir:</strong> gardar no disco, copiar a ligazón, incrustala, imaxe e PDF (<a href="#guardar">apartado 7</a>).</li>
+  <li><strong>Lapelas:</strong> «Feitos», «Temas e eras», «Estilo» e «Datos» (explicadas embaixo).</li>
+  <li><strong>Engadir feito:</strong> crea un novo e abre a súa ficha.</li>
+  <li><strong>Engadir con IA:</strong> pídelle máis feitos a unha IA para esta mesma liña.</li>
+  <li><strong>Buscador:</strong> atopa un feito polo seu título ou polo seu texto.</li>
+  <li><strong>Un feito da lista:</strong> a súa data, o seu título e, á esquerda, a cor do seu tema. Ao premelo ábrese a súa ficha (embaixo).</li>
+  <li><strong>Aviso:</strong> o triángulo marca os feitos aos que lles falta a data (non se poden colocar) ou a fonte.</li>
+  <li><strong>Vista previa:</strong> a liña tal como a verá quen a abra. Ao premer un feito aquí, ábrese tamén no editor.</li>
+</ol>
+
+<h3>A ficha dun feito</h3>
+<div class="ficha">
+  <a class="ampliable" href="ficha-hecho.webp"><img src="ficha-hecho.webp" width="500" height="1935" alt="A ficha do feito «El viaje del Beagle», aberta no editor, con once números vermellos que sinalan os seus campos, explicados ao lado."></a>
+  <ol class="partes">
+    <li><strong>Título:</strong> o que se le na tarxeta. Moi recomendable.</li>
+    <li><strong>Data:</strong> o ano é o único obrigatorio. Ao lado escóllese «d. C.», «a. C.» ou «millóns de anos». O mes, o día e a hora son opcionais e aparecen ao pór o anterior.</li>
+    <li><strong>Data aproximada</strong> (amosarase «cara a…») e <strong>Dura un tempo</strong>, para convertelo nun período.</li>
+    <li><strong>Ata:</strong> a data de fin, só se é un período.</li>
+    <li><strong>Tema:</strong> en que fila do eixo vai. Desde aquí pódese crear un novo.</li>
+    <li><strong>Importancia:</strong> baixa, normal ou alta. Ao afastar o eixo, agóchanse antes os de importancia baixa.</li>
+    <li><strong>Texto:</strong> a explicación. Os botóns poñen negra, cursiva ou unha ligazón.</li>
+    <li><strong>Imaxe:</strong> subila, buscala en Wikimedia Commons ou usar un enderezo, con «Que mostra», autoría, licenza e páxina de orixe (<a href="#imagenes">apartado 8</a>).</li>
+    <li><strong>Vídeo:</strong> o enderezo dun vídeo, que se abre á parte.</li>
+    <li><strong>Fontes:</strong> de onde sae a información, co seu título e o seu enderezo. Pódense engadir varias.</li>
+    <li><strong>Duplicar</strong> o feito ou <strong>eliminalo</strong> (pódese desfacer).</li>
+  </ol>
+</div>
+
+<h3>As outras lapelas</h3>
+<dl>
+  <dt>Temas e eras</dt>
+  <dd>Crear, renomear, ordenar e colorear os temas, e crear as eras coa súa data de inicio e de fin (ou «Ata hoxe»). Se quitas un tema, os seus feitos pasan a outro.</dd>
+  <dt>Estilo</dt>
+  <dd>Cinco estilos predefinidos (Claro, Lousa, Pergamiño, Caderno e Alto contraste) e retoques: cores, tipografía, esquinas das tarxetas e transición das diapositivas.</dd>
+  <dt>Datos</dt>
+  <dd>Título, descrición, autoría, licenza, idioma do contido e que zona se ve ao abrir a liña.</dd>
+</dl>
+</div>
+</details>
+
+<details class="apartado" id="ver">
+<summary><h2>6. Como se ve: eixo, presentación e lista</h2></summary>
+<div class="cuerpo">
+<ul>
+  <li><strong>Eixo:</strong> a liña completa, con zoom. Arrastra para moverte, usa a roda ou belisca para achegar, e preme unha tarxeta para lela.</li>
+  <li><strong>Presentación:</strong> un feito por pantalla, coa liña embaixo para saber onde estás. Pásase coas frechas, co teclado ou esvarando o dedo. Ocupa toda a pantalla; sáese con Esc ou coa ✕.</li>
+  <li><strong>Lista:</strong> todos os feitos un tras outro, por eras. É a vista máis cómoda para ler e para os lectores de pantalla.</li>
+</ul>
+</div>
+</details>
+
+<details class="apartado" id="guardar">
+<summary><h2>7. Gardar e compartir</h2></summary>
+<div class="cuerpo">
+<p>Todo está no botón <strong>«Gardar ou compartir»</strong>:</p>
+<ul>
+  <li><strong>Gardar no disco (.zip):</strong> a liña enteira coas súas imaxes. Para vela, descomprime o zip e abre <code>index.html</code> con dobre clic: funciona sen internet. Para seguir editándoa, ábrea en Cronografía con «Abrir ficheiro». Tamén é a túa copia de seguranza. Atallo: Ctrl+S.</li>
+  <li><strong>Copiar a ligazón para vela:</strong> quen a abra véa no seu navegador, sen conta. Toda a liña vai dentro da propia ligazón. Leva as imaxes de Wikimedia Commons e as postas co seu enderezo, pero non as fotos que subes desde o teu equipo (esas, só no zip).</li>
+  <li><strong>Copiar o código para incrustala</strong> nun blog, nunha aula virtual (Moodle…) ou nunha web.</li>
+  <li><strong>Gardar o eixo como imaxe</strong> (PNG) e <strong>imprimir ou gardar en PDF</strong>.</li>
+</ul>
+<p>Quen recibe unha ligazón pode premer «Editar unha copia» para facer a súa propia versión.</p>
+</div>
+</details>
+
+<details class="apartado" id="imagenes">
+<summary><h2>8. Imaxes</h2></summary>
+<div class="cuerpo">
+<p>Na ficha de cada feito podes pór unha imaxe de tres xeitos:</p>
+<ul>
+  <li><strong>Subir imaxe</strong> desde o teu equipo: redúcese soa para que pese pouco.</li>
+  <li><strong>Buscar en Wikimedia Commons:</strong> imaxes libres, coa súa autoría e a súa licenza xa postas. Funciona mellor se buscas en inglés.</li>
+  <li><strong>Usar un enderezo</strong> dunha imaxe de internet: comproba que a súa licenza permite usala e enche a autoría e a licenza.</li>
+</ul>
+<p>Ao gardar no disco, as imaxes postas co seu enderezo descárganse e van dentro do zip, se a web de onde veñen o permite. Se non o permite, quedan co seu enderezo: vense mentres haxa internet e esa web as manteña, e o aviso de gardar indícache cantas son.</p>
+<p>Enche «Que mostra», que é o que len as persoas que non ven a imaxe.</p>
+</div>
+</details>
+
+<details class="apartado" id="privacidad">
+<summary><h2>9. Os teus datos</h2></summary>
+<div class="cuerpo">
+<p>Non hai contas nin servidores: o que fas queda no teu navegador, e só sae de aí cando ti gardas o zip ou compartes a ligazón. A aplicación non recolle datos de ninguén. Só se conecta con Wikimedia Commons cando buscas imaxes.</p>
+</div>
+</details>
+
+<details class="apartado" id="preguntas">
+<summary><h2>10. Preguntas frecuentes</h2></summary>
+<div class="cuerpo">
+<dl>
+  <dt>Como poño unha data antes de Cristo?</dt>
+  <dd>Escribe o ano e escolle «a. C.» no despregable do lado.</dd>
+  <dt>E millóns de anos?</dt>
+  <dd>Escolle «millóns de anos» e escribe a cantidade (por exemplo, 65, ou 3,2).</dd>
+  <dt>Podo pór a hora?</dt>
+  <dd>Si: ao escoller o día aparece a hora, co seu fuso horario (por defecto, o do teu equipo). Con horas, o zoom chega ata os segundos.</dd>
+  <dt>Que pasa se borro os datos do navegador?</dt>
+  <dd>Bórranse as liñas gardadas nel. Garda no disco (Ctrl+S) o que queiras conservar.</dd>
+  <dt>Funciona sen internet?</dt>
+  <dd>Si, unha vez aberta a páxina. Sen conexión non se poden buscar imaxes en Commons nin crear con IA.</dd>
+  <dt>Cantos temas ou eras podo pór?</dt>
+  <dd>Os que queiras, aínda que con máis de catro ou cinco temas o eixo énchese demasiado. Cun só tema, todos os feitos van xuntos.</dd>
+  <dt>En que idioma sae?</dt>
+  <dd>A aplicación, no do teu equipo (cámbiase na páxina principal). O que ve quen abre a túa liña, no idioma que escollas en «Datos».</dd>
+</dl>
+</div>
+</details>
+</main>
+<footer class="pie">
+  <p><a href="../../">Cronografía</a> · © 2026 <a href="https://bilateria.org">Juan José de Haro</a> · Contidos: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+</footer>
+<script>
+// Apartados plegables: el que señala la dirección (#imagenes…) se abre solo; al
+// imprimir, se abren todos.
+(function () {
+  var apartados = [].slice.call(document.querySelectorAll('details.apartado'));
+  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var boton = document.getElementById('desplegar');
+  function abrirDeLaDireccion() {
+    var d = location.hash && document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === 'DETAILS') { cerrarLosDemas(d); d.open = true; d.scrollIntoView(); }
+  }
+  function rotular() {
+    boton.textContent = apartados.every(function (d) { return d.open; }) ? 'Pregar todo' : 'Despregar todo';
+  }
+  boton.addEventListener('click', function () {
+    var abrir = !apartados.every(function (d) { return d.open; });
+    apartados.forEach(function (d) { d.open = abrir; });
+    rotular();
+  });
+  apartados.forEach(function (d) { d.addEventListener('toggle', rotular); });
+
+  // Se abre un apartado cada vez: al abrir uno se cierra el que estaba abierto y
+  // la página se coloca en su título. «Desplegar todo» sigue abriéndolos todos.
+  function cerrarLosDemas(d) {
+    apartados.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  }
+  function colocar(d) {
+    d.querySelector('summary').scrollIntoView({ block: 'start', behavior: reducido ? 'auto' : 'smooth' });
+  }
+
+  // Abrir y cerrar con una transición suave (altura y transparencia), salvo con
+  // «reducir movimiento» en el sistema.
+  apartados.forEach(function (d) {
+    var resumen = d.querySelector('summary'), cuerpo = d.querySelector('.cuerpo');
+    resumen.addEventListener('click', function (ev) {
+      var abrir = !d.open;
+      if (abrir) cerrarLosDemas(d);
+      if (reducido || !cuerpo.animate) {
+        if (abrir) setTimeout(function () { colocar(d); }, 0);
+        return;
+      }
+      ev.preventDefault();
+      if (d.dataset.animando) return;
+      d.dataset.animando = '1';
+      if (abrir) { d.open = true; colocar(d); }
+      var alto = cuerpo.scrollHeight;
+      var animacion = cuerpo.animate(
+        abrir ? [{ height: '0px', opacity: 0 }, { height: alto + 'px', opacity: 1 }]
+              : [{ height: alto + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: Math.min(450, 220 + alto / 12), easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+      cuerpo.style.overflow = 'hidden';
+      animacion.onfinish = function () {
+        cuerpo.style.overflow = '';
+        if (!abrir) d.open = false;
+        delete d.dataset.animando;
+        // Al acabar de crecer, el título vuelve arriba (antes la página aún no daba para ello).
+        // (directo: Firefox ignora un segundo desplazamiento suave mientras dura el primero)
+        if (abrir) d.querySelector('summary').scrollIntoView({ block: 'start' });
+      };
+    });
+  });
+
+  // Ver una imagen en grande: encima de la página; se cierra con un clic, Escape o la ✕.
+  var visor = document.createElement('dialog');
+  visor.className = 'ampliada';
+  visor.innerHTML = '<button type="button" class="cerrar" aria-label="Pechar">✕</button><img alt="">';
+  document.body.appendChild(visor);
+  var grande = visor.querySelector('img');
+  visor.addEventListener('click', function () { visor.close(); });
+  [].forEach.call(document.querySelectorAll('a.ampliable'), function (a) {
+    var pequena = a.querySelector('img');
+    a.title = 'Ver en grande';
+    a.addEventListener('click', function (ev) {
+      if (!visor.showModal) return; // sin <dialog>: se abre la imagen sola
+      ev.preventDefault();
+      grande.src = a.href;
+      grande.alt = pequena.alt;
+      visor.showModal();
+    });
+  });
+
+  document.getElementById('imprimir').addEventListener('click', function () {
+    apartados.forEach(function (d) { d.open = true; });
+    rotular();
+    window.print();
+  });
+  window.addEventListener('hashchange', abrirDeLaDireccion);
+  window.addEventListener('beforeprint', function () { apartados.forEach(function (d) { d.open = true; }); });
+  abrirDeLaDireccion();
+  rotular();
+})();
+</script>
+</body>
+</html>

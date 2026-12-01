@@ -2,6 +2,11 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.4.0] - 2026-12-01
+
+- La ayuda, en catalán, gallego, euskera e inglés, con las capturas de la
+  interfaz en cada idioma. El botón «Ayuda» lleva a la del idioma de la aplicación.
+
 ## [1.3.2] - 2026-12-01
 
 - Ayuda: los apartados se abren y se cierran con una transición suave y de uno en

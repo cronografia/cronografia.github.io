@@ -244,7 +244,7 @@ export default {
   transiciones: { deslizar: 'Slide', fundido: 'Fade', acercar: 'Zoom', ninguna: 'None' },
   comoVerla: 'To view it, unzip the file and open index.html. To keep editing it, open it with “Open file”.',
   ayuda: 'Help',
-  rutaAyuda: 'ayuda/',
+  rutaAyuda: 'ayuda/en/',
   imagenesFuera: (n) => (n === 1 ? '1 image from another website cannot be downloaded: it goes by its address and is only seen online.' : n + ' images from other websites cannot be downloaded: they go by their address and are only seen online.'),
   versionN: (v) => 'version ' + v,
   rutaIA: 'ia/en/',

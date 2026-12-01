@@ -244,7 +244,7 @@ export default {
   transiciones: { deslizar: 'Lliscar', fundido: 'Fos', acercar: 'Apropar', ninguna: 'Cap' },
   comoVerla: 'Per veure-la, descomprimeix el zip i obre index.html. Per continuar editant-la, obre\u2019l amb «Obrir fitxer».',
   ayuda: 'Ajuda',
-  rutaAyuda: 'ayuda/',
+  rutaAyuda: 'ayuda/ca/',
   imagenesFuera: (n) => (n === 1 ? '1 imatge d\u2019un altre web no es deixa baixar: va amb la seva adreça i només es veu amb internet.' : n + ' imatges d\u2019altres webs no es deixen baixar: van amb la seva adreça i només es veuen amb internet.'),
   versionN: (v) => 'versió ' + v,
   rutaIA: 'ia/ca/',

@@ -244,7 +244,7 @@ export default {
   transiciones: { deslizar: 'Esvarar', fundido: 'Fundido', acercar: 'Achegar', ninguna: 'Ningunha' },
   comoVerla: 'Para vela, descomprime o zip e abre index.html. Para seguir editándoa, ábreo con «Abrir ficheiro».',
   ayuda: 'Axuda',
-  rutaAyuda: 'ayuda/',
+  rutaAyuda: 'ayuda/gl/',
   imagenesFuera: (n) => (n === 1 ? '1 imaxe doutra web non se deixa descargar: vai co seu enderezo e só se ve con internet.' : n + ' imaxes doutras webs non se deixan descargar: van co seu enderezo e só se ven con internet.'),
   versionN: (v) => 'versión ' + v,
   rutaIA: 'ia/gl/',
