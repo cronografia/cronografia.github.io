@@ -14,6 +14,9 @@
 | [10](0010-las-imagenes-se-buscan-en-wikimedia-commons-desde-el-navegador.md) | Las imágenes se buscan en Wikimedia Commons desde el navegador | aceptado |
 | [11](0011-compartir-enlace-con-la-linea-dentro-paquete-e-incrustar.md) | Compartir: enlace con la línea dentro, paquete e incrustar | aceptado |
 | [12](0012-imprimir-una-hoja-preparada-y-la-imagen-dibujada-desde-el-eje.md) | Imprimir una hoja preparada, y la imagen dibujada desde el eje | aceptado |
+| [13](0013-la-aplicacion-habla-el-idioma-de-quien-la-usa.md) | La aplicación habla el idioma de quien la usa | aceptado |
+| [14](0014-la-aplicacion-funciona-sin-conexion-con-un-service-worker.md) | La aplicación funciona sin conexión, con un service worker | aceptado |
+| [15](0015-pruebas-automaticas-en-github-con-tres-navegadores.md) | Pruebas automáticas en GitHub con tres navegadores | aceptado |
 
 Para añadir una: `nuevo-adr "Título de la decisión"` desde la raíz del
 repositorio, que copia [la plantilla](0000-plantilla.md) con el número siguiente,

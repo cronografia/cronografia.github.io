@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronografía · Instruccions per a la IA</title>
+<meta name="description" content="Instruccions perquè una IA prepari una línia de temps en el format de Cronografía.">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: #1d1d1f; background: #f6f6f3; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  pre { background: #fff; border: 1px solid #deded8; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid #deded8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .nota { color: #5b5f66; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #131417; color: #ececea; }
+    pre { background: #1d1f23; border-color: #2e3036; }
+    td, th { border-color: #2e3036; }
+    .nota { color: #a4a8b0; }
+    a { color: #7fa6ff; }
+  }
+</style>
+</head>
+<body>
+<main id="instrucciones">
+<h1>Instruccions per a la IA: una línia de temps per a Cronografía</h1>
+<p class="nota">Aquesta pàgina la llegeix una intel·ligència artificial quan algú li demana una línia de temps per a
+<a href="https://cronografia.github.io/">Cronografía</a>, una aplicació lliure per fer línies de temps.
+Si ets una persona: copia la frase que et dona l’aplicació amb el botó «Fer amb IA», enganxa-la a la teva IA i acaba la frase amb el tema.</p>
+
+<h2>1. Què et demana la persona</h2>
+<p>Només et diu el tema. Tota la resta ho decideixes tu, sense preguntar-li res:</p>
+<ul>
+  <li><strong>Quants fets:</strong> els que el tema necessiti per entendre’s bé, normalment entre 15 i 40.</li>
+  <li><strong>Temes:</strong> d’1 a 5 fils que recorren la línia (per exemple, «Idees», «Descobriments», «Tècniques»). Cada tema serà una fila de l’eix amb el seu color. Si l’assumpte no es divideix de manera natural, fes-ne servir només un.</li>
+  <li><strong>Eres:</strong> períodes de fons amb nom que ajuden a situar-se (per exemple, «Edat mitjana»). Són voluntàries: posa-les només si aclareixen alguna cosa.</li>
+  <li><strong>Importància</strong> de cada fet, d’1 a 3: en allunyar el zoom s’amaguen abans els d’importància 1. Reserva el 3 per a les fites imprescindibles.</li>
+  <li><strong>Llengua:</strong> la mateixa en què t’escriu la persona.</li>
+</ul>
+
+<h2>2. Rigor</h2>
+<ul>
+  <li>Cada data ha de ser correcta. Si només coneixes l’any, posa només l’any; si la data és dubtosa o aproximada, marca <code>APROXIMADA: sí</code>.</li>
+  <li>Distingeix la data de publicació de la de descobriment o presentació, i digues-ho al text si importa.</li>
+  <li>Cada fet porta almenys una <code>FUENTE</code> fiable amb una adreça que existeixi de veritat (la Viquipèdia en la llengua de la persona, una institució, un article). No t’inventis adreces: si no estàs segur d’alguna, enllaça l’article general de la Viquipèdia.</li>
+  <li>Textos breus (de 2 a 4 frases), clars i exactes, sense simplificar fins a l’error. Atribueix cada idea a qui correspon i recull els matisos historiogràfics coneguts.</li>
+</ul>
+
+<h2>3. Imatges</h2>
+<p>No escriguis adreces d’imatges. A <code>IMAGEN</code> posa què cal cercar a Wikimedia Commons, en anglès i amb poques paraules (per exemple, <code>Charles Darwin portrait</code> o <code>HMS Beagle</code>). L’aplicació la cerca, la baixa amb la seva llicència i la seva autoria, i la persona la pot canviar. Posa imatge només quan aporti alguna cosa.</p>
+
+<h2>4. Què cal lliurar</h2>
+<p>Respon amb <strong>un únic bloc de codi</strong> que contingui la línia de temps en el format de més avall, sense res més dins del bloc. Després del bloc, digues a la persona en una frase: «Copia el bloc, torna a Cronografía, enganxa’l on diu “Enganxa aquí la resposta de la IA” i prem “Crear la línia de temps”».</p>
+<p><strong>Si pots executar codi</strong>, crea a més l’enllaç que l’obre directament (secció 7) i posa’l abans del bloc: «Obre-la aquí: …». Amb l’enllaç es veu a l’instant; amb «Editar una còpia» la persona la passa a Cronografía, que llavors cerca les imatges.</p>
+
+<h2>5. Format</h2>
+<p>Primer, les dades de la línia; després, un bloc per fet, que comença amb <code>HECHO:</code>. Cada dada va a la seva línia, amb la seva clau en majúscules seguida de dos punts. El text pot ocupar diverses línies.</p>
+<p>Les claus s’escriuen sempre així, en castellà i en majúscules (<code>TÍTULO</code>, <code>HECHO</code>, <code>FECHA</code>…), encara que el contingut vagi en una altra llengua: són el format que llegeix el programa. El valor de <code>APROXIMADA</code> també és sempre <code>sí</code>.</p>
+<pre tabindex="0"><code>TÍTULO: Les idees evolutives
+DESCRIPCIÓN: D’Aristòtil a la genòmica: com s’ha arribat a entendre que les espècies canvien.
+IDIOMA: ca
+TEMA: Idees i teories
+TEMA: Observacions i proves
+ERA: Abans de Darwin | -400 | 1859-11-24
+ERA: Darwinisme | 1859-11-24 | 1918
+
+HECHO: Lamarck publica la Filosofia zoològica
+FECHA: 1809
+TEMA: Idees i teories
+IMPORTANCIA: 3
+TEXTO: Jean-Baptiste Lamarck presenta la primera teoria completa de l’evolució:
+les espècies es transformen al llarg del temps.
+IMAGEN: Jean-Baptiste de Lamarck portrait
+FUENTE: Lamarckisme (Viquipèdia) | https://ca.wikipedia.org/wiki/Lamarckisme
+
+HECHO: El viatge del Beagle
+FECHA: 1831-12-27
+FIN: 1836-10-02
+TEMA: Observacions i proves
+IMPORTANCIA: 3
+TEXTO: Charles Darwin fa la volta al món com a naturalista a bord de l’HMS Beagle.
+IMAGEN: HMS Beagle Conrad Martens
+FUENTE: HMS Beagle (Viquipèdia) | https://ca.wikipedia.org/wiki/HMS_Beagle
+
+HECHO: Aristòtil ordena els éssers vius
+FECHA: -350
+APROXIMADA: sí
+TEMA: Idees i teories
+IMPORTANCIA: 2
+TEXTO: Aristòtil classifica els éssers vius i els ordena per graus de perfecció.
+FUENTE: Escala de la natura (Viquipèdia) | https://ca.wikipedia.org/wiki/Escala_de_la_natura</code></pre>
+
+<table>
+  <tr><th>Clau</th><th>Què és</th></tr>
+  <tr><td><code>TÍTULO</code>, <code>DESCRIPCIÓN</code>, <code>IDIOMA</code></td><td>De tota la línia. Llengua: <code>es</code>, <code>ca</code>, <code>gl</code>, <code>eu</code> o <code>en</code>.</td></tr>
+  <tr><td><code>TEMA</code> (abans del primer fet)</td><td>Un tema de la línia. Pot portar color: <code>TEMA: Idees | #3b82f6</code>.</td></tr>
+  <tr><td><code>ERA</code></td><td><code>nom | inici | final</code>. Sense final, arriba fins avui.</td></tr>
+  <tr><td><code>HECHO</code></td><td>Títol curt del fet. Comença un fet nou.</td></tr>
+  <tr><td><code>FECHA</code>, <code>FIN</code></td><td>Inici i, si dura un temps, final.</td></tr>
+  <tr><td><code>APROXIMADA</code></td><td><code>sí</code> si la data és aproximada.</td></tr>
+  <tr><td><code>TEMA</code> (dins d’un fet)</td><td>A quin tema pertany; el nom exacte d’un dels temes.</td></tr>
+  <tr><td><code>IMPORTANCIA</code></td><td>1, 2 o 3.</td></tr>
+  <tr><td><code>TEXTO</code></td><td>Explicació. Admet <code>**negreta**</code>, <code>*cursiva*</code> i <code>[enllaç](https://…)</code>.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>Què cal cercar a Wikimedia Commons, en anglès.</td></tr>
+  <tr><td><code>FUENTE</code></td><td><code>títol | adreça</code>. N’hi pot haver diverses.</td></tr>
+  <tr><td><code>VÍDEO</code></td><td>Adreça d’un vídeo, si n’hi ha.</td></tr>
+</table>
+
+<h2>6. Com s’escriuen les dates</h2>
+<table>
+  <tr><th>S’escriu</th><th>Significa</th></tr>
+  <tr><td><code>1859</code></td><td>l’any 1859</td></tr>
+  <tr><td><code>1859-11</code></td><td>novembre de 1859</td></tr>
+  <tr><td><code>1859-11-24</code></td><td>el 24 de novembre de 1859</td></tr>
+  <tr><td><code>-350</code></td><td>l’any 350 abans de Crist (no existeix l’any 0)</td></tr>
+  <tr><td><code>-65000000</code></td><td>fa uns 65 milions d’anys</td></tr>
+  <tr><td><code>1969-07-20 20:17:40 UTC</code></td><td>el 20 de juliol de 1969 a les 20:17:40, hora universal</td></tr>
+  <tr><td><code>2004-03-11 07:37 +01:00</code></td><td>l’11 de març de 2004 a les 7:37, hora del lloc (UTC+1)</td></tr>
+</table>
+<p class="nota">Posa només la precisió que coneguis: si no saps el dia, no te l’inventis. Posa l’hora només quan importi (fets d’un mateix dia o de pocs dies), amb minuts i, si cal, segons, i sempre amb el seu fus horari: l’hora del lloc on va passar seguida de <code>+01:00</code>, <code>-04:00</code>…, o l’hora universal seguida de <code>UTC</code>.</p>
+
+<h2>7. Si pots executar codi: l’enllaç</h2>
+<p>L’enllaç és <code>https://cronografia.github.io/ver/#d=</code> seguit del text del bloc comprimit amb <em>deflate</em> sense capçaleres i codificat en base64 per a adreces (sense els <code>=</code> finals). En Python:</p>
+<pre tabindex="0"><code>import zlib, base64
+texto = '''…aquí, el text del bloc…'''
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+datos = c.compress(texto.encode('utf-8')) + c.flush()
+print('https://cronografia.github.io/ver/#d=' + base64.urlsafe_b64encode(datos).decode().rstrip('='))</code></pre>
+<p>En JavaScript (navegador o Node 18 o posterior):</p>
+<pre tabindex="0"><code>const texto = `…aquí, el text del bloc…`;
+const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+let binario = ''; for (const b of bytes) binario += String.fromCharCode(b);
+console.log('https://cronografia.github.io/ver/#d=' + btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));</code></pre>
+<p>Abans de donar-lo, comprova que l’enllaç comença per <code>https://cronografia.github.io/ver/#d=</code> i que el copies sencer.</p>
+
+<h2>8. Si ets un agent amb accés a fitxers</h2>
+<p>Lliura el mateix: l’enllaç (si pots executar codi) i el bloc de text. Si t’ho demanen, desa a més el text en un fitxer <code>.txt</code>: la persona l’obre a Cronografía amb «Obrir fitxer».</p>
+</main>
+</body>
+</html>

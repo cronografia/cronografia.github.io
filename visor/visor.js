@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '0.1.0';
+  var VERSION = '1.0.0';
   var WEB = 'https://cronografia.github.io/';
 
   /* ======================================================================
@@ -1606,7 +1606,7 @@
     el.appendChild(this.cuerpo);
 
     // Panel lateral (ficha o información)
-    this.panel = crear('aside', 'cg-panel');
+    this.panel = crear(this.enDireccion ? 'aside' : 'div', 'cg-panel');
     this.panel.hidden = true;
     this.panel.setAttribute('aria-live', 'polite');
     var barraPanel = crear('div', 'cg-panel-barra');

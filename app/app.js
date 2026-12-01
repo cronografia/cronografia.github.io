@@ -174,7 +174,8 @@ async function mostrarInicio() {
       el('p', {}, '© 2026 ', el('a', { href: 'https://bilateria.org', texto: 'Juan José de Haro' }),
         ' · ' + T.codigo + ': ', el('a', { href: 'https://www.gnu.org/licenses/agpl-3.0.html', texto: 'AGPL v3' }),
         ' (', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'GitHub' }), ')',
-        ' · ' + T.contenidos + ': ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', texto: 'CC BY-SA 4.0' })),
+        ' · ' + T.contenidos + ': ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', texto: 'CC BY-SA 4.0' }),
+        ' · ', el('a', { href: 'https://github.com/cronografia/cronografia.github.io/blob/main/CHANGELOG.md', texto: T.versionN(C.version) })),
       el('p', { texto: T.avisoIA })));
   await pintarLineas(lista);
 }
@@ -468,10 +469,10 @@ class Editor {
       this.pestanas.append(el('button', { type: 'button', role: 'tab', 'data-pestana': clave, texto: rotulo, alclick: () => this.cambiarPestana(clave) }));
     }
     this.contenido = el('div', { clase: 'ap-panel-contenido' });
-    this.lateral = el('aside', { clase: 'ap-lateral' }, this.pestanas, this.contenido);
+    this.lateral = el('main', { clase: 'ap-lateral' }, el('h1', { clase: 'ap-solo-lector', texto: this.datos.titulo || T.sinTitulo }), this.pestanas, this.contenido);
     this.contenedorPrevia = el('div', { clase: 'ap-visor' });
     this.previa = el('section', { clase: 'ap-previa', 'aria-label': T.previa }, this.contenedorPrevia);
-    this.cuerpo = el('main', { clase: 'ap-cuerpo' }, el('h1', { clase: 'ap-solo-lector', texto: this.datos.titulo || T.sinTitulo }), this.lateral, this.previa);
+    this.cuerpo = el('div', { clase: 'ap-cuerpo' }, this.lateral, this.previa);
     raiz.append(barra, this.cuerpo);
 
     this.visor = C.montar(this.contenedorPrevia, this.datos, {
@@ -1506,3 +1507,8 @@ function campoFecha(valor, clave, alCambiar) {
 }
 
 ir();
+
+// Sin conexión: la aplicación se guarda en el navegador para abrirla sin internet (ADR 14).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => { /* sin modo sin conexión */ });
+}

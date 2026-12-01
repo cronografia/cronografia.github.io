@@ -1,0 +1,39 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unidad:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run comprobar
+      - run: npm test
+
+  navegador:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        proyecto: [chromium, firefox, webkit, movil]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.proyecto == 'movil' && 'chromium' || matrix.proyecto }}
+      - run: npx playwright test --project=${{ matrix.proyecto }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: informe-${{ matrix.proyecto }}
+          path: test-results/
+          retention-days: 7

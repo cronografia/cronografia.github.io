@@ -239,6 +239,7 @@ export default {
   verIr: 'Ir a Cronografía',
   verEditarCopia: 'Editar una copia',
   verEditarCopiaAyuda: 'Abre una copia en Cronografía para cambiarla; se guarda en tu navegador',
+  versionN: (v) => 'versión ' + v,
   rutaIA: 'ia/',
   fraseSinWeb: 'Siguiendo estas instrucciones, hazme una línea de tiempo sobre: ',
   fraseAnadirSinWeb: (titulo, temas) => `Siguiendo estas instrucciones, hazme más hechos para mi línea de tiempo «${titulo}»${temas ? ' (usa estos temas: ' + temas + ')' : ''} sobre: `

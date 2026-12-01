@@ -10,10 +10,10 @@ pasos acordados con Juanjo:
 3. Paquete zip y compartir (ADR 11 y 12). **Hecho:** enlace (`ver/#d=`), paquete, incrustar, «Abrir archivo», `estilo.css`, imagen PNG del eje e impresión a PDF.
 4. «Hacer con IA» (ADR 5 y 10). **Hecho antes que el paso 3, a petición de
    Juanjo**: petición escrita por la persona, frase copiada con la dirección de
-   `/ia`, «Pegar respuesta de la IA», importador tolerante (`app/importar.js`)
+   `/ia`, pegar la respuesta («Crear la línea de tiempo»), importador tolerante (`app/importar.js`)
    e imágenes de Wikimedia Commons (`app/commons.js`). Un chat con código crea
    también el enlace (`/ia`, sección 7).
-5. Idiomas, accesibilidad, pruebas automáticas y publicación.
+5. Idiomas, accesibilidad, pruebas automáticas, sin conexión y versión 1.0.0 (ADR 13-15). **Hecho el 01-12-2026.**
 
 ## Piezas
 
@@ -22,8 +22,10 @@ pasos acordados con Juanjo:
   `almacen.js` (IndexedDB), `imagenes.js` (reducir imágenes), `importar.js`
   (lee lo que da la IA), `commons.js` (Wikimedia Commons), `paquete.js` y
   `zip.js` (el paquete; el zip viene de EdiMarkdown), `enlace.js` (el enlace),
-  `textos.js`
-  (de momento solo en castellano; se traduce en el paso 5), `app.css`.
+  `textos.js` (elige el idioma) y `textos/<idioma>.js` (los textos), `app.css`.
+- `sw.js` (generado), `manifest.webmanifest` e `iconos/`: instalable y sin conexión.
+- `pruebas/unidad/` (node:test) y `pruebas/navegador/` (Playwright), y
+  `.github/workflows/pruebas.yml`.
 - `index.html`: la aplicación. El ejemplo se ve en `ejemplos/ideas-evolutivas/`.
 - `ver/`: la página de los enlaces (`#d=`), con «Editar una copia».
 - `ia/index.html`: las instrucciones que lee la IA. Es parte del producto:
@@ -47,7 +49,14 @@ pasos acordados con Juanjo:
   cambian a la vez `visor.js` (`leerFecha`), `app/importar.js`
   (`normalizarFecha`), el campo de fecha del editor y `/ia`.
 - **Cinco idiomas** (es, ca, gl, eu, en) en todo lo que ve el lector. Los
-  textos del visor están en `TEXTOS`, en `visor.js`.
+  textos del visor están en `TEXTOS`, en `visor.js`; los de la aplicación, en
+  `app/textos/<idioma>.js`; las instrucciones para la IA, en `ia/` y `ia/<idioma>/`.
+  Un texto nuevo se añade en los cinco a la vez (ADR 13).
+- **Tras cambiar cualquier archivo de la aplicación**: `node herramientas/actualizar-sw.mjs`
+  (si no, `npm run comprobar` falla) y, si se tocó el visor,
+  `node herramientas/actualizar-ejemplos.mjs`.
+- **Versión**: `VERSION` en `visor/visor.js` y `version` en `package.json`, a la
+  vez, con su entrada en `CHANGELOG.md` y la etiqueta `vX.Y.Z`.
 - **Estilos por variables:** todo color y medida del visor es una variable
   `--cg-…` en `visor.css` (ADR 7).
 - **La vista previa del editor es el visor de verdad** (`enDireccion: false`,
@@ -63,6 +72,9 @@ pasos acordados con Juanjo:
 ## Probar
 
 ```bash
+npm ci                             # una vez (no instala navegadores)
+npm run comprobar && npm test      # sintaxis, sw.js y pruebas sin navegador
+npx playwright test                # en Chromium, Firefox, WebKit y móvil (puerto 4291)
 python3 -m http.server 8766        # http://localhost:8766/
 probar-web "http://localhost:8766/#vista=presentacion&h=origen" -d escritorio,movil -t ambos
 ```

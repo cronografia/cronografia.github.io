@@ -1,0 +1,128 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Recorridos de punta a punta de lo que hace la gente con Cronografía.
+import { test, expect } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+
+const AXE = readFileSync(new URL('../../node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
+const RESPUESTA_IA = `Aquí tienes:
+\`\`\`
+TÍTULO: El alunizaje
+TEMA: Misión
+HECHO: Despegue
+FECHA: 1969-07-16 13:32 UTC
+TEXTO: Despega el Saturno V.
+FUENTE: Apolo 11 | https://es.wikipedia.org/wiki/Apolo_11
+HECHO: El Eagle se posa en la Luna
+FECHA: 1969-07-20 20:17:40 UTC
+IMPORTANCIA: 3
+TEXTO: «El Eagle ha aterrizado».
+FUENTE: Apolo 11 | https://es.wikipedia.org/wiki/Apolo_11
+\`\`\``;
+
+async function sinFallosDeAccesibilidad(page, donde) {
+  // Se espera a que acaben las animaciones de entrada (el panel aparece con un fundido).
+  await page.waitForTimeout(600);
+  await page.addScriptTag({ content: AXE });
+  const fallos = await page.evaluate(async () => (await window.axe.run(document, {
+    runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+  })).violations.map((v) => v.id + ': ' + v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')));
+  expect(fallos, donde).toEqual([]);
+}
+
+async function editarCopiaDelEjemplo(page) {
+  await page.goto('./');
+  await page.getByRole('button', { name: /copia del ejemplo/ }).click();
+  await expect(page.locator('.ap-hecho').first()).toBeVisible({ timeout: 20000 });
+}
+
+test('el visor del ejemplo: eje, presentación sin barra y lista', async ({ page }) => {
+  const errores = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje');
+  await expect(page.locator('.cg-hecho:visible').first()).toBeVisible();
+  await expect(page.locator('.cg-hecho')).toHaveCount(36);
+  await page.locator('.cg-vista-boton').nth(1).click();
+  await expect(page.locator('.cg-cabecera')).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.cg-cabecera')).toBeVisible();
+  await page.locator('.cg-vista-boton').nth(2).click();
+  await expect(page.locator('.cg-lista-item')).toHaveCount(36);
+  expect(errores).toEqual([]);
+});
+
+test('el editor: cambiar, añadir, deshacer y seguir donde estaba al recargar', async ({ page }) => {
+  await editarCopiaDelEjemplo(page);
+  await page.getByRole('button', { name: 'Añadir hecho' }).click();
+  await page.locator('.ap-hecho-abierto input[type=text]').first().fill('Hecho de prueba');
+  await page.locator('.ap-hecho-abierto .ap-fecha-anio').first().fill('1880');
+  await expect(page.locator('.ap-hecho-abierto .ap-hecho-fecha')).toHaveText('1880');
+  // El buscador escribe en orden (antes, cada letra saltaba al principio).
+  await page.locator('.ap-buscar').click();
+  await page.keyboard.type('darwin', { delay: 30 });
+  await expect(page.locator('.ap-buscar')).toHaveValue('darwin');
+  await page.locator('.ap-buscar').fill('');
+  await page.getByRole('tab', { name: 'Estilo' }).click();
+  await page.locator('.ap-estilo[data-estilo=pergamino]').click();
+  await expect(page.locator('.ap-visor')).toHaveAttribute('data-estilo', 'pergamino');
+  await page.locator('.ap-barra-acciones button').first().click(); // deshacer
+  await expect(page.locator('.ap-visor')).not.toHaveAttribute('data-estilo', 'pergamino');
+  await page.waitForTimeout(800);
+  await page.reload();
+  await expect(page.locator('.ap-pestanas [aria-selected=true]')).toHaveText('Estilo');
+  await page.getByRole('tab', { name: 'Hechos' }).click();
+  await expect(page.locator('.ap-hecho-titulo', { hasText: 'Hecho de prueba' })).toBeVisible();
+});
+
+test('guardar en el disco con Ctrl+S y volver a abrir el paquete', async ({ page }, info) => {
+  test.skip(info.project.name === 'movil', 'sin teclado');
+  await editarCopiaDelEjemplo(page);
+  const [descarga] = await Promise.all([page.waitForEvent('download'), page.keyboard.press('Control+s')]);
+  const ruta = info.outputPath('paquete.zip');
+  await descarga.saveAs(ruta);
+  await page.goto('./#/');
+  const [selector] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Abrir archivo' }).click()]);
+  await selector.setFiles(ruta);
+  await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(36, { timeout: 20000 });
+  await expect(page.locator('.ap-visor .cg-hecho-img img:visible').first()).toBeVisible();
+});
+
+test('el enlace abre la línea y «Editar una copia» la pasa al editor', async ({ page }) => {
+  await page.goto('./');
+  const enlace = await page.evaluate(async () => {
+    const texto = await (await fetch('ejemplos/ideas-evolutivas/datos.js')).text();
+    const datos = JSON.parse(texto.slice(texto.indexOf('{'), texto.lastIndexOf('}') + 1));
+    const { crearEnlace } = await import('./app/enlace.js');
+    return (await crearEnlace(datos)).enlace;
+  });
+  expect(enlace).toContain('/ver/#d=');
+  await page.goto(enlace);
+  await expect(page.locator('.cg-hecho')).toHaveCount(36);
+  await page.getByRole('button', { name: 'Editar una copia' }).click();
+  await expect(page.locator('.ap-raiz-editor .ap-hecho')).toHaveCount(36, { timeout: 20000 });
+});
+
+test('hacer con IA: pegar la respuesta crea la línea, con horas', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Hacer con IA' }).click();
+  await page.locator('dialog .ap-peticion').fill('el alunizaje del Apolo 11');
+  await expect(page.locator('dialog .ap-frase code')).toContainText('el alunizaje del Apolo 11');
+  await page.locator('dialog textarea').last().fill(RESPUESTA_IA);
+  await page.getByRole('button', { name: 'Crear la línea de tiempo' }).click();
+  await expect(page.locator('.ap-hecho')).toHaveCount(2, { timeout: 20000 });
+  await expect(page.locator('.ap-hecho-fecha').nth(1)).toHaveText('20 de julio de 1969, 20:17:40 (UTC)');
+});
+
+test('accesibilidad: sin fallos de axe en las pantallas principales', async ({ page }) => {
+  await page.goto('./');
+  await sinFallosDeAccesibilidad(page, 'portada');
+  await editarCopiaDelEjemplo(page);
+  await page.locator('.ap-hecho-cabeza').first().click();
+  await sinFallosDeAccesibilidad(page, 'editor');
+  for (const vista of ['eje&h=origen', 'presentacion&h=mendel', 'lista']) {
+    await page.goto('ejemplos/ideas-evolutivas/#vista=' + vista);
+    await page.waitForTimeout(800);
+    await sinFallosDeAccesibilidad(page, 'visor ' + vista);
+  }
+  await page.goto('ia/');
+  await sinFallosDeAccesibilidad(page, '/ia');
+});

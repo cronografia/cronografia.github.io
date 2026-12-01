@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronografía · Instructions for the AI</title>
+<meta name="description" content="Instructions for an AI to prepare a timeline in the Cronografía format.">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: #1d1d1f; background: #f6f6f3; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  pre { background: #fff; border: 1px solid #deded8; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid #deded8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .nota { color: #5b5f66; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #131417; color: #ececea; }
+    pre { background: #1d1f23; border-color: #2e3036; }
+    td, th { border-color: #2e3036; }
+    .nota { color: #a4a8b0; }
+    a { color: #7fa6ff; }
+  }
+</style>
+</head>
+<body>
+<main id="instrucciones">
+<h1>Instructions for the AI: a timeline for Cronografía</h1>
+<p class="nota">This page is read by an artificial intelligence when someone asks it for a timeline for
+<a href="https://cronografia.github.io/">Cronografía</a>, a free application for making timelines.
+If you are a person: copy the sentence the application gives you with the “Make with AI” button, paste it into your AI and finish the sentence with the topic.</p>
+
+<h2>1. What the person asks you for</h2>
+<p>They only tell you the topic. You decide everything else, without asking them anything:</p>
+<ul>
+  <li><strong>How many events:</strong> as many as the topic needs to be properly understood, usually between 15 and 40.</li>
+  <li><strong>Topics:</strong> 1 to 5 threads running through the timeline (for example, “Ideas”, “Discoveries”, “Techniques”). Each topic will be a row on the axis with its own colour. If the subject does not divide naturally, use just one.</li>
+  <li><strong>Eras:</strong> named background periods that help people find their bearings (for example, “Middle Ages”). They are optional: add them only if they make something clearer.</li>
+  <li><strong>Importance</strong> of each event, from 1 to 3: when zooming out, importance-1 events are hidden first. Keep 3 for the essential milestones.</li>
+  <li><strong>Language:</strong> the same one the person writes to you in.</li>
+</ul>
+
+<h2>2. Rigour</h2>
+<ul>
+  <li>Every date must be correct. If you only know the year, give only the year; if the date is uncertain or approximate, mark it <code>APROXIMADA: sí</code>.</li>
+  <li>Distinguish the date of publication from the date of discovery or presentation, and say so in the text if it matters.</li>
+  <li>Each event has at least one reliable <code>FUENTE</code> (source) with an address that really exists (Wikipedia in the person’s language, an institution, an article). Do not make up addresses: if you are not sure of one, link to the general Wikipedia article.</li>
+  <li>Short texts (2 to 4 sentences), clear and accurate, without simplifying to the point of error. Attribute each idea to the right person and reflect the known historiographical nuances.</li>
+</ul>
+
+<h2>3. Images</h2>
+<p>Do not write image addresses. In <code>IMAGEN</code> (image), put what to search for on Wikimedia Commons, in English and in a few words (for example, <code>Charles Darwin portrait</code> or <code>HMS Beagle</code>). The application searches for it, downloads it with its licence and author, and the person can change it. Add an image only when it adds something.</p>
+
+<h2>4. What to deliver</h2>
+<p>Reply with <strong>a single code block</strong> containing the timeline in the format below, with nothing else inside the block. After the block, tell the person in one sentence: “Copy the block, go back to Cronografía, paste it where it says ‘Paste the AI’s reply here’ and press ‘Create the timeline’.”</p>
+<p><strong>If you can run code</strong>, also create the link that opens it directly (section 7) and put it before the block: “Open it here: …”. With the link it can be seen straight away; with “Edit a copy” the person moves it into Cronografía, which then searches for the images.</p>
+
+<h2>5. Format</h2>
+<p>First, the details of the timeline; then one block per event, starting with <code>HECHO:</code> (event). Each item goes on its own line, with its key in capitals followed by a colon. The text can take up several lines.</p>
+<p>The keys are always written exactly like this, in Spanish and in capitals (<code>TÍTULO</code>, <code>HECHO</code>, <code>FECHA</code>…), even when the content is in another language: they are the format the program reads. The value of <code>APROXIMADA</code> is also always <code>sí</code>.</p>
+<pre tabindex="0"><code>TÍTULO: Ideas about evolution
+DESCRIPCIÓN: From Aristotle to genomics: how we came to understand that species change.
+IDIOMA: en
+TEMA: Ideas and theories
+TEMA: Observations and evidence
+ERA: Before Darwin | -400 | 1859-11-24
+ERA: Darwinism | 1859-11-24 | 1918
+
+HECHO: Lamarck publishes Philosophie zoologique
+FECHA: 1809
+TEMA: Ideas and theories
+IMPORTANCIA: 3
+TEXTO: Jean-Baptiste Lamarck puts forward the first complete theory of evolution:
+species are transformed over time.
+IMAGEN: Jean-Baptiste de Lamarck portrait
+FUENTE: Lamarckism (Wikipedia) | https://en.wikipedia.org/wiki/Lamarckism
+
+HECHO: The voyage of the Beagle
+FECHA: 1831-12-27
+FIN: 1836-10-02
+TEMA: Observations and evidence
+IMPORTANCIA: 3
+TEXTO: Charles Darwin sails around the world as a naturalist aboard HMS Beagle.
+IMAGEN: HMS Beagle Conrad Martens
+FUENTE: Second voyage of HMS Beagle (Wikipedia) | https://en.wikipedia.org/wiki/Second_voyage_of_HMS_Beagle
+
+HECHO: Aristotle ranks living things
+FECHA: -350
+APROXIMADA: sí
+TEMA: Ideas and theories
+IMPORTANCIA: 2
+TEXTO: Aristotle classifies living things and ranks them by degrees of perfection.
+FUENTE: Great chain of being (Wikipedia) | https://en.wikipedia.org/wiki/Great_chain_of_being</code></pre>
+
+<table>
+  <tr><th>Key</th><th>What it is</th></tr>
+  <tr><td><code>TÍTULO</code>, <code>DESCRIPCIÓN</code>, <code>IDIOMA</code></td><td>Title, description and language of the whole timeline. Language: <code>es</code>, <code>ca</code>, <code>gl</code>, <code>eu</code> or <code>en</code>.</td></tr>
+  <tr><td><code>TEMA</code> (before the first event)</td><td>A topic of the timeline. It can have a colour: <code>TEMA: Ideas | #3b82f6</code>.</td></tr>
+  <tr><td><code>ERA</code></td><td><code>name | start | end</code>. Without an end, it runs to the present.</td></tr>
+  <tr><td><code>HECHO</code></td><td>Short title of the event. Starts a new event.</td></tr>
+  <tr><td><code>FECHA</code>, <code>FIN</code></td><td>Start date and, if it lasts a while, end date.</td></tr>
+  <tr><td><code>APROXIMADA</code></td><td><code>sí</code> if the date is approximate.</td></tr>
+  <tr><td><code>TEMA</code> (inside an event)</td><td>Which topic it belongs to; the exact name of one of the topics.</td></tr>
+  <tr><td><code>IMPORTANCIA</code></td><td>Importance: 1, 2 or 3.</td></tr>
+  <tr><td><code>TEXTO</code></td><td>Explanation. It accepts <code>**bold**</code>, <code>*italics*</code> and <code>[link](https://…)</code>.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>What to search for on Wikimedia Commons, in English.</td></tr>
+  <tr><td><code>FUENTE</code></td><td>Source: <code>title | address</code>. There can be several.</td></tr>
+  <tr><td><code>VÍDEO</code></td><td>Address of a video, if there is one.</td></tr>
+</table>
+
+<h2>6. How dates are written</h2>
+<table>
+  <tr><th>Written as</th><th>Means</th></tr>
+  <tr><td><code>1859</code></td><td>the year 1859</td></tr>
+  <tr><td><code>1859-11</code></td><td>November 1859</td></tr>
+  <tr><td><code>1859-11-24</code></td><td>24 November 1859</td></tr>
+  <tr><td><code>-350</code></td><td>the year 350 BC (there is no year 0)</td></tr>
+  <tr><td><code>-65000000</code></td><td>about 65 million years ago</td></tr>
+  <tr><td><code>1969-07-20 20:17:40 UTC</code></td><td>20 July 1969 at 20:17:40, universal time</td></tr>
+  <tr><td><code>2004-03-11 07:37 +01:00</code></td><td>11 March 2004 at 7:37, local time (UTC+1)</td></tr>
+</table>
+<p class="nota">Give only the precision you know: if you do not know the day, do not make it up. Give the time only when it matters (events on the same day or over a few days), with minutes and, if needed, seconds, and always with its time zone: the local time where it happened followed by <code>+01:00</code>, <code>-04:00</code>…, or universal time followed by <code>UTC</code>.</p>
+
+<h2>7. If you can run code: the link</h2>
+<p>The link is <code>https://cronografia.github.io/ver/#d=</code> followed by the text of the block compressed with raw <em>deflate</em> (no headers) and encoded in URL-safe base64 (without the trailing <code>=</code>). In Python:</p>
+<pre tabindex="0"><code>import zlib, base64
+texto = '''…here, the text of the block…'''
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+datos = c.compress(texto.encode('utf-8')) + c.flush()
+print('https://cronografia.github.io/ver/#d=' + base64.urlsafe_b64encode(datos).decode().rstrip('='))</code></pre>
+<p>In JavaScript (browser or Node 18 or later):</p>
+<pre tabindex="0"><code>const texto = `…here, the text of the block…`;
+const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+let binario = ''; for (const b of bytes) binario += String.fromCharCode(b);
+console.log('https://cronografia.github.io/ver/#d=' + btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));</code></pre>
+<p>Before giving it, check that the link starts with <code>https://cronografia.github.io/ver/#d=</code> and that you copy all of it.</p>
+
+<h2>8. If you are an agent with access to files</h2>
+<p>Deliver the same: the link (if you can run code) and the text block. If you are asked to, also save the text in a <code>.txt</code> file: the person opens it in Cronografía with “Open file”.</p>
+</main>
+</body>
+</html>

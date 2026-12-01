@@ -3,7 +3,7 @@
 Aplicación web libre para hacer líneas de tiempo, a mano o con ayuda de una IA,
 y compartirlas sin depender de ningún servidor.
 
-> Estado: en desarrollo (paso 2 de 5: editor). Publicada en https://cronografia.github.io.
+> Versión 1.0.0 (01-12-2026), publicada en https://cronografia.github.io. Cambios en [CHANGELOG.md](CHANGELOG.md).
 
 ## Qué ofrece
 
@@ -15,6 +15,7 @@ y compartirlas sin depender de ningún servidor.
   tiempo sin conexión ni programas. La aplicación abre ese mismo zip para editarlo.
 - **Sin servidor y sin recoger datos.** La línea viaja en el enlace o en el paquete.
 - **En cinco idiomas:** castellano, catalán, gallego, euskera e inglés.
+- **Instalable y sin conexión**, y con IA: la que prefieras, sin claves ni API.
 
 ## Organización
 
@@ -27,7 +28,11 @@ y compartirlas sin depender de ningún servidor.
 | `herramientas/actualizar-ejemplos.mjs` | Copia el visor actual a cada ejemplo y rehace su `index.html`. |
 | `docs/formato.md` | Especificación del formato de los datos. |
 | `docs/adr/` | Registro de decisiones. |
-| `index.html`, `app/` | La aplicación: tus líneas de tiempo y el editor, con vista previa en vivo. |
+| `index.html`, `app/` | La aplicación: tus líneas de tiempo y el editor, con vista previa en vivo. Textos en `app/textos/`. |
+| `ia/` | Instrucciones para la IA, en cinco idiomas. |
+| `ver/` | La página que abre los enlaces compartidos. |
+| `sw.js`, `manifest.webmanifest`, `iconos/` | Instalable y sin conexión (`sw.js` lo genera `herramientas/actualizar-sw.mjs`). |
+| `pruebas/` | Pruebas automáticas (`npm test` y `npx playwright test`). |
 
 ## Probarlo en local
 
@@ -42,7 +47,7 @@ O abrir `ejemplos/ideas-evolutivas/index.html` con doble clic.
 
 - Código: [GNU AGPL v3 o posterior](LICENSE).
 - Contenido de los ejemplos y documentación: [CC BY-SA 4.0](LICENSE-contenido.md).
-- Iconos: [Lucide](https://lucide.dev) (ISC).
+- Iconos: [Lucide](https://lucide.dev) (ISC, aviso en [LICENSE-iconos.md](LICENSE-iconos.md)).
 - Imágenes de los ejemplos: cada una con su autoría y licencia en `datos.js` y en
   el panel de información del visor.
 

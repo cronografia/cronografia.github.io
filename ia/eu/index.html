@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronografía · AArentzako jarraibideak</title>
+<meta name="description" content="AA batek Cronografíaren formatuan denbora-lerro bat prestatzeko jarraibideak.">
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; color: #1d1d1f; background: #f6f6f3; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  pre { background: #fff; border: 1px solid #deded8; border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  code { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { border-bottom: 1px solid #deded8; padding: 6px 8px; text-align: left; vertical-align: top; }
+  .nota { color: #5b5f66; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #131417; color: #ececea; }
+    pre { background: #1d1f23; border-color: #2e3036; }
+    td, th { border-color: #2e3036; }
+    .nota { color: #a4a8b0; }
+    a { color: #7fa6ff; }
+  }
+</style>
+</head>
+<body>
+<main id="instrucciones">
+<h1>Adimen artifizialarentzako jarraibideak: denbora-lerro bat Cronografíarako</h1>
+<p class="nota">Orri hau adimen artifizial batek irakurtzen du norbaitek denbora-lerro bat eskatzen dionean
+<a href="https://cronografia.github.io/">Cronografíarako</a>, denbora-lerroak egiteko aplikazio libre baterako.
+Pertsona bat bazara: kopiatu aplikazioak «Egin AArekin» botoiarekin ematen dizun esaldia, itsatsi zure AAn eta osatu esaldia gaiarekin.</p>
+
+<h2>1. Zer eskatzen dizun pertsonak</h2>
+<p>Gaia bakarrik esaten dizu. Gainerako guztia zuk erabakitzen duzu, ezer galdetu gabe:</p>
+<ul>
+  <li><strong>Zenbat gertaera:</strong> gaia ondo ulertzeko behar direnak, normalean 15 eta 40 artean.</li>
+  <li><strong>Gaiak:</strong> lerroa zeharkatzen duten 1etik 5era bitarteko hariak (adibidez, «Ideiak», «Aurkikuntzak», «Teknikak»). Gai bakoitza ardatzeko errenkada bat izango da, bere kolorearekin. Gaia berez zatitzen ez bada, erabili bakarra.</li>
+  <li><strong>Aroak:</strong> kokatzen laguntzen duten hondoko aldiak, izenarekin (adibidez, «Erdi Aroa»). Aukerakoak dira: jarri zerbait argitzen badute bakarrik.</li>
+  <li>Gertaera bakoitzaren <strong>garrantzia</strong>, 1etik 3ra: zooma urruntzean, 1 garrantzikoak ezkutatzen dira lehenago. Gorde 3a ezinbesteko mugarrietarako.</li>
+  <li><strong>Hizkuntza:</strong> pertsonak idazten dizun hizkuntza bera.</li>
+</ul>
+
+<h2>2. Zehaztasuna</h2>
+<ul>
+  <li>Data bakoitzak zuzena izan behar du. Urtea bakarrik badakizu, jarri urtea bakarrik; data zalantzazkoa edo gutxi gorabeherakoa bada, markatu <code>APROXIMADA: sí</code>.</li>
+  <li>Bereizi argitalpen-data eta aurkikuntza- edo aurkezpen-data, eta esan testuan garrantzitsua bada.</li>
+  <li>Gertaera bakoitzak <code>FUENTE</code> fidagarri bat izan behar du gutxienez, benetan existitzen den helbide batekin (Wikipedia pertsonaren hizkuntzan, erakunde bat, artikulu bat). Ez asmatu helbiderik: helbide batez ziur ez bazaude, estekatu Wikipediako artikulu orokorra.</li>
+  <li>Testu laburrak (2 eta 4 esaldi artean), argiak eta zehatzak, akatsera iritsi arte sinplifikatu gabe. Egotzi ideia bakoitza dagokionari eta jaso ezagutzen diren ñabardura historiografikoak.</li>
+</ul>
+
+<h2>3. Irudiak</h2>
+<p>Ez idatzi irudien helbiderik. <code>IMAGEN</code> eremuan, jarri Wikimedia Commonsen zer bilatu behar den, ingelesez eta hitz gutxitan (adibidez, <code>Charles Darwin portrait</code> edo <code>HMS Beagle</code>). Aplikazioak bilatu eta deskargatu egiten du, bere lizentzia eta egilearekin, eta pertsonak alda dezake. Jarri irudia zerbait gehitzen duenean bakarrik.</p>
+
+<h2>4. Zer eman</h2>
+<p>Erantzun <strong>kode-bloke bakar batekin</strong>, behean dagoen formatuan denbora-lerroa duena, blokearen barruan beste ezer gabe. Blokearen ondoren, esan pertsonari esaldi batean: «Kopiatu blokea, itzuli Cronografíara, itsatsi “Itsatsi hemen AAren erantzuna” dioen lekuan eta sakatu “Sortu denbora-lerroa”».</p>
+<p><strong>Kodea exekuta badezakezu</strong>, sortu, gainera, zuzenean irekitzen duen esteka (7. atala) eta jarri blokearen aurretik: «Ireki hemen: …». Estekarekin berehala ikusten da; «Editatu kopia bat» botoiarekin pertsonak Cronografíara eramaten du, eta orduan aplikazioak irudiak bilatzen ditu.</p>
+
+<h2>5. Formatua</h2>
+<p>Lehenik, lerroaren datuak; ondoren, bloke bat gertaera bakoitzeko, <code>HECHO:</code> hitzarekin hasten dena. Datu bakoitza bere lerroan doa, gakoa maiuskulaz eta ondoren bi puntu. Testuak hainbat lerro har ditzake.</p>
+<p>Gakoak beti horrela idazten dira, gaztelaniaz eta maiuskulaz (<code>TÍTULO</code>, <code>HECHO</code>, <code>FECHA</code>…), edukia beste hizkuntza batean egon arren: programak irakurtzen duen formatua dira. <code>APROXIMADA</code> gakoaren balioa ere beti <code>sí</code> da.</p>
+<pre tabindex="0"><code>TÍTULO: Eboluzioari buruzko ideiak
+DESCRIPCIÓN: Aristotelesengandik genomikara: nola iritsi garen ulertzera espezieak aldatzen direla.
+IDIOMA: eu
+TEMA: Ideiak eta teoriak
+TEMA: Behaketak eta frogak
+ERA: Darwin aurretik | -400 | 1859-11-24
+ERA: Darwinismoa | 1859-11-24 | 1918
+
+HECHO: Lamarckek Filosofia zoologikoa argitaratzen du
+FECHA: 1809
+TEMA: Ideiak eta teoriak
+IMPORTANCIA: 3
+TEXTO: Jean-Baptiste Lamarckek eboluzioaren lehen teoria osoa aurkezten du:
+espezieak denboran zehar eraldatzen dira.
+IMAGEN: Jean-Baptiste de Lamarck portrait
+FUENTE: Lamarckismo (Wikipedia) | https://eu.wikipedia.org/wiki/Lamarckismo
+
+HECHO: Beagle ontziaren bidaia
+FECHA: 1831-12-27
+FIN: 1836-10-02
+TEMA: Behaketak eta frogak
+IMPORTANCIA: 3
+TEXTO: Charles Darwinek mundu osoari bira ematen dio naturalista gisa HMS Beagle ontzian.
+IMAGEN: HMS Beagle Conrad Martens
+FUENTE: HMS Beagle (Wikipedia) | https://eu.wikipedia.org/wiki/HMS_Beagle
+
+HECHO: Aristotelesek izaki bizidunak ordenatzen ditu
+FECHA: -350
+APROXIMADA: sí
+TEMA: Ideiak eta teoriak
+IMPORTANCIA: 2
+TEXTO: Aristotelesek izaki bizidunak sailkatzen ditu eta perfekzio-mailaren arabera ordenatzen ditu.
+FUENTE: Scala naturae (Wikipedia) | https://eu.wikipedia.org/wiki/Scala_naturae</code></pre>
+
+<table>
+  <tr><th>Gakoa</th><th>Zer den</th></tr>
+  <tr><td><code>TÍTULO</code>, <code>DESCRIPCIÓN</code>, <code>IDIOMA</code></td><td>Lerro osoarenak. Hizkuntza: <code>es</code>, <code>ca</code>, <code>gl</code>, <code>eu</code> edo <code>en</code>.</td></tr>
+  <tr><td><code>TEMA</code> (lehen gertaeraren aurretik)</td><td>Lerroaren gai bat. Kolorea izan dezake: <code>TEMA: Ideiak | #3b82f6</code>.</td></tr>
+  <tr><td><code>ERA</code></td><td><code>izena | hasiera | amaiera</code>. Amaierarik gabe, gaur arte iristen da.</td></tr>
+  <tr><td><code>HECHO</code></td><td>Gertaeraren izenburu laburra. Gertaera berri bat hasten du.</td></tr>
+  <tr><td><code>FECHA</code>, <code>FIN</code></td><td>Hasiera eta, denbora batez irauten badu, amaiera.</td></tr>
+  <tr><td><code>APROXIMADA</code></td><td><code>sí</code>, data gutxi gorabeherakoa bada.</td></tr>
+  <tr><td><code>TEMA</code> (gertaera baten barruan)</td><td>Zein gairi dagokion; gaietako baten izen zehatza.</td></tr>
+  <tr><td><code>IMPORTANCIA</code></td><td>1, 2 edo 3.</td></tr>
+  <tr><td><code>TEXTO</code></td><td>Azalpena. Onartzen ditu <code>**lodia**</code>, <code>*etzana*</code> eta <code>[esteka](https://…)</code>.</td></tr>
+  <tr><td><code>IMAGEN</code></td><td>Wikimedia Commonsen zer bilatu, ingelesez.</td></tr>
+  <tr><td><code>FUENTE</code></td><td><code>izenburua | helbidea</code>. Bat baino gehiago egon daitezke.</td></tr>
+  <tr><td><code>VÍDEO</code></td><td>Bideo baten helbidea, baldin badago.</td></tr>
+</table>
+
+<h2>6. Nola idazten diren datak</h2>
+<table>
+  <tr><th>Honela idazten da</th><th>Esanahia</th></tr>
+  <tr><td><code>1859</code></td><td>1859. urtea</td></tr>
+  <tr><td><code>1859-11</code></td><td>1859ko azaroa</td></tr>
+  <tr><td><code>1859-11-24</code></td><td>1859ko azaroaren 24a</td></tr>
+  <tr><td><code>-350</code></td><td>K.a. 350. urtea (ez dago 0. urterik)</td></tr>
+  <tr><td><code>-65000000</code></td><td>duela 65 milioi urte inguru</td></tr>
+  <tr><td><code>1969-07-20 20:17:40 UTC</code></td><td>1969ko uztailaren 20a, 20:17:40an, ordu unibertsalean</td></tr>
+  <tr><td><code>2004-03-11 07:37 +01:00</code></td><td>2004ko martxoaren 11, 7:37an, tokiko orduan (UTC+1)</td></tr>
+</table>
+<p class="nota">Jarri ezagutzen duzun zehaztasuna bakarrik: eguna ez badakizu, ez asmatu. Jarri ordua garrantzitsua denean bakarrik (egun berean edo egun gutxitan gertatutakoak), minutuekin eta, behar bada, segundoekin, eta beti bere ordu-eremuarekin: gertatu zen lekuko ordua eta ondoren <code>+01:00</code>, <code>-04:00</code>…, edo ordu unibertsala eta ondoren <code>UTC</code>.</p>
+
+<h2>7. Kodea exekuta badezakezu: esteka</h2>
+<p>Esteka <code>https://cronografia.github.io/ver/#d=</code> da, eta ondoren blokearen testua, <em>deflate</em> bidez goibururik gabe konprimatuta eta helbideetarako base64 kodeketan (amaierako <code>=</code> ikurrik gabe). Pythonen:</p>
+<pre tabindex="0"><code>import zlib, base64
+texto = '''…hemen, blokearen testua…'''
+c = zlib.compressobj(9, zlib.DEFLATED, -15)
+datos = c.compress(texto.encode('utf-8')) + c.flush()
+print('https://cronografia.github.io/ver/#d=' + base64.urlsafe_b64encode(datos).decode().rstrip('='))</code></pre>
+<p>JavaScripten (nabigatzailea edo Node 18 edo berriagoa):</p>
+<pre tabindex="0"><code>const texto = `…hemen, blokearen testua…`;
+const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+let binario = ''; for (const b of bytes) binario += String.fromCharCode(b);
+console.log('https://cronografia.github.io/ver/#d=' + btoa(binario).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));</code></pre>
+<p>Eman aurretik, egiaztatu esteka <code>https://cronografia.github.io/ver/#d=</code> zatiarekin hasten dela eta osorik kopiatzen duzula.</p>
+
+<h2>8. Fitxategietarako sarbidea duen agente bat bazara</h2>
+<p>Eman gauza bera: esteka (kodea exekuta badezakezu) eta testu-blokea. Eskatzen badizute, gorde, gainera, testua <code>.txt</code> fitxategi batean: pertsonak Cronografían irekitzen du «Ireki fitxategia» botoiarekin.</p>
+</main>
+</body>
+</html>

@@ -22,7 +22,7 @@ publicadas en GitHub.
 - La página `/ia` explica el formato y qué entregar según lo que la IA pueda
   hacer: un agente con archivos monta el paquete y lo abre; un chat que ejecuta
   código da el enlace o el zip; un chat sin código da el texto, que se pega con
-  «Pegar respuesta de la IA».
+  «Crear la línea de tiempo» (tras pegarla en «Pega aquí la respuesta de la IA»).
 - La respuesta es un bloque de texto con claves (`TÍTULO:`, `HECHO:`,
   `FECHA:`…), más robusto que el JSON cuando lo escribe un chat; también se
   acepta el JSON del formato. El importador (`app/importar.js`) es tolerante:
