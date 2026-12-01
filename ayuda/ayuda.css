@@ -1,0 +1,34 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Cronografía · aspecto de la página de ayuda (todos los idiomas). */
+:root { --fondo: #f6f6f3; --superficie: #fff; --texto: #1d1d1f; --suave: #5b5f66; --linea: #deded8; --acento: #1f5fd1; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --fondo: #131417; --superficie: #1d1f23; --texto: #ececea; --suave: #a4a8b0; --linea: #2e3036; --acento: #7fa6ff; color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; font-size: 17px; line-height: 1.6; }
+a { color: var(--acento); }
+.cabecera { max-width: 860px; margin: 0 auto; padding: 16px 20px 0; }
+.volver { font-weight: 600; text-decoration: none; }
+main { max-width: 860px; margin: 0 auto; padding: 8px 20px 40px; }
+h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 14px 0 10px; letter-spacing: -0.01em; }
+h2 { font-size: 23px; margin: 38px 0 10px; padding-top: 10px; border-top: 1px solid var(--linea); }
+.entrada { font-size: 19px; color: var(--suave); }
+.indice { background: var(--superficie); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 18px; }
+.indice ol { columns: 2; column-gap: 28px; margin: 6px 0; padding-left: 20px; }
+@media (max-width: 600px) { .indice ol { columns: 1; } }
+figure { margin: 14px 0; }
+figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); }
+figcaption { font-size: 14.5px; color: var(--suave); margin-top: 6px; }
+.partes li { margin: 6px 0; }
+table { width: 100%; border-collapse: collapse; background: var(--superficie); border-radius: 12px; overflow: hidden; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--linea); }
+th { background: color-mix(in srgb, var(--acento) 10%, var(--superficie)); }
+td.si { font-weight: 700; color: #b3261e; white-space: nowrap; }
+td.casi { font-weight: 600; color: #8a5a00; }
+td.no { color: var(--suave); }
+@media (prefers-color-scheme: dark) { td.si { color: #ff8a80; } td.casi { color: #f0b25a; } }
+dt { font-weight: 700; margin-top: 12px; }
+dd { margin: 2px 0 0 0; }
+code { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 0.92em; background: var(--superficie); padding: 1px 5px; border-radius: 5px; border: 1px solid var(--linea); }
+.pie { border-top: 1px solid var(--linea); text-align: center; color: var(--suave); font-size: 14px; padding: 18px; }
+@media (max-width: 600px) { table, thead, tbody, tr, th, td { font-size: 14.5px; } th, td { padding: 7px 8px; } }

@@ -30,6 +30,12 @@ cualquier sistema.
   una página de enlace, las imágenes de otras webs (Commons) se descargan y van
   dentro, para que el paquete funcione sin internet. Abierto desde el disco no se
   ofrece: el navegador no deja leer los archivos, y además ya se tienen.
+- **Imágenes de otras webs (01-12-2026, a petición de Juanjo):** al guardar, tanto
+  el visor como el editor intentan descargarlas, reducirlas y meterlas en el zip.
+  Si esa web no deja que otras lean sus imágenes (CORS) o no contesta en 10
+  segundos, se quedan con su dirección y el aviso dice cuántas son. Comprobado con
+  una de upload.wikimedia.org (entra) y otra de debian.org (se queda fuera); una de
+  gnu.org que no contestaba dejaba antes el guardado esperando indefinidamente.
 
 ## Alternativas descartadas
 

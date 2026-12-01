@@ -12,7 +12,8 @@ import { T } from './textos.js';
  * Devuelve { bytes, nombre }.
  */
 export function crearPaquete(datos, medios, estiloCss) {
-  return window.Cronografia._interno.crearPaquete(datos, { medios, estiloCss: estiloCss == null ? null : estiloCss });
+  // También intenta meter en el zip las imágenes puestas con su dirección (ADR 2).
+  return window.Cronografia._interno.crearPaquete(datos, { medios, estiloCss: estiloCss == null ? null : estiloCss, traerExternas: true });
 }
 
 /*

@@ -342,3 +342,4 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .ap-aviso-fijo::after { content: "✕"; margin-left: 4px; opacity: 0.7; }
 .ap-aviso-fijo { max-width: min(560px, calc(100% - 24px)); line-height: 1.4; }
 .ap-aviso-fijo::after { content: "✕"; margin-left: 4px; opacity: 0.7; }
+.ap-cabecera-derecha { display: flex; align-items: center; gap: 8px; }

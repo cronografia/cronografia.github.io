@@ -2,6 +2,17 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.3.0] - 2026-12-01
+
+- **Página de ayuda** (de momento, en castellano): qué es cada parte de una línea
+  de tiempo, qué es obligatorio y qué es opcional, cómo empezar, guardar y
+  compartir, y preguntas frecuentes. Enlazada desde la portada y el editor.
+- **Al guardar en el disco desde el editor**, las imágenes puestas con su dirección
+  también se descargan, se reducen y van dentro del zip si su web lo permite; si
+  no, el aviso dice cuántas se quedan con su dirección.
+- Una web que no responde ya no deja el guardado esperando: cada imagen tiene
+  como mucho 10 segundos.
+
 ## [1.2.1] - 2026-12-01
 
 - Al guardar en el disco, el aviso explica cómo verla (descomprimir el zip y abrir

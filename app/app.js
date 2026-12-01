@@ -54,6 +54,7 @@ const ICONOS = {
   descargar: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
   codigo: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
   enviar: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  ayuda: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
   imprimir: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
   ia: '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>'
 };
@@ -157,7 +158,7 @@ async function mostrarInicio() {
   raiz.append(
     el('header', { clase: 'ap-cabecera-inicio' },
       el('div', { clase: 'ap-marca' }, marca(), el('span', { texto: T.app })),
-      selectorIdioma()),
+      el('div', { clase: 'ap-cabecera-derecha' }, el('a', { clase: 'ap-boton ap-boton-pequeno', href: T.rutaAyuda }, icono('ayuda'), T.ayuda), selectorIdioma())),
     el('main', { clase: 'ap-inicio' },
       el('section', { clase: 'ap-portada' },
         el('h1', { texto: T.lema }),
@@ -474,6 +475,7 @@ class Editor {
       this.campoTitulo,
       this.estadoGuardado,
       el('div', { clase: 'ap-barra-acciones' }, this.botonDeshacer, this.botonRehacer,
+        el('a', { clase: 'ap-boton-icono', href: T.rutaAyuda, target: '_blank', rel: 'noopener', title: T.ayuda, 'aria-label': T.ayuda }, icono('ayuda')),
         this.botonCompartir = el('button', {
           type: 'button', clase: 'ap-boton ap-boton-pequeno ap-boton-compartir', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: T.compartir, 'aria-label': T.compartir,
           alclick: (ev) => { ev.stopPropagation(); this.alternarMenuCompartir(); }
@@ -703,9 +705,9 @@ class Editor {
     try {
       const blobs = new Map();
       for (const m of await almacen.listarMedios(this.id)) blobs.set(m.ruta, m.blob);
-      const { bytes, nombre } = await crearPaquete(this.datos, blobs, this.datos.estiloCss || null);
+      const { bytes, nombre, fuera } = await crearPaquete(this.datos, blobs, this.datos.estiloCss || null);
       descargarArchivo(bytes, nombre);
-      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)) + ' ' + T.comoVerla, null, true);
+      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)) + ' ' + T.comoVerla + (fuera ? ' ' + T.imagenesFuera(fuera) : ''), null, true);
     } catch (e) {
       avisar(T.error + ((e && e.message) || e));
     }
