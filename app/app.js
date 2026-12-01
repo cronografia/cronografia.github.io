@@ -1313,7 +1313,15 @@ class Editor {
         alclick: () => editarEstilo('esquinas', (e) => { if (e.esquinas === clave) delete e.esquinas; else e.esquinas = clave; })
       }, el('span', { clase: 'ap-esquina' }), nombre));
     }
-    retoques.append(campo(T.tipografia, tipos), campo(T.esquinas, esquinas));
+    // Transición de la presentación (ADR 8): de serie, deslizar.
+    const transiciones = el('div', { clase: 'ap-segmentos', role: 'radiogroup', 'aria-label': T.transicion });
+    for (const [clave, nombre] of Object.entries(T.transiciones)) {
+      transiciones.append(el('button', {
+        type: 'button', role: 'radio', 'aria-checked': String((estilo.transicion || 'deslizar') === clave), texto: nombre,
+        alclick: () => editarEstilo('transicion', (e) => { if (clave === 'deslizar') delete e.transicion; else e.transicion = clave; })
+      }));
+    }
+    retoques.append(campo(T.tipografia, tipos), campo(T.esquinas, esquinas), campo(T.transicion, transiciones, T.ayudaTransicion));
     if (estilo.colores || estilo.fuente || estilo.esquinas) {
       retoques.append(el('button', {
         type: 'button', clase: 'ap-boton ap-boton-pequeno',

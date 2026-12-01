@@ -541,6 +541,10 @@
   align-items: stretch;
   overflow: hidden;
 }
+/* Caja de las diapositivas: todas ocupan el mismo sitio, una encima de otra. */
+.cg-diapos { position: relative; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.cg-diapos > .cg-diapo { position: absolute; inset: 0; }
+.cg-diapo-saliendo { pointer-events: none; z-index: 0; }
 .cg-diapo {
   flex: 1 1 auto;
   min-width: 0;

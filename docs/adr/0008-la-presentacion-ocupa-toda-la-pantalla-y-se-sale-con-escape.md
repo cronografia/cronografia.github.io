@@ -16,6 +16,13 @@ barra superior y poder salir con Escape.
   Escape. Escape sale de la presentación y vuelve a la vista de antes; en
   pantalla completa, el primer Escape lo usa el navegador para salir de ella.
 
+- **Transiciones (01-12-2026):** Juanjo pidió que las diapositivas no se
+  reemplazaran sin más y dejó la forma al agente. La que sale y la que entra se
+  ven a la vez y se mueven en el sentido en que se avanza (deslizar, como la tira
+  del tiempo); quien crea la línea puede elegir en «Estilo» fundido, acercar o
+  ninguna (`estilo.transicion`). Con «reducir movimiento» en el sistema, no hay
+  animación.
+
 ## Validación
 
 Pruebas automáticas del 30-11-2026 en Chromium, Firefox y WebKit, escritorio y

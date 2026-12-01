@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var WEB = 'https://cronografia.github.io/';
 
   /* ======================================================================
@@ -549,6 +549,7 @@
    * Estilos: uno de serie y, encima, los retoques propios (ADR 7).
    * ==================================================================== */
   var ESTILOS = ['claro', 'pizarra', 'pergamino', 'cuaderno', 'contraste'];
+  var TRANSICIONES = ['deslizar', 'fundido', 'acercar', 'ninguna'];
   var FUENTES = {
     sans: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif',
     serif: 'Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Noto Serif", "DejaVu Serif", serif',
@@ -565,6 +566,8 @@
       if (e.colores && COLOR.test(e.colores[k] || '')) colores[k] = e.colores[k];
     });
     return {
+      // Cómo pasa de una diapositiva a otra en la presentación (ADR 8).
+      transicion: TRANSICIONES.indexOf(e.transicion) >= 0 ? e.transicion : 'deslizar',
       base: ESTILOS.indexOf(e.base) >= 0 ? e.base : 'claro',
       colores: colores,
       fuente: FUENTES[e.fuente] ? e.fuente : null,
@@ -2073,10 +2076,12 @@
       b.innerHTML = icono(i ? 'siguiente' : 'anterior') + '<span class="cg-solo-lector"></span><span class="cg-nav-txt"><span class="cg-nav-fecha"></span><span class="cg-nav-titulo"></span></span>';
       b.addEventListener('click', function () { self.irA(self.indice + (i ? 1 : -1)); });
     });
-    this.diapo = crear('article', 'cg-diapo');
-    this.diapo.setAttribute('aria-live', 'polite');
+    // Las diapositivas van una encima de otra en su caja, para poder pasar de una a
+    // otra con una transición (la que sale y la que entra se ven a la vez).
+    this.diapos = crear('div', 'cg-diapos');
+    this.diapo = null;
     escena.appendChild(this.botonAnterior);
-    escena.appendChild(this.diapo);
+    escena.appendChild(this.diapos);
     escena.appendChild(this.botonSiguiente);
     var salida = crear('div', 'cg-salida');
     if (this.el.requestFullscreen || this.el.webkitRequestFullscreen) {
@@ -2141,11 +2146,14 @@
     this.indice = indice;
     var h = m.hechos[indice] || null;
     this.seleccion = h ? h.id : null;
-    var d = this.diapo;
-    d.textContent = '';
-    d.className = 'cg-diapo' + (h ? '' : ' cg-diapo-portada') + (h && h.imagen ? ' cg-con-img' : '');
-    if (!opciones.sinAnimar && !movimientoReducido) {
-      d.classList.add(adelante ? 'cg-entra-derecha' : 'cg-entra-izquierda');
+    var viejo = this.diapo;
+    var d = crear('article', 'cg-diapo' + (h ? '' : ' cg-diapo-portada') + (h && h.imagen ? ' cg-con-img' : ''));
+    d.setAttribute('aria-live', 'polite');
+    this.diapos.appendChild(d);
+    this.diapo = d;
+    if (viejo) {
+      if (opciones.sinAnimar || movimientoReducido || m.estilo.transicion === 'ninguna' || !d.animate) viejo.remove();
+      else transicionDiapositiva(viejo, d, adelante, m.estilo.transicion);
     }
     if (h) {
       d.style.setProperty('--cg-color', h.carril.color);
@@ -2179,6 +2187,31 @@
     }
     this.escribirEstado();
   };
+
+  /* La diapositiva que sale y la que entra, a la vez (ADR 8). */
+  function transicionDiapositiva(viejo, nuevo, adelante, tipo) {
+    var duracion = 480, curva = 'cubic-bezier(0.4, 0, 0.2, 1)', d = adelante ? 1 : -1;
+    viejo.classList.add('cg-diapo-saliendo');
+    viejo.removeAttribute('aria-live');
+    viejo.setAttribute('aria-hidden', 'true');
+    var sale, entra;
+    if (tipo === 'fundido') {
+      duracion = 420;
+      sale = [{ opacity: 1 }, { opacity: 0 }];
+      entra = [{ opacity: 0 }, { opacity: 1 }];
+    } else if (tipo === 'acercar') {
+      sale = [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(1.06)' }];
+      entra = [{ opacity: 0, transform: 'scale(0.94)' }, { opacity: 1, transform: 'scale(1)' }];
+    } else {
+      sale = [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-100 * d) + '%)' }];
+      entra = [{ transform: 'translateX(' + (100 * d) + '%)' }, { transform: 'translateX(0)' }];
+    }
+    var animacion = viejo.animate(sale, { duration: duracion, easing: curva, fill: 'forwards' });
+    nuevo.animate(entra, { duration: duracion, easing: curva });
+    var quitar = function () { if (viejo.parentNode) viejo.remove(); };
+    animacion.onfinish = quitar;
+    setTimeout(quitar, duracion + 200);
+  }
 
   Visor.prototype.rotularNav = function (boton, h, esPortada, desactivado) {
     var T = this.T;

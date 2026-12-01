@@ -107,6 +107,7 @@ Un hecho con una fecha que no se puede leer no se muestra.
 | `colores` | `fondo`, `superficie` (tarjetas), `texto`, `acento`: colores `#rrggbb` que sustituyen a los del estilo |
 | `fuente` | `sans`, `serif`, `redondeada`, `mono` |
 | `esquinas` | `rectas`, `suaves`, `redondas` |
+| `transicion` | cómo se pasa de una diapositiva a otra: `deslizar` (de serie), `fundido`, `acercar`, `ninguna` |
 
 Todo es voluntario ([ADR 7](adr/0007-los-estilos-son-juegos-de-variables-con-retoques-encima.md)).
 

@@ -2,6 +2,17 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.1.0] - 2026-12-01
+
+- **Transiciones en la presentación**: las diapositivas se deslizan en el sentido
+  en que se avanza; en «Estilo» se puede elegir fundido, acercar o ninguna.
+- **Compartir desde el visor**: en las páginas de las líneas (el ejemplo, los
+  enlaces y el paquete publicado en una web), el botón «Guardar o compartir» copia
+  el enlace, lo envía, da el código para incrustarla y guarda la imagen o el PDF;
+  en el ejemplo y en los enlaces, «Editar una copia» la pasa a tu Cronografía con
+  sus imágenes.
+- La mención de la evaluación VCER, en el pie.
+
 ## [1.0.0] - 2026-12-01
 
 Primera versión publicada.
