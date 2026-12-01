@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Cronografía · funcionar sin conexión (ADR 14). Generado por
 // herramientas/actualizar-sw.mjs: no editar a mano.
-const CACHE = 'cronografia-ed0bb6816bc0';
+const CACHE = 'cronografia-30cd09d7f258';
 const ARCHIVOS = [
   "./",
   "./manifest.webmanifest",
@@ -19,6 +19,7 @@ const ARCHIVOS = [
   "./app/textos/eu.js",
   "./app/textos/gl.js",
   "./app/textos.js",
+  "./app/videos.js",
   "./app/zip.js",
   "./visor/estilo.css",
   "./visor/visor.css",

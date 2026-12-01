@@ -147,6 +147,49 @@ test('hacer con IA: pegar la respuesta crea la línea, con horas', async ({ page
   await expect(page.locator('.ap-hecho-fecha').nth(1)).toHaveText('20 de julio de 1969, 20:17:40 (UTC)');
 });
 
+test('el vídeo se ve dentro y no carga nada de YouTube hasta pulsarlo', async ({ page }) => {
+  const aYouTube = [];
+  await page.route(/youtube(-nocookie)?\.com|ytimg\.com/, (ruta) => { aYouTube.push(ruta.request().url()); ruta.fulfill({ body: '<!doctype html><title>reproductor</title>', contentType: 'text/html' }); });
+  await page.goto('./');
+  const enlace = await page.evaluate(async () => {
+    const texto = 'TÍTULO: Prueba\nHECHO: Con vídeo\nFECHA: 1969-07-20\nVÍDEO: https://www.youtube.com/watch?v=aqz-KE-bpKQ&t=30\nHECHO: Otro\nFECHA: 1970\n';
+    const { comprimir } = await import('./app/enlace.js');
+    return 'ver/#d=' + await comprimir(texto) + '&vista=presentacion&h=con-video';
+  });
+  await page.goto(enlace);
+  const portada = page.locator('.cg-video-portada:visible').first();
+  await expect(portada).toBeVisible({ timeout: 15000 });
+  await expect(portada).toContainText('YouTube');
+  await expect(page.locator('.cg-enlace-video:visible').first()).toHaveText('Ver en YouTube');
+  expect(aYouTube).toEqual([]);
+  await portada.click();
+  const marco = page.locator('iframe.cg-video-marco');
+  await expect(marco).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&rel=0&start=30');
+  await expect.poll(() => aYouTube.length).toBeGreaterThan(0);
+  expect(aYouTube.every((u) => u.startsWith('https://www.youtube-nocookie.com/'))).toBe(true);
+});
+
+test('al importar, los vídeos inventados se quitan y los reales toman su título', async ({ page }) => {
+  await page.route(/youtube\.com\/oembed/, (ruta) => {
+    const url = decodeURIComponent(new URL(ruta.request().url()).searchParams.get('url'));
+    if (url.includes('aqz-KE-bpKQ')) ruta.fulfill({ json: { title: 'Big Buck Bunny' } });
+    else ruta.fulfill({ status: 404, body: 'Not Found' });
+  });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Hacer con IA' }).click();
+  await page.locator('dialog .ap-peticion').fill('prueba');
+  await page.locator('dialog textarea').last().fill('TÍTULO: Prueba\nHECHO: Real\nFECHA: 2008\nVÍDEO: https://youtu.be/aqz-KE-bpKQ\n' +
+    'HECHO: Inventado\nFECHA: 2009\nVÍDEO: https://www.youtube.com/watch?v=XXXXXXXXXXX\n');
+  await page.getByRole('button', { name: 'Crear la línea de tiempo' }).click();
+  await expect(page.locator('.ap-informe')).toContainText('«Inventado»: el vídeo https://www.youtube.com/watch?v=XXXXXXXXXXX no existe; se ha quitado.', { timeout: 20000 });
+  const hechos = await page.evaluate(async () => {
+    const db = await new Promise((r) => { const q = indexedDB.open('cronografia'); q.onsuccess = () => r(q.result); });
+    const lineas = await new Promise((r) => { const q = db.transaction('lineas').objectStore('lineas').getAll(); q.onsuccess = () => r(q.result); });
+    return lineas[0].datos.hechos.map((h) => [h.titulo, h.video || '', h.videoTitulo || '']);
+  });
+  expect(hechos).toEqual([['Real', 'https://youtu.be/aqz-KE-bpKQ', 'Big Buck Bunny'], ['Inventado', '', '']]);
+});
+
 test('accesibilidad: sin fallos de axe en las pantallas principales', async ({ page }) => {
   await page.goto('./');
   await sinFallosDeAccesibilidad(page, 'portada');

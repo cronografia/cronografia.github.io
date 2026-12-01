@@ -2,6 +2,16 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.6.0] - 2026-12-01
+
+- Los vídeos de YouTube, Vimeo, Internet Archive, Wikimedia Commons y RTVE se ven
+  dentro de la línea, en la ficha y en la presentación. No se carga nada de esas
+  webs hasta que se pulsa el vídeo; debajo queda el enlace para verlo allí.
+- Al importar lo que da una IA, Cronografía comprueba que cada vídeo existe: quita
+  los inventados, con un aviso, y guarda el título de los demás.
+- Las instrucciones para la IA piden un vídeo cuando haya uno que muestre el
+  hecho, solo con la dirección comprobada y de una fuente fiable.
+
 ## [1.5.0] - 2026-12-01
 
 - El enlace que crea directamente una IA se abre con las imágenes: Cronografía las

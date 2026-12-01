@@ -230,6 +230,7 @@ export default {
   impSinHechosJson: 'JSONak ez du «hechos» zerrendarik.',
   impSinHechos: 'Ez da gertaerarik aurkitu. Erantzunak «HECHO:» hitzarekin hasten diren lerroak izan behar ditu.',
   impEraSinFecha: (n) => `«${n}» aroak ez du irakur daitekeen hasiera-datarik; ez da gehitu.`,
+  videoQuitado: (t, u) => `«${t}»: ${u} bideoa ez dago; kendu egin da.`,
   impFechaIlegible: (t, f) => `«${t}»: ez da ulertu «${f}» data; jarri eskuz.`,
   impSinFecha: (n) => (n === 1 ? 'Gertaera batek ez du datarik: markatuta agertzen da zerrendan.' : `${n} gertaerak ez dute datarik: markatuta agertzen dira zerrendan.`),
   impSinFuente: (n) => (n === 1 ? 'Gertaera batek ez du iturririk.' : `${n} gertaerak ez dute iturririk.`),

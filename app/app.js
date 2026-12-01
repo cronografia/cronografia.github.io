@@ -7,6 +7,7 @@ import * as almacen from './almacen.js';
 import { reducirImagen, tamanoLegible } from './imagenes.js';
 import { T, MESES, IDIOMA, IDIOMAS, cambiarIdioma } from './textos.js';
 import { leerRespuestaIA } from './importar.js';
+import { comprobarVideos } from './videos.js';
 import { buscarImagenes, descargar } from './commons.js';
 import { crearPaquete, leerPaquete, descargar as descargarArchivo } from './paquete.js';
 import { crearEnlace, codigoIncrustar } from './enlace.js';
@@ -388,6 +389,8 @@ async function instruccionesCompletas(peticion) {
 /* Crea una línea nueva con lo que ha dado la IA y abre el editor, que buscará las imágenes. */
 async function crearDesdeIA(resultado) {
   const id = almacen.nuevoId();
+  // Los vídeos que no existen (la IA los ha inventado) se quitan, con un aviso (ADR 16).
+  resultado.avisos = (resultado.avisos || []).concat(await comprobarVideos(resultado.datos.hechos));
   // Las imágenes de una copia hecha desde una página de esta misma web (el
   // ejemplo) se guardan dentro de la línea, como las de un paquete.
   for (const h of resultado.datos.hechos || []) {
@@ -612,6 +615,7 @@ class Editor {
   /* Añade a esta línea lo que ha dado la IA: temas y eras nuevos, y los hechos. */
   async anadirDesdeIA(resultado) {
     const nuevos = resultado.datos;
+    resultado.avisos = (resultado.avisos || []).concat(await comprobarVideos(nuevos.hechos));
     const porNombre = new Map(this.datos.carriles.map((c) => [sinTildes(c.nombre), c]));
     const cambioTema = {};
     const ids = new Set(this.datos.hechos.map((h) => h.id));
@@ -1025,7 +1029,7 @@ class Editor {
     // Vídeo
     f.append(campo(T.video, el('input', {
       type: 'url', value: h.video || '', placeholder: 'https://…', 'data-foco': 'video-' + id,
-      alinput: (ev) => editar('video', (x) => { if (ev.target.value) x.video = ev.target.value; else delete x.video; })
+      alinput: (ev) => editar('video', (x) => { delete x.videoTitulo; if (ev.target.value) x.video = ev.target.value; else delete x.video; })
     })));
 
     // Fuentes

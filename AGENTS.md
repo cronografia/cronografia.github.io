@@ -38,7 +38,11 @@ pasos acordados con Juanjo:
 ## Reglas
 
 - **Sin servidor y sin recoger datos.** Nada de analítica ni de servicios de
-  terceros en el visor; los vídeos se enlazan, no se incrustan.
+  terceros en el visor. Los vídeos de YouTube, Vimeo, Internet Archive, Commons
+  y RTVE se incrustan, pero solo se carga su reproductor cuando la persona los
+  pulsa (ADR 16); los demás se enlazan. Lo que tenga que consultar otra web
+  (buscar imágenes, comprobar vídeos) va en la aplicación o en `ver/`, no en el
+  visor.
 - **El visor (`visor/visor.js`) es un script clásico**, sin módulos ni
   dependencias, porque se abre desde `file://` dentro del paquete (ADR 2). No
   le añadas `import`, `fetch` de archivos locales ni librerías.

@@ -27,7 +27,7 @@ const CLAVES = {
   texto: 'texto', text: 'texto', descripcionhecho: 'texto',
   imagen: 'imagen', image: 'imagen', imatge: 'imagen', imaxe: 'imagen',
   fuente: 'fuente', source: 'fuente', font: 'fuente', fonte: 'fuente', fuentes: 'fuente',
-  video: 'video'
+  video: 'video', bideoa: 'video', bideo: 'video'
 };
 
 function normalizar(t) {

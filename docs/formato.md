@@ -90,7 +90,8 @@ Sin `fin`, llega hasta hoy. `color` es opcional.
 | `importancia` | no | 1, 2 o 3 (de serie, 2). Al alejarse, se ocultan antes los menos importantes. |
 | `texto` | no | Texto con formato mínimo: párrafos separados por una línea en blanco, `**negrita**`, `*cursiva*` y `[enlace](https://…)`. |
 | `imagen` | no | `{ "src", "alt", "autor", "licencia", "fuente" }`. `src` es `media/archivo.webp` o una dirección `https://`; `fuente`, la página original (Wikimedia Commons). |
-| `video` | no | Dirección del vídeo (se abre aparte). |
+| `video` | no | Dirección del vídeo. Los de YouTube, Vimeo, Internet Archive, Wikimedia Commons y RTVE se ven dentro, al pulsarlos; los demás se abren aparte (ADR 16). |
+| `videoTitulo` | no | Título del vídeo, que la aplicación toma de su web al importar. Los visores anteriores a la 1.6.0 lo ignoran. |
 | `fuentes` | no | Lista de `{ "titulo", "url" }`. |
 
 Un hecho con una fecha que no se puede leer no se muestra.

@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.5.0';
+  var VERSION = '1.6.0';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -27,7 +27,7 @@
       locale: 'es-ES', eje: 'Eje', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda la línea', acercar: 'Acercar', alejar: 'Alejar',
       cerrar: 'Cerrar', anterior: 'Anterior', siguiente: 'Siguiente', empezar: 'Empezar',
-      portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', informacion: 'Información y créditos',
+      portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se carga nada de allí hasta que lo pulses.'; }, informacion: 'Información y créditos',
       autoria: 'Autoría', licencia: 'Licencia', creditosImagenes: 'Imágenes',
       temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
       hechos: function (n) { return n === 1 ? '1 hecho' : n + ' hechos'; },
@@ -48,7 +48,7 @@
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
       verTodo: 'Veure tota la línia', acercar: 'Apropar', alejar: 'Allunyar',
       cerrar: 'Tancar', anterior: 'Anterior', siguiente: 'Següent', empezar: 'Començar',
-      portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', informacion: 'Informació i crèdits',
+      portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se\u2019n carrega res fins que el premis.'; }, informacion: 'Informació i crèdits',
       autoria: 'Autoria', licencia: 'Llicència', creditosImagenes: 'Imatges',
       temaOscuro: 'Canviar a tema fosc', temaClaro: 'Canviar a tema clar',
       hechos: function (n) { return n === 1 ? '1 fet' : n + ' fets'; },
@@ -69,7 +69,7 @@
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda a liña', acercar: 'Achegar', alejar: 'Afastar',
       cerrar: 'Pechar', anterior: 'Anterior', siguiente: 'Seguinte', empezar: 'Comezar',
-      portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', informacion: 'Información e créditos',
+      portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. Non se carga nada de alí ata que o premas.'; }, informacion: 'Información e créditos',
       autoria: 'Autoría', licencia: 'Licenza', creditosImagenes: 'Imaxes',
       temaOscuro: 'Cambiar a tema escuro', temaClaro: 'Cambiar a tema claro',
       hechos: function (n) { return n === 1 ? '1 feito' : n + ' feitos'; },
@@ -90,7 +90,7 @@
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
       verTodo: 'Lerro osoa ikusi', acercar: 'Hurbildu', alejar: 'Urrundu',
       cerrar: 'Itxi', anterior: 'Aurrekoa', siguiente: 'Hurrengoa', empezar: 'Hasi',
-      portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', informacion: 'Informazioa eta kredituak',
+      portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', videoAlPulsar: function (w) { return 'Jatorria: ' + w + '. Ez da handik ezer kargatzen sakatu arte.'; }, informacion: 'Informazioa eta kredituak',
       autoria: 'Egilea', licencia: 'Lizentzia', creditosImagenes: 'Irudiak',
       temaOscuro: 'Gai ilunera aldatu', temaClaro: 'Gai argira aldatu',
       hechos: function (n) { return n + ' gertaera'; },
@@ -111,7 +111,7 @@
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
       verTodo: 'See the whole timeline', acercar: 'Zoom in', alejar: 'Zoom out',
       cerrar: 'Close', anterior: 'Previous', siguiente: 'Next', empezar: 'Start',
-      portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', informacion: 'About and credits',
+      portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', videoAlPulsar: function (w) { return 'From ' + w + '. Nothing is loaded from there until you press it.'; }, informacion: 'About and credits',
       autoria: 'Author', licencia: 'Licence', creditosImagenes: 'Images',
       temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
       hechos: function (n) { return n === 1 ? '1 event' : n + ' events'; },
@@ -476,6 +476,7 @@
         importancia: limitar(parseInt(h.importancia, 10) || 2, 1, 3),
         imagen: imagen,
         video: /^https?:\/\//i.test(h.video || '') ? h.video : '',
+        videoTitulo: String(h.videoTitulo || ''),
         fuentes: (Array.isArray(h.fuentes) ? h.fuentes : []).filter(function (f) {
           return f && /^https?:\/\//i.test(f.url || '');
         }).map(function (f) { return { titulo: String(f.titulo || f.url), url: f.url }; })
@@ -1447,13 +1448,7 @@
     var texto = crear('div', 'cg-ficha-texto');
     texto.innerHTML = textoAHtml(h.texto);
     cuerpo.appendChild(texto);
-    if (h.video) {
-      var v = crear('a', 'cg-enlace-video');
-      v.href = h.video; v.target = '_blank'; v.rel = 'noopener noreferrer';
-      v.innerHTML = icono('video') + '<span></span>';
-      v.lastChild.textContent = T.verVideo;
-      cuerpo.appendChild(v);
-    }
+    if (h.video) cuerpo.appendChild(bloqueVideo(h, T));
     if (h.fuentes.length) {
       var f = crear('div', 'cg-fuentes');
       f.appendChild(crear('p', 'cg-fuentes-titulo', T.fuentes));
@@ -1470,6 +1465,71 @@
     }
     frag.appendChild(cuerpo);
     return frag;
+  }
+
+  /*
+   * Vídeo de un hecho (ADR 16). Si la web de origen deja incrustarlo, un recuadro
+   * que carga su reproductor solo al pulsarlo: hasta entonces no se pide nada a esa
+   * web. Debajo, o si no se puede incrustar, el enlace para verlo allí.
+   */
+  function videoIncrustado(url) {
+    var m, t;
+    if ((m = /^https?:\/\/(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(url))) {
+      t = /[?&#](?:t|start)=(\d+)s?(?:[&#]|$)/.exec(url);
+      return { fuente: 'YouTube', src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0' + (t ? '&start=' + t[1] : '') };
+    }
+    if ((m = /^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/i.exec(url))) {
+      return { fuente: 'Vimeo', src: 'https://player.vimeo.com/video/' + m[1] + '?dnt=1&autoplay=1' };
+    }
+    if ((m = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|embed)\/([^\/?#]+)/i.exec(url))) {
+      return { fuente: 'Internet Archive', src: 'https://archive.org/embed/' + m[1] + '?autoplay=1' };
+    }
+    if ((m = /^https?:\/\/commons\.(?:m\.)?wikimedia\.org\/wiki\/(?:File|Archivo|Fitxer|Ficheiro|Fitxategi):([^?#]+\.(?:webm|ogv|ogg|mpe?g|mp4))(?:[?#]|$)/i.exec(url))) {
+      return { fuente: 'Wikimedia Commons', src: 'https://commons.wikimedia.org/wiki/File:' + m[1] + '?embedplayer=yes' };
+    }
+    if ((m = /^https?:\/\/(?:www\.)?rtve\.es\/(?:(?:play|alacarta)\/videos\/(?:[^?#]*\/)?(\d{5,})\/?(?:[?#]|$)|v\/(\d{5,}))/i.exec(url))) {
+      return { fuente: 'RTVE', src: 'https://www.rtve.es/drmn/embed/video/' + (m[1] || m[2]) + '/' };
+    }
+    return null;
+  }
+
+  function nombreWeb(url) {
+    var m = /^https?:\/\/(?:www\.)?([^\/?#:]+)/i.exec(url);
+    return m ? m[1] : url;
+  }
+
+  function bloqueVideo(h, T) {
+    var inc = videoIncrustado(h.video);
+    var web = inc ? inc.fuente : '';
+    // YouTube no deja incrustar en una página abierta desde el disco (error 153): allí, solo el enlace.
+    if (inc && inc.fuente === 'YouTube' && location.protocol === 'file:') inc = null;
+    var caja = crear('div', 'cg-video');
+    var enlace = crear('a', 'cg-enlace-video');
+    enlace.href = h.video; enlace.target = '_blank'; enlace.rel = 'noopener noreferrer';
+    enlace.innerHTML = icono('video') + '<span></span>';
+    enlace.lastChild.textContent = web ? T.verEn + ' ' + web : T.verVideo;
+    if (!inc) { caja.appendChild(enlace); return caja; }
+    var portada = crear('button', 'cg-video-portada');
+    portada.type = 'button';
+    portada.innerHTML = '<span class="cg-video-boton">' + icono('video') + '</span><span class="cg-video-texto"></span>';
+    var etiqueta = portada.lastChild;
+    etiqueta.appendChild(crear('strong', null, h.videoTitulo || T.verVideo));
+    etiqueta.appendChild(crear('span', null, T.videoAlPulsar(inc.fuente)));
+    portada.setAttribute('aria-label', T.verVideo + ': ' + (h.videoTitulo || h.titulo) + ' (' + inc.fuente + ')');
+    portada.addEventListener('click', function () {
+      var marco = document.createElement('iframe');
+      marco.className = 'cg-video-marco';
+      marco.src = inc.src;
+      marco.title = (h.videoTitulo || h.titulo) + ' · ' + inc.fuente;
+      marco.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      marco.setAttribute('allowfullscreen', '');
+      marco.referrerPolicy = 'strict-origin-when-cross-origin';
+      caja.replaceChild(marco, portada);
+      marco.focus();
+    });
+    caja.appendChild(portada);
+    caja.appendChild(enlace);
+    return caja;
   }
 
   function figuraImagen(h, T) {

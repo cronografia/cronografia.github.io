@@ -230,6 +230,7 @@ export default {
   impSinHechosJson: 'El JSON no té la llista «hechos».',
   impSinHechos: 'No s’ha trobat cap fet. La resposta ha de tenir línies que comencin per «HECHO:».',
   impEraSinFecha: (n) => `L’era «${n}» no té una data d’inici que es pugui llegir; no s’ha afegit.`,
+  videoQuitado: (t, u) => `«${t}»: el vídeo ${u} no existeix; s’ha tret.`,
   impFechaIlegible: (t, f) => `«${t}»: no s’ha entès la data «${f}»; posa-la a mà.`,
   impSinFecha: (n) => (n === 1 ? '1 fet no té data: apareix marcat a la llista.' : `${n} fets no tenen data: apareixen marcats a la llista.`),
   impSinFuente: (n) => (n === 1 ? '1 fet no té font.' : `${n} fets no tenen font.`),

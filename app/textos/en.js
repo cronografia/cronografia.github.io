@@ -230,6 +230,7 @@ export default {
   impSinHechosJson: 'The JSON has no “hechos” list.',
   impSinHechos: 'No events were found. The reply must have lines starting with “HECHO:”.',
   impEraSinFecha: (n) => `The era “${n}” has no readable start date; it has not been added.`,
+  videoQuitado: (t, u) => `“${t}”: the video ${u} does not exist; it has been removed.`,
   impFechaIlegible: (t, f) => `“${t}”: the date “${f}” was not understood; enter it by hand.`,
   impSinFecha: (n) => (n === 1 ? '1 event has no date: it is marked in the list.' : `${n} events have no date: they are marked in the list.`),
   impSinFuente: (n) => (n === 1 ? '1 event has no source.' : `${n} events have no source.`),

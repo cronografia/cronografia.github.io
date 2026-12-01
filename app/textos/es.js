@@ -231,6 +231,7 @@ export default {
   impSinHechosJson: 'El JSON no tiene la lista «hechos».',
   impSinHechos: 'No se ha encontrado ningún hecho. La respuesta tiene que tener líneas que empiecen por «HECHO:».',
   impEraSinFecha: (n) => `La era «${n}» no tiene una fecha de inicio que se pueda leer; no se ha añadido.`,
+  videoQuitado: (t, u) => `«${t}»: el vídeo ${u} no existe; se ha quitado.`,
   impFechaIlegible: (t, f) => `«${t}»: no se ha entendido la fecha «${f}»; ponla a mano.`,
   impSinFecha: (n) => (n === 1 ? '1 hecho no tiene fecha: aparece marcado en la lista.' : `${n} hechos no tienen fecha: aparecen marcados en la lista.`),
   impSinFuente: (n) => (n === 1 ? '1 hecho no tiene fuente.' : `${n} hechos no tienen fuente.`),
