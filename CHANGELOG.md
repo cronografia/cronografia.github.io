@@ -2,6 +2,13 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.3.2] - 2026-12-01
+
+- Ayuda: los apartados se abren y se cierran con una transición suave y de uno en
+  uno (al abrir uno se cierra el anterior y la página se coloca en su título);
+  «Desplegar todo» sigue abriéndolos todos. Botón «Imprimir». Las imágenes se ven
+  en grande al pulsarlas.
+
 ## [1.3.1] - 2026-12-01
 
 - Ayuda: capturas numeradas del editor y de la ficha de un hecho, y apartados

@@ -18,7 +18,10 @@
 
 <div class="herramientas">
   <p>Pulsa un apartado para abrirlo.</p>
-  <button type="button" id="desplegar">Desplegar todo</button>
+  <span class="botones">
+    <button type="button" id="desplegar">Desplegar todo</button>
+    <button type="button" id="imprimir">Imprimir</button>
+  </span>
 </div>
 
 <details class="apartado" id="que-es">
@@ -38,7 +41,7 @@
 <summary><h2>2. Las partes, en una imagen</h2></summary>
 <div class="cuerpo">
 <figure>
-  <img src="partes-del-eje.webp" width="1280" height="760" alt="El eje de la línea de tiempo de ejemplo, «Las ideas evolutivas», con diez números rojos que señalan sus partes, explicadas en la lista de debajo.">
+  <a class="ampliable" href="partes-del-eje.webp"><img src="partes-del-eje.webp" width="1280" height="760" alt="El eje de la línea de tiempo de ejemplo, «Las ideas evolutivas», con diez números rojos que señalan sus partes, explicadas en la lista de debajo."></a>
   <figcaption>La línea de ejemplo, «Las ideas evolutivas», en la vista «Eje». Cada número se explica debajo.</figcaption>
 </figure>
 <ol class="partes">
@@ -100,7 +103,7 @@
 <div class="cuerpo">
 <p>A la izquierda se edita; a la derecha se ve el resultado al momento. En el móvil, se pasa de una cosa a otra con los botones «Editar» y «Ver». Todo se guarda solo en tu navegador mientras trabajas.</p>
 <figure>
-  <img src="editor.webp" width="1280" height="800" alt="El editor con la línea de ejemplo: a la izquierda, las pestañas y la lista de hechos; a la derecha, la vista previa. Doce números rojos señalan sus partes, explicadas en la lista de debajo.">
+  <a class="ampliable" href="editor.webp"><img src="editor.webp" width="1280" height="800" alt="El editor con la línea de ejemplo: a la izquierda, las pestañas y la lista de hechos; a la derecha, la vista previa. Doce números rojos señalan sus partes, explicadas en la lista de debajo."></a>
   <figcaption>El editor, con la pestaña «Hechos» abierta. Cada número se explica debajo.</figcaption>
 </figure>
 <ol class="partes">
@@ -120,7 +123,7 @@
 
 <h3>La ficha de un hecho</h3>
 <div class="ficha">
-  <img src="ficha-hecho.webp" width="500" height="1935" alt="La ficha del hecho «El viaje del Beagle», abierta en el editor, con once números rojos que señalan sus campos, explicados al lado.">
+  <a class="ampliable" href="ficha-hecho.webp"><img src="ficha-hecho.webp" width="500" height="1935" alt="La ficha del hecho «El viaje del Beagle», abierta en el editor, con once números rojos que señalan sus campos, explicados al lado."></a>
   <ol class="partes">
     <li><strong>Título:</strong> lo que se lee en la tarjeta. Muy recomendable.</li>
     <li><strong>Fecha:</strong> el año es lo único obligatorio. Al lado se elige «d. C.», «a. C.» o «millones de años». El mes, el día y la hora son opcionales y aparecen al poner el anterior.</li>
@@ -224,10 +227,11 @@
 // imprimir, se abren todos.
 (function () {
   var apartados = [].slice.call(document.querySelectorAll('details.apartado'));
+  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var boton = document.getElementById('desplegar');
   function abrirDeLaDireccion() {
     var d = location.hash && document.getElementById(location.hash.slice(1));
-    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+    if (d && d.tagName === 'DETAILS') { cerrarLosDemas(d); d.open = true; d.scrollIntoView(); }
   }
   function rotular() {
     boton.textContent = apartados.every(function (d) { return d.open; }) ? 'Plegar todo' : 'Desplegar todo';
@@ -238,6 +242,72 @@
     rotular();
   });
   apartados.forEach(function (d) { d.addEventListener('toggle', rotular); });
+
+  // Se abre un apartado cada vez: al abrir uno se cierra el que estaba abierto y
+  // la página se coloca en su título. «Desplegar todo» sigue abriéndolos todos.
+  function cerrarLosDemas(d) {
+    apartados.forEach(function (o) { if (o !== d && o.open) o.open = false; });
+  }
+  function colocar(d) {
+    d.querySelector('summary').scrollIntoView({ block: 'start', behavior: reducido ? 'auto' : 'smooth' });
+  }
+
+  // Abrir y cerrar con una transición suave (altura y transparencia), salvo con
+  // «reducir movimiento» en el sistema.
+  apartados.forEach(function (d) {
+    var resumen = d.querySelector('summary'), cuerpo = d.querySelector('.cuerpo');
+    resumen.addEventListener('click', function (ev) {
+      var abrir = !d.open;
+      if (abrir) cerrarLosDemas(d);
+      if (reducido || !cuerpo.animate) {
+        if (abrir) setTimeout(function () { colocar(d); }, 0);
+        return;
+      }
+      ev.preventDefault();
+      if (d.dataset.animando) return;
+      d.dataset.animando = '1';
+      if (abrir) { d.open = true; colocar(d); }
+      var alto = cuerpo.scrollHeight;
+      var animacion = cuerpo.animate(
+        abrir ? [{ height: '0px', opacity: 0 }, { height: alto + 'px', opacity: 1 }]
+              : [{ height: alto + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: Math.min(450, 220 + alto / 12), easing: 'cubic-bezier(0.4, 0, 0.2, 1)' });
+      cuerpo.style.overflow = 'hidden';
+      animacion.onfinish = function () {
+        cuerpo.style.overflow = '';
+        if (!abrir) d.open = false;
+        delete d.dataset.animando;
+        // Al acabar de crecer, el título vuelve arriba (antes la página aún no daba para ello).
+        // (directo: Firefox ignora un segundo desplazamiento suave mientras dura el primero)
+        if (abrir) d.querySelector('summary').scrollIntoView({ block: 'start' });
+      };
+    });
+  });
+
+  // Ver una imagen en grande: encima de la página; se cierra con un clic, Escape o la ✕.
+  var visor = document.createElement('dialog');
+  visor.className = 'ampliada';
+  visor.innerHTML = '<button type="button" class="cerrar" aria-label="Cerrar">✕</button><img alt="">';
+  document.body.appendChild(visor);
+  var grande = visor.querySelector('img');
+  visor.addEventListener('click', function () { visor.close(); });
+  [].forEach.call(document.querySelectorAll('a.ampliable'), function (a) {
+    var pequena = a.querySelector('img');
+    a.title = 'Ver en grande';
+    a.addEventListener('click', function (ev) {
+      if (!visor.showModal) return; // sin <dialog>: se abre la imagen sola
+      ev.preventDefault();
+      grande.src = a.href;
+      grande.alt = pequena.alt;
+      visor.showModal();
+    });
+  });
+
+  document.getElementById('imprimir').addEventListener('click', function () {
+    apartados.forEach(function (d) { d.open = true; });
+    rotular();
+    window.print();
+  });
   window.addEventListener('hashchange', abrirDeLaDireccion);
   window.addEventListener('beforeprint', function () { apartados.forEach(function (d) { d.open = true; }); });
   abrirDeLaDireccion();
