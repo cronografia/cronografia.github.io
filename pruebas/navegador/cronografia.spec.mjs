@@ -228,7 +228,7 @@ test('«Editar una copia» desde el ejemplo guarda la línea con sus imágenes',
     const db = await new Promise((r) => { const q = indexedDB.open('cronografia'); q.onsuccess = () => r(q.result); });
     return new Promise((r) => { const q = db.transaction('medios').objectStore('medios').count(); q.onsuccess = () => r(q.result); });
   });
-  expect(medios).toBe(19);
+  expect(medios).toBe(36);
 });
 
 test('guardar en el disco desde la página de un enlace, con las imágenes dentro', async ({ page }, info) => {

@@ -4,6 +4,7 @@
 // Se usa con probar-web y el idioma en localStorage; ver herramientas/LEEME-capturas.md.
 const fs = require('fs');
 module.exports = async (page, info) => {
+  fs.mkdirSync(info.salida, { recursive: true });
   const base = new URL(page.url()).origin + '/';
   const idioma = await page.evaluate(() => localStorage.getItem('cronografia-idioma') || 'es');
   const caja = async (loc) => { const b = await loc.first().boundingBox(); return b && { x: b.x, y: b.y, w: b.width, h: b.height }; };

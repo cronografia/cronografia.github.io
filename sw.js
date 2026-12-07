@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Cronografía · funcionar sin conexión (ADR 14). Generado por
 // herramientas/actualizar-sw.mjs: no editar a mano.
-const CACHE = 'cronografia-30cd09d7f258';
+const CACHE = 'cronografia-3f95c94b9ec3';
 const ARCHIVOS = [
   "./",
   "./manifest.webmanifest",
@@ -44,21 +44,38 @@ const ARCHIVOS = [
   "./ejemplos/ideas-evolutivas/media/arbol-1837.webp",
   "./ejemplos/ideas-evolutivas/media/archaeopteryx.webp",
   "./ejemplos/ideas-evolutivas/media/aristoteles.webp",
+  "./ejemplos/ideas-evolutivas/media/arqueas.webp",
   "./ejemplos/ideas-evolutivas/media/beagle.webp",
   "./ejemplos/ideas-evolutivas/media/buffon.webp",
   "./ejemplos/ideas-evolutivas/media/cuvier.webp",
   "./ejemplos/ideas-evolutivas/media/descendencia.webp",
+  "./ejemplos/ideas-evolutivas/media/dobzhansky-1937.webp",
+  "./ejemplos/ideas-evolutivas/media/equilibrio-puntuado.webp",
+  "./ejemplos/ideas-evolutivas/media/fisher.webp",
   "./ejemplos/ideas-evolutivas/media/galapagos.webp",
+  "./ejemplos/ideas-evolutivas/media/genoma.webp",
+  "./ejemplos/ideas-evolutivas/media/grant-daphne.webp",
+  "./ejemplos/ideas-evolutivas/media/hardy-weinberg.webp",
+  "./ejemplos/ideas-evolutivas/media/hox.webp",
+  "./ejemplos/ideas-evolutivas/media/kimura.webp",
   "./ejemplos/ideas-evolutivas/media/lamarck.webp",
+  "./ejemplos/ideas-evolutivas/media/linnean-1858.webp",
   "./ejemplos/ideas-evolutivas/media/linneo.webp",
   "./ejemplos/ideas-evolutivas/media/lucy.webp",
   "./ejemplos/ideas-evolutivas/media/lyell.webp",
   "./ejemplos/ideas-evolutivas/media/malthus.webp",
+  "./ejemplos/ideas-evolutivas/media/margulis.webp",
   "./ejemplos/ideas-evolutivas/media/mendel.webp",
   "./ejemplos/ideas-evolutivas/media/morgan.webp",
+  "./ejemplos/ideas-evolutivas/media/nada-tiene-sentido.webp",
+  "./ejemplos/ideas-evolutivas/media/neandertal.webp",
   "./ejemplos/ideas-evolutivas/media/origen.webp",
+  "./ejemplos/ideas-evolutivas/media/redescubrimiento.webp",
+  "./ejemplos/ideas-evolutivas/media/sintesis-1942.webp",
+  "./ejemplos/ideas-evolutivas/media/ternate.webp",
   "./ejemplos/ideas-evolutivas/media/tiktaalik.webp",
   "./ejemplos/ideas-evolutivas/media/wallace-malasia.webp",
+  "./ejemplos/ideas-evolutivas/media/weismann.webp",
   "./ejemplos/ideas-evolutivas/visor.css",
   "./ejemplos/ideas-evolutivas/visor.js"
 ];

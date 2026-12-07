@@ -2,6 +2,12 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.6.1] - 2026-12-07
+
+- El ejemplo «Las ideas evolutivas» lleva imagen en todos sus hechos (eran 19 de 36)
+  y tres vídeos: en «Darwin en las Galápagos», «La doble hélice del ADN» y «Margulis y
+  la endosimbiosis».
+
 ## [1.6.0] - 2026-12-01
 
 - Los vídeos de YouTube, Vimeo, Internet Archive, Wikimedia Commons y RTVE se ven

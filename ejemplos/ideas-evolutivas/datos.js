@@ -98,6 +98,7 @@ window.CRONOGRAFIA = {
       "carril": "pruebas", "importancia": 2,
       "texto": "Durante cinco semanas, Darwin recorre las islas Galápagos. Ya allí nota que los sinsontes y las tortugas cambian de una isla a otra. Los famosos pinzones, que ni siquiera etiquetó por islas, cobraron importancia en 1837, cuando el ornitólogo John Gould los identificó como un grupo de especies emparentadas.",
       "imagen": {"src": "media/galapagos.webp", "alt": "Cuatro cabezas de pinzones de las Galápagos con picos de distinta forma", "autor": "John Gould", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Darwin%27s_finches_by_Gould.jpg"},
+      "video": "https://commons.wikimedia.org/wiki/File:Woodpecker_finch_uses_a_tool_to_extract_invertebrates.webm", "videoTitulo": "Uno de los pinzones de Darwin, el carpintero, usa una herramienta para sacar su comida (Andrew Katsis, CC BY 4.0)",
       "fuentes": [{ "titulo": "Islas Galápagos (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Islas_Gal%C3%A1pagos" }, { "titulo": "Sulloway (1982), Darwin and his finches: the evolution of a legend", "url": "https://darwin-online.org.uk/converted/Ancillary/1982_SullowayFinches_A86.html" }]
     },
     {
@@ -124,6 +125,7 @@ window.CRONOGRAFIA = {
       "inicio": "1858-02", "aprox": true,
       "carril": "ideas", "importancia": 2,
       "texto": "Desde las Molucas (fechado en Ternate, aunque probablemente lo escribió en la isla de Gilolo), Wallace envía a Darwin un ensayo en el que explica, de forma independiente, la misma idea en la que Darwin trabajaba desde hacía veinte años: la selección natural.",
+      "imagen": {"src": "media/ternate.webp", "alt": "Litografía del siglo XIX de la isla de Ternate, un volcán humeante junto al mar", "autor": "Josias Cornelis Rappard (Wereldmuseum Amsterdam)", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Uitzicht_op_Ternate_TMnr_3728-865.jpg"},
       "fuentes": [{ "titulo": "Alfred Russel Wallace (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Alfred_Russel_Wallace" }]
     },
     {
@@ -132,6 +134,7 @@ window.CRONOGRAFIA = {
       "inicio": "1858-07-01",
       "carril": "ideas", "importancia": 2,
       "texto": "Charles Lyell y Joseph Hooker organizan la lectura conjunta de los textos de Darwin y de Wallace en la Sociedad Linneana de Londres. Es la primera presentación pública de la teoría de la selección natural, y pasa casi desapercibida.",
+      "imagen": {"src": "media/linnean-1858.webp", "alt": "Primera página del artículo conjunto de Darwin y Wallace, leído el 1 de julio de 1858", "autor": "Charles Darwin y Alfred Russel Wallace", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:1858-Darwin-Species.jpg"},
       "fuentes": [{ "titulo": "Alfred Russel Wallace (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Alfred_Russel_Wallace" }]
     },
     {
@@ -176,6 +179,7 @@ window.CRONOGRAFIA = {
       "inicio": "1892",
       "carril": "herencia", "importancia": 1,
       "texto": "August Weismann sostiene que la herencia pasa solo por las células reproductoras, separadas del resto del cuerpo. Lo que el cuerpo adquiere en vida no se transmite. Con ello rechaza la herencia de los caracteres adquiridos, aunque esa idea conservó defensores hasta bien entrado el siglo XX.",
+      "imagen": {"src": "media/weismann.webp", "alt": "Esquema de la teoría de Weismann: el germoplasma pasa de una generación a otra y de él se desarrolla cada vez el resto del cuerpo, el soma", "autor": "Ian Alexander; traducción de Senda1234", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Weismann%27s_Germ_Plasm-es.svg"},
       "fuentes": [{ "titulo": "August Weismann (Wikipedia)", "url": "https://es.wikipedia.org/wiki/August_Weismann" }]
     },
     {
@@ -184,6 +188,7 @@ window.CRONOGRAFIA = {
       "inicio": "1900",
       "carril": "herencia", "importancia": 2,
       "texto": "Hugo de Vries, Carl Correns y Erich von Tschermak publican en 1900 cruces que confirman los resultados de Mendel y dan a conocer su trabajo. Nace la genética.",
+      "imagen": {"src": "media/redescubrimiento.webp", "alt": "Retrato de Hugo de Vries", "autor": "Autor desconocido", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Portrait_of_Hugo_de_Vries.jpg"},
       "fuentes": [{ "titulo": "Gregor Mendel (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Gregor_Mendel" }]
     },
     {
@@ -192,6 +197,7 @@ window.CRONOGRAFIA = {
       "inicio": "1908",
       "carril": "herencia", "importancia": 1,
       "texto": "Godfrey Hardy y Wilhelm Weinberg demuestran, por separado, que en una población grande sin selección, mutación ni migración las frecuencias de los alelos se mantienen de una generación a otra. Esa referencia de equilibrio permite medir cuándo una población está evolucionando y es la base de la genética de poblaciones.",
+      "imagen": {"src": "media/hardy-weinberg.webp", "alt": "Gráfico de la ley de Hardy-Weinberg: frecuencia de los genotipos AA, Aa y aa según la de los alelos", "autor": "Johnuniq", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Hardy-Weinberg.svg"},
       "fuentes": [{ "titulo": "Ley de Hardy-Weinberg (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Ley_de_Hardy-Weinberg" }]
     },
     {
@@ -209,6 +215,7 @@ window.CRONOGRAFIA = {
       "inicio": "1930",
       "carril": "herencia", "importancia": 1,
       "texto": "En *La teoría genética de la selección natural*, Ronald Fisher demuestra con matemáticas que la herencia mendeliana y la selección natural son compatibles. Junto con J. B. S. Haldane y Sewall Wright funda la genética de poblaciones.",
+      "imagen": {"src": "media/fisher.webp", "alt": "Fotografía de Ronald Fisher en 1952", "autor": "Barry Eagel", "licencia": "CC BY-SA 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Ronald_Aylmer_Fisher_1952.jpg"},
       "fuentes": [{ "titulo": "Genética de poblaciones (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Gen%C3%A9tica_de_poblaciones" }]
     },
     {
@@ -217,6 +224,7 @@ window.CRONOGRAFIA = {
       "inicio": "1937",
       "carril": "ideas", "importancia": 2,
       "texto": "Theodosius Dobzhansky lleva la genética de poblaciones a las poblaciones naturales y explica cómo surgen especies nuevas. El libro abre la **síntesis moderna** de la evolución.",
+      "imagen": {"src": "media/dobzhansky-1937.webp", "alt": "Fotografía de Theodosius Dobzhansky en Brasil, en 1943", "autor": "Autor desconocido", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Dobzhansky_no_Brasil_em_1943.jpg"},
       "fuentes": [{ "titulo": "Theodosius Dobzhansky (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Theodosius_Dobzhansky" }]
     },
     {
@@ -225,6 +233,7 @@ window.CRONOGRAFIA = {
       "inicio": "1942",
       "carril": "ideas", "importancia": 2,
       "texto": "Julian Huxley le pone nombre con *Evolución: la síntesis moderna*, y Ernst Mayr define la especie como un grupo de poblaciones que pueden cruzarse entre sí y están aisladas reproductivamente de otros grupos. Con George G. Simpson (1944) se suma la paleontología, y genética, paleontología y sistemática quedan unidas en una sola teoría.",
+      "imagen": {"src": "media/sintesis-1942.webp", "alt": "Fotografía de Julian Huxley en 1964", "autor": "Autor desconocido; Anefo (Archivo Nacional de los Países Bajos)", "licencia": "CC BY-SA 3.0 nl", "fuente": "https://commons.wikimedia.org/wiki/File:Julian_Huxley_1964.jpg"},
       "fuentes": [{ "titulo": "Síntesis evolutiva moderna (Wikipedia)", "url": "https://es.wikipedia.org/wiki/S%C3%ADntesis_evolutiva_moderna" }]
     },
     {
@@ -232,8 +241,9 @@ window.CRONOGRAFIA = {
       "titulo": "La doble hélice del ADN",
       "inicio": "1953-04-25",
       "carril": "herencia", "importancia": 3,
-      "texto": "James Watson y Francis Crick publican en *Nature* la estructura del ADN, apoyándose en las imágenes de difracción de rayos X de Rosalind Franklin y Maurice Wilkins. La doble hélice explica cómo se copia la información hereditaria y cómo pueden aparecer mutaciones.",
+      "texto": "James Watson y Francis Crick publican en *Nature* la estructura del ADN, apoyándose en las imágenes de difracción de rayos X de Rosalind Franklin y Maurice Wilkins. La doble hélice explica cómo se copia la información hereditaria y cómo pueden aparecer mutaciones. En 1958, Matthew Meselson y Franklin Stahl comprobaron que cada copia conserva una de las dos cadenas originales.",
       "imagen": {"src": "media/adn.webp", "alt": "Esquema de la doble hélice del ADN con sus pares de bases", "autor": "Michael Ströck", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:DNA_Overview.png"},
+      "video": "https://www.youtube.com/watch?v=u-X6CdHvT-Q", "videoTitulo": "El método científico, con el experimento de Meselson y Stahl",
       "fuentes": [{ "titulo": "Watson y Crick (1953), Nature 171: 737-738", "url": "https://doi.org/10.1038/171737a0" }]
     },
     {
@@ -242,6 +252,8 @@ window.CRONOGRAFIA = {
       "inicio": "1967",
       "carril": "ideas", "importancia": 2,
       "texto": "Lynn Margulis recupera y fundamenta una idea de Konstantín Merezhkovski (1905): las mitocondrias y los cloroplastos fueron bacterias que vivían dentro de otras células. Rechazada al principio, la **endosimbiosis** se confirma en los años setenta y ochenta al comparar el ADN y el ARN ribosómico de esos orgánulos con los de bacterias.",
+      "imagen": {"src": "media/margulis.webp", "alt": "Lynn Margulis durante una conferencia en 2005", "autor": "Javier Pedreira", "licencia": "CC BY 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Lynn_Margulis_2005.jpg"},
+      "video": "https://www.youtube.com/watch?v=nE2NX9SwNj4", "videoTitulo": "La teoría endosimbiótica: el origen de las mitocondrias y los cloroplastos",
       "fuentes": [{ "titulo": "Endosimbiosis seriada (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Endosimbiosis_seriada" }]
     },
     {
@@ -250,6 +262,7 @@ window.CRONOGRAFIA = {
       "inicio": "1968",
       "carril": "herencia", "importancia": 1,
       "texto": "Motoo Kimura propone que la mayoría de los cambios que se fijan en el ADN y las proteínas no son ni buenos ni malos y se extienden por azar (**deriva genética**). La selección natural no es el único motor de la evolución molecular.",
+      "imagen": {"src": "media/kimura.webp", "alt": "Fotografía de Motoo Kimura en 1986", "autor": "Autor desconocido; en Kumar y Gojobori (2023)", "licencia": "CC BY 4.0", "fuente": "https://commons.wikimedia.org/wiki/File:Motoo_Kimura_(1986)_(cropped).png"},
       "fuentes": [{ "titulo": "Teoría neutralista de la evolución molecular (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Teor%C3%ADa_neutralista_de_la_evoluci%C3%B3n_molecular" }]
     },
     {
@@ -258,6 +271,7 @@ window.CRONOGRAFIA = {
       "inicio": "1972",
       "carril": "ideas", "importancia": 1,
       "texto": "Niles Eldredge y Stephen Jay Gould proponen que muchas especies permanecen casi sin cambios durante largos periodos y cambian en intervalos relativamente breves, lo que explicaría por qué el registro fósil muestra pocas formas intermedias.",
+      "imagen": {"src": "media/equilibrio-puntuado.webp", "alt": "Dos árboles comparados: en el gradualismo las ramas se separan poco a poco; en el equilibrio puntuado o interrumpido, de golpe, y después apenas cambian", "autor": "Miguel Chavez, wooptoo y PePeEfe", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Equilibrio_interrumpido.svg"},
       "fuentes": [{ "titulo": "Equilibrio puntuado (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Equilibrio_puntuado" }]
     },
     {
@@ -266,6 +280,7 @@ window.CRONOGRAFIA = {
       "inicio": "1973",
       "carril": "ideas", "importancia": 1,
       "texto": "Dobzhansky publica un ensayo cuyo título resume el papel de la evolución en las ciencias de la vida: *Nada tiene sentido en biología si no es a la luz de la evolución*.",
+      "imagen": {"src": "media/nada-tiene-sentido.webp", "alt": "Mosaico de la Universidad de Notre Dame con una doble hélice y la frase de Dobzhansky en inglés", "autor": "SteveMcCluskey", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Dobzhansky_Evolution_Notre_Dame.jpg"},
       "fuentes": [{ "titulo": "Theodosius Dobzhansky (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Theodosius_Dobzhansky" }]
     },
     {
@@ -283,6 +298,7 @@ window.CRONOGRAFIA = {
       "inicio": "1977",
       "carril": "pruebas", "importancia": 2,
       "texto": "Una sequía en la isla Daphne Major (Galápagos) deja casi solo semillas grandes y duras. Peter y Rosemary Grant, que miden a todos los pinzones de la isla, comprueban que sobreviven sobre todo los de pico más grande y que la generación siguiente nace con el pico más grande: la selección natural, medida en un solo año.",
+      "imagen": {"src": "media/grant-daphne.webp", "alt": "La isla Daphne Major, un pequeño volcán rodeado de mar, vista desde el aire", "autor": "Sam L.", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Daphne_Major_-_L.jpg"},
       "fuentes": [{ "titulo": "Boag y Grant (1981), Science 214: 82-85", "url": "https://doi.org/10.1126/science.214.4516.82" }]
     },
     {
@@ -291,6 +307,7 @@ window.CRONOGRAFIA = {
       "inicio": "1977",
       "carril": "pruebas", "importancia": 1,
       "texto": "Comparando el ARN ribosómico, Carl Woese y George Fox descubren que algunos microbios que parecían bacterias forman un linaje propio, al que llamaron arqueobacterias (**arqueas** desde 1990). El árbol de la vida pasa a tener tres grandes ramas, los dominios.",
+      "imagen": {"src": "media/arqueas.webp", "alt": "Fotografía de Carl Woese en 2004", "autor": "Don Hamerman", "licencia": "CC BY 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Carl_Woese.jpg"},
       "fuentes": [{ "titulo": "Archaea (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Archaea" }]
     },
     {
@@ -299,6 +316,7 @@ window.CRONOGRAFIA = {
       "inicio": "1984",
       "carril": "herencia", "importancia": 1,
       "texto": "Se descubre la **homeobox**, una secuencia compartida por los genes que organizan el cuerpo de moscas, ratones y personas. Es el gran impulso de la biología evolutiva del desarrollo (evo-devo): animales muy distintos usan las mismas herramientas genéticas.",
+      "imagen": {"src": "media/hox.webp", "alt": "Esquema de una mosca del vinagre: cada parte del cuerpo, del color del gen Hox que la organiza", "autor": "PhiLiP", "licencia": "Dominio público", "fuente": "https://commons.wikimedia.org/wiki/File:Hoxgenesoffruitfly.svg"},
       "fuentes": [{ "titulo": "Homeobox (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Homeobox" }]
     },
     {
@@ -307,6 +325,7 @@ window.CRONOGRAFIA = {
       "inicio": "1990-10", "fin": "2003-04",
       "carril": "herencia", "importancia": 2,
       "texto": "Un consorcio internacional lee casi todas las aproximadamente 3000 millones de letras del ADN humano (la secuencia completa, sin huecos, llegó en 2022). Comparar genomas completos se convierte en la forma más precisa de reconstruir el parentesco entre especies.",
+      "imagen": {"src": "media/genoma.webp", "alt": "Estantería llena de volúmenes con el genoma humano impreso, en la Wellcome Collection de Londres", "autor": "Russ London", "licencia": "CC BY-SA 3.0", "fuente": "https://commons.wikimedia.org/wiki/File:Wellcome_genome_bookcase.png"},
       "fuentes": [{ "titulo": "Proyecto Genoma Humano (Wikipedia)", "url": "https://es.wikipedia.org/wiki/Proyecto_Genoma_Humano" }]
     },
     {
@@ -324,6 +343,7 @@ window.CRONOGRAFIA = {
       "inicio": "2010-05-07",
       "carril": "pruebas", "importancia": 2,
       "texto": "El equipo de Svante Pääbo publica el borrador del genoma neandertal y descubre que las poblaciones humanas actuales de fuera de África conservan una pequeña parte de ADN neandertal. Pääbo recibió el Premio Nobel en 2022.",
+      "imagen": {"src": "media/neandertal.webp", "alt": "Cráneos enfrentados de un humano moderno, a la izquierda, y de un neandertal, a la derecha", "autor": "Matt Celesky; traducción de Lourdes Sada", "licencia": "CC BY-SA 2.0", "fuente": "https://commons.wikimedia.org/wiki/File:Sapiens_neanderthal_comparison_ES.png"},
       "fuentes": [{ "titulo": "Green y otros (2010), Science 328: 710-722", "url": "https://doi.org/10.1126/science.1188021" }]
     }
   ]
