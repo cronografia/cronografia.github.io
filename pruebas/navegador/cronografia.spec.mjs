@@ -169,6 +169,31 @@ test('el vídeo se ve dentro y no carga nada de YouTube hasta pulsarlo', async (
   expect(aYouTube.every((u) => u.startsWith('https://www.youtube-nocookie.com/'))).toBe(true);
 });
 
+test('los hechos con vídeo llevan su triángulo en el eje, la lista y la tira', async ({ page }) => {
+  const conVideo = ['galapagos', 'adn', 'margulis'];
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje');
+  await expect(page.locator('.cg-hecho .cg-con-video')).toHaveCount(3);
+  await expect(page.locator('.cg-hecho[data-id="adn"]')).toHaveAttribute('title', /con vídeo$/);
+  await page.goto('ejemplos/ideas-evolutivas/#vista=lista');
+  await page.reload();
+  await expect(page.locator('.cg-lista-boton:has(.cg-con-video)')).toHaveCount(3);
+  for (const id of conVideo) await expect(page.locator(`.cg-lista-boton[data-id="${id}"] .cg-con-video`)).toBeVisible();
+  await page.goto('ejemplos/ideas-evolutivas/#vista=presentacion&h=adn');
+  await page.reload();
+  await expect(page.locator('.cg-tira .cg-hecho-titulo .cg-icono')).toHaveCount(3);
+  await expect(page.locator('.cg-tira .cg-hecho[data-id="adn"]')).toHaveAttribute('aria-label', /, con vídeo$/);
+  // Sin imagen, junto a la fecha.
+  await page.goto('./');
+  const enlace = await page.evaluate(async () => {
+    const { crearEnlace } = await import('./app/enlace.js');
+    return (await crearEnlace({ formato: 'cronografia', version: 1, idioma: 'es', titulo: 'Prueba', hechos: [
+      { id: 'a', titulo: 'Con vídeo', inicio: '1969', video: 'https://youtu.be/aqz-KE-bpKQ' }, { id: 'b', titulo: 'Sin vídeo', inicio: '1980' }] })).enlace;
+  });
+  await page.goto(enlace.replace('https://cronografia.github.io/', 'http://localhost:4291/') + '&vista=eje');
+  await expect(page.locator('.cg-hecho[data-id="a"] .cg-hecho-fecha .cg-icono')).toBeVisible();
+  await expect(page.locator('.cg-hecho[data-id="b"] .cg-icono')).toHaveCount(0);
+});
+
 test('al importar, los vídeos inventados se quitan y los reales toman su título', async ({ page }) => {
   await page.route(/youtube\.com\/oembed/, (ruta) => {
     const url = decodeURIComponent(new URL(ruta.request().url()).searchParams.get('url'));

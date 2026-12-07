@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.6.1';
+  var VERSION = '1.7.0';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -27,7 +27,7 @@
       locale: 'es-ES', eje: 'Eje', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda la línea', acercar: 'Acercar', alejar: 'Alejar',
       cerrar: 'Cerrar', anterior: 'Anterior', siguiente: 'Siguiente', empezar: 'Empezar',
-      portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se carga nada de allí hasta que lo pulses.'; }, informacion: 'Información y créditos',
+      portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', conVideo: 'con vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se carga nada de allí hasta que lo pulses.'; }, informacion: 'Información y créditos',
       autoria: 'Autoría', licencia: 'Licencia', creditosImagenes: 'Imágenes',
       temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
       hechos: function (n) { return n === 1 ? '1 hecho' : n + ' hechos'; },
@@ -48,7 +48,7 @@
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
       verTodo: 'Veure tota la línia', acercar: 'Apropar', alejar: 'Allunyar',
       cerrar: 'Tancar', anterior: 'Anterior', siguiente: 'Següent', empezar: 'Començar',
-      portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se\u2019n carrega res fins que el premis.'; }, informacion: 'Informació i crèdits',
+      portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', conVideo: 'amb vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se\u2019n carrega res fins que el premis.'; }, informacion: 'Informació i crèdits',
       autoria: 'Autoria', licencia: 'Llicència', creditosImagenes: 'Imatges',
       temaOscuro: 'Canviar a tema fosc', temaClaro: 'Canviar a tema clar',
       hechos: function (n) { return n === 1 ? '1 fet' : n + ' fets'; },
@@ -69,7 +69,7 @@
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda a liña', acercar: 'Achegar', alejar: 'Afastar',
       cerrar: 'Pechar', anterior: 'Anterior', siguiente: 'Seguinte', empezar: 'Comezar',
-      portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. Non se carga nada de alí ata que o premas.'; }, informacion: 'Información e créditos',
+      portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', conVideo: 'con vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. Non se carga nada de alí ata que o premas.'; }, informacion: 'Información e créditos',
       autoria: 'Autoría', licencia: 'Licenza', creditosImagenes: 'Imaxes',
       temaOscuro: 'Cambiar a tema escuro', temaClaro: 'Cambiar a tema claro',
       hechos: function (n) { return n === 1 ? '1 feito' : n + ' feitos'; },
@@ -90,7 +90,7 @@
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
       verTodo: 'Lerro osoa ikusi', acercar: 'Hurbildu', alejar: 'Urrundu',
       cerrar: 'Itxi', anterior: 'Aurrekoa', siguiente: 'Hurrengoa', empezar: 'Hasi',
-      portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', videoAlPulsar: function (w) { return 'Jatorria: ' + w + '. Ez da handik ezer kargatzen sakatu arte.'; }, informacion: 'Informazioa eta kredituak',
+      portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', conVideo: 'bideoarekin', videoAlPulsar: function (w) { return 'Jatorria: ' + w + '. Ez da handik ezer kargatzen sakatu arte.'; }, informacion: 'Informazioa eta kredituak',
       autoria: 'Egilea', licencia: 'Lizentzia', creditosImagenes: 'Irudiak',
       temaOscuro: 'Gai ilunera aldatu', temaClaro: 'Gai argira aldatu',
       hechos: function (n) { return n + ' gertaera'; },
@@ -111,7 +111,7 @@
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
       verTodo: 'See the whole timeline', acercar: 'Zoom in', alejar: 'Zoom out',
       cerrar: 'Close', anterior: 'Previous', siguiente: 'Next', empezar: 'Start',
-      portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', videoAlPulsar: function (w) { return 'From ' + w + '. Nothing is loaded from there until you press it.'; }, informacion: 'About and credits',
+      portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', conVideo: 'with video', videoAlPulsar: function (w) { return 'From ' + w + '. Nothing is loaded from there until you press it.'; }, informacion: 'About and credits',
       autoria: 'Author', licencia: 'Licence', creditosImagenes: 'Images',
       temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
       hechos: function (n) { return n === 1 ? '1 event' : n + ' events'; },
@@ -778,8 +778,8 @@
       b.style.setProperty('--cg-color', h.carril.color);
       var fecha = textoFechasHecho(h, T);
       // En la tira compacta solo se ve el título: el nombre lo lleva delante, y luego la fecha.
-      if (self.compacto) b.setAttribute('aria-label', h.titulo + ', ' + fecha);
-      b.title = fecha + ' · ' + h.titulo;
+      if (self.compacto) b.setAttribute('aria-label', h.titulo + ', ' + fecha + (h.video ? ', ' + T.conVideo : ''));
+      b.title = fecha + ' · ' + h.titulo + (h.video ? ' · ' + T.conVideo : '');
       if (h.imagen && !self.compacto) {
         var marco = crear('span', 'cg-hecho-img');
         var img = document.createElement('img');
@@ -789,12 +789,20 @@
         img.decoding = 'async';
         img.draggable = false;
         marco.appendChild(img);
+        if (h.video) marco.appendChild(marcaVideo());
         b.appendChild(marco);
         b.classList.add('cg-con-img');
       }
       var txt = crear('span', 'cg-hecho-txt');
-      if (!self.compacto) txt.appendChild(crear('span', 'cg-hecho-fecha', textoFechaCorta(h, T)));
-      txt.appendChild(crear('span', 'cg-hecho-titulo', h.titulo));
+      var rotuloFecha = self.compacto ? null : crear('span', 'cg-hecho-fecha', textoFechaCorta(h, T));
+      var rotuloTitulo = crear('span', 'cg-hecho-titulo', h.titulo);
+      if (rotuloFecha) txt.appendChild(rotuloFecha);
+      txt.appendChild(rotuloTitulo);
+      if (h.video) {
+        // Sin miniatura, el triángulo va delante de la fecha (en la tira, del título).
+        if (self.compacto || !h.imagen) (rotuloFecha || rotuloTitulo).insertAdjacentHTML('afterbegin', icono('video'));
+        if (!self.compacto) txt.appendChild(crear('span', 'cg-solo-lector', ', ' + T.conVideo));
+      }
       b.appendChild(txt);
       b.addEventListener('click', function (ev) {
         if (self.arrastrado) { ev.preventDefault(); return; }
@@ -1493,6 +1501,13 @@
     return null;
   }
 
+  /* Triángulo en la esquina de la miniatura de un hecho con vídeo. */
+  function marcaVideo() {
+    var s = crear('span', 'cg-con-video');
+    s.innerHTML = icono('video');
+    return s;
+  }
+
   function nombreWeb(url) {
     var m = /^https?:\/\/(?:www\.)?([^\/?#:]+)/i.exec(url);
     return m ? m[1] : url;
@@ -1921,12 +1936,18 @@
       if (h.imagen) {
         var img = document.createElement('img');
         img.src = h.imagen.src; img.alt = ''; img.loading = 'lazy'; img.className = 'cg-lista-img';
-        b.appendChild(img);
+        var marco = crear('span', 'cg-lista-marco');
+        marco.appendChild(img);
+        if (h.video) marco.appendChild(marcaVideo());
+        b.appendChild(marco);
       }
       var txt = crear('span', 'cg-lista-txt');
-      txt.appendChild(crear('span', 'cg-lista-fecha', textoFechasHecho(h, T)));
+      var rotuloFecha = crear('span', 'cg-lista-fecha', textoFechasHecho(h, T));
+      if (h.video && !h.imagen) rotuloFecha.insertAdjacentHTML('afterbegin', icono('video'));
+      txt.appendChild(rotuloFecha);
       txt.appendChild(crear('span', 'cg-lista-titulo', h.titulo));
       if (h.carril.nombre) txt.appendChild(crear('span', 'cg-lista-carril', h.carril.nombre));
+      if (h.video) { txt.appendChild(crear('span', 'cg-solo-lector', ', ' + T.conVideo)); b.title = T.conVideo; }
       b.appendChild(txt);
       b.addEventListener('click', function () { self.abrirFicha(h); });
       li.appendChild(b);

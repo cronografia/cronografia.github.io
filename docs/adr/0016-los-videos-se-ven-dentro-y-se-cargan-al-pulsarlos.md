@@ -32,6 +32,11 @@ internet.
 - **La página de un enlace no comprueba nada:** si lo hiciera, cada persona que
   abriese el enlace avisaría a esas webs antes de pulsar. Un vídeo inventado se
   ve allí como un recuadro que, al pulsarlo, muestra el error de su web.
+- **Se ve cuáles llevan vídeo** (07-12-2026; Juanjo: «no se ve cuales llevan videos
+  y cuales no»): un triángulo en la esquina de la miniatura, en el eje y en la
+  lista; sin miniatura, junto a la fecha; en la tira de la presentación, delante
+  del título. Quien usa un lector de pantalla oye «con vídeo». La imagen PNG y la
+  hoja impresa no lo llevan, porque allí no se puede pulsar.
 - `/ia` pide un vídeo cuando haya uno que muestre el hecho, solo con la dirección
   comprobada y de una fuente fiable.
 

@@ -2,6 +2,12 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.7.0] - 2026-12-07
+
+- Se ve qué hechos llevan vídeo: un triángulo en la esquina de su imagen, en el eje
+  y en la lista, o junto a la fecha si no tienen imagen; en la tira de la
+  presentación, delante del título.
+
 ## [1.6.1] - 2026-12-07
 
 - El ejemplo «Las ideas evolutivas» lleva imagen en todos sus hechos (eran 19 de 36)
