@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.7.0';
+  var VERSION = '1.7.1';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -1030,7 +1030,8 @@
    * Reparto de los hechos en filas (horizontal) o columnas (vertical).
    * Se coloca primero lo más importante; lo que no cabe queda oculto y se
    * marca con un punto que acerca al pulsarlo. El reparto depende solo del
-   * zoom, no del desplazamiento, para que nada salte mientras se arrastra.
+   * zoom, no del desplazamiento, para que nada salte mientras se arrastra, ni
+   * del hecho abierto, para que al pulsar uno no cambie de sitio (ADR 6).
    */
   Eje.prototype.disponer = function () {
     var g = this.geometria();
@@ -1071,32 +1072,47 @@
       return grupos[0];
     }
 
-    var seleccion = this.seleccion;
     var orden = this.modelo.hechos.slice().sort(function (a, b) {
-      if (a.id === seleccion) return -1;
-      if (b.id === seleccion) return 1;
       return b.importancia - a.importancia || a.t0 - b.t0;
     });
 
     var colocados = {}, ocultos = {};
-    orden.forEach(function (h) {
-      var gr = grupoDe(h);
+    function tramo(h) {
       var ini = (h.esPeriodo ? h.t0 : h.t) * escala;
       var finP = h.esPeriodo ? h.t1 * escala : ini;
-      var fin = Math.max(ini + largoTarjeta, finP) + separacion;
+      return [ini, Math.max(ini + largoTarjeta, finP) + separacion, h];
+    }
+    orden.forEach(function (h) {
+      var gr = grupoDe(h);
+      var t = tramo(h), ini = t[0], fin = t[1];
       for (var i = 0; i < gr.huecos; i++) {
         var libre = true, lista = gr.ocupado[i];
         for (var j = 0; j < lista.length; j++) {
           if (ini < lista[j][1] && fin > lista[j][0]) { libre = false; break; }
         }
         if (libre) {
-          lista.push([ini, fin]);
+          lista.push(t);
           colocados[h.id] = { grupo: gr, hueco: i };
           return;
         }
       }
       ocultos[h.id] = { grupo: gr };
     });
+
+    // El hecho abierto se ve siempre: si no cabía, entra en la fila donde tapa
+    // menos (menos hechos y, a igualdad, menos importantes) y solo esos se ocultan.
+    var abierto = this.seleccion && ocultos[this.seleccion] && this.modelo.porId[this.seleccion];
+    if (abierto) {
+      var grupo = grupoDe(abierto), ta = tramo(abierto), mejor = null;
+      grupo.ocupado.forEach(function (lista, i) {
+        var tapados = lista.filter(function (o) { return ta[0] < o[1] && ta[1] > o[0]; });
+        var peso = tapados.reduce(function (s, o) { return s + 100 + o[2].importancia; }, 0);
+        if (!mejor || peso < mejor.peso) mejor = { hueco: i, peso: peso, tapados: tapados };
+      });
+      mejor.tapados.forEach(function (o) { delete colocados[o[2].id]; ocultos[o[2].id] = { grupo: grupo }; });
+      delete ocultos[abierto.id];
+      colocados[abierto.id] = { grupo: grupo, hueco: mejor.hueco };
+    }
 
     this.cacheDisposicion = {
       clave: clave, grupos: grupos, juntos: juntos, colocados: colocados, ocultos: ocultos,
@@ -2716,7 +2732,7 @@
   /* ======================================================================
    * El paquete (ADR 2): lo hace el visor, en sus páginas y para el editor.
    * ==================================================================== */
-  var PLANTILLA = "<!doctype html>\n<html lang=\"{{IDIOMA}}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"generator\" content=\"Cronografía {{VERSION}}\">\n<title>{{TITULO}}</title>\n<link rel=\"stylesheet\" href=\"visor.css\">\n<link rel=\"stylesheet\" href=\"estilo.css\">\n<style>html, body { margin: 0; height: 100%; } #cronografia { height: 100%; }</style>\n</head>\n<body>\n<div id=\"cronografia\"></div>\n<noscript><p style=\"padding:20px;font-family:sans-serif\">Para ver esta línea de tiempo hay que activar JavaScript.</p></noscript>\n<script src=\"datos.js\"></script>\n<script src=\"visor.js\"></script>\n<script>Cronografia.montar(document.getElementById('cronografia'), window.CRONOGRAFIA);</script>\n</body>\n</html>\n";
+  var PLANTILLA = "<!doctype html>\n<html lang=\"{{IDIOMA}}\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"generator\" content=\"Cronografía {{VERSION}}\">\n<title>{{TITULO}}</title>\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f6f3'/%3E%3Crect x='1' y='14.5' width='30' height='3' rx='1.5' fill='%23a9a9a7'/%3E%3Crect x='3' y='3' width='17' height='8' rx='2.5' fill='%233b82f6'/%3E%3Crect x='12' y='21' width='17' height='8' rx='2.5' fill='%23e4572e'/%3E%3Ccircle cx='8' cy='16' r='4' fill='%2317a398'/%3E%3Ccircle cx='24' cy='16' r='4' fill='%233b82f6'/%3E%3C/svg%3E\">\n<link rel=\"stylesheet\" href=\"visor.css\">\n<link rel=\"stylesheet\" href=\"estilo.css\">\n<style>html, body { margin: 0; height: 100%; } #cronografia { height: 100%; }</style>\n</head>\n<body>\n<div id=\"cronografia\"></div>\n<noscript><p style=\"padding:20px;font-family:sans-serif\">Para ver esta línea de tiempo hay que activar JavaScript.</p></noscript>\n<script src=\"datos.js\"></script>\n<script src=\"visor.js\"></script>\n<script>Cronografia.montar(document.getElementById('cronografia'), window.CRONOGRAFIA);</script>\n</body>\n</html>\n";
 
   function escaparHtmlPlantilla(t) {
     return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });

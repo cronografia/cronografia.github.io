@@ -2,6 +2,13 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.7.1] - 2026-12-07
+
+- Al pulsar un hecho, su tarjeta se queda donde estaba y las demás no se mueven.
+  Antes subía a la primera fila y el resto se recolocaba.
+- La pestaña del navegador muestra el icono de Cronografía también en el ejemplo, en
+  los paquetes zip y en las instrucciones para la IA, y se distingue mejor.
+
 ## [1.7.0] - 2026-12-07
 
 - Se ve qué hechos llevan vídeo: un triángulo en la esquina de su imagen, en el eje

@@ -169,6 +169,44 @@ test('el vídeo se ve dentro y no carga nada de YouTube hasta pulsarlo', async (
   expect(aYouTube.every((u) => u.startsWith('https://www.youtube-nocookie.com/'))).toBe(true);
 });
 
+test('al pulsar un hecho ninguna tarjeta cambia de fila, y uno oculto se abre a la vista', async ({ page }) => {
+  // La posición transversal de cada tarjeta visible (la fila; en el móvil, la columna).
+  const filas = () => page.evaluate(() => {
+    const v = !!document.querySelector('.cg-eje.cg-vertical, .cg-vertical .cg-eje, .cg-vertical');
+    const r = {};
+    document.querySelectorAll('.cg-hecho').forEach((e) => {
+      const m = /translate\((-?\d+)px, ?(-?\d+)px\)/.exec(e.style.transform);
+      if (m && e.style.display !== 'none') r[e.dataset.id] = +m[v ? 1 : 2];
+    });
+    return r;
+  });
+  const comparar = (a, b) => Object.keys(a).filter((k) => k in b && a[k] !== b[k]);
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje');
+  await page.waitForTimeout(800);
+  const antes = await filas();
+  const rotulos = Object.keys(antes);
+  expect(rotulos.length).toBeGreaterThan(5);
+  for (const id of ['malthus', 'lamarck', 'beagle', 'mendel'].filter((x) => x in antes)) {
+    await page.locator(`.cg-hecho[data-id="${id}"]`).dispatchEvent('click');
+    await page.waitForTimeout(900);
+    const durante = await filas();
+    expect(comparar(antes, durante), id).toEqual([]);
+    expect(id in durante).toBe(true);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+  }
+  // Un hecho oculto, abierto con «Siguiente» desde el de antes, se ve; los demás no cambian de fila.
+  const ids = await page.evaluate(() => window.CRONOGRAFIA.hechos.map((h) => h.id));
+  const oculto = ids.find((x, i) => i > 3 && !(x in antes) && ids[i - 1] in antes);
+  await page.locator(`.cg-hecho[data-id="${ids[ids.indexOf(oculto) - 1]}"]`).dispatchEvent('click');
+  await page.waitForTimeout(900);
+  await page.locator('.cg-panel').getByRole('button', { name: 'Siguiente' }).click();
+  await expect(page.locator('.cg-hecho.cg-activo')).toHaveAttribute('data-id', oculto);
+  await page.waitForTimeout(900);
+  await expect(page.locator(`.cg-hecho[data-id="${oculto}"]`)).toBeVisible();
+  expect(comparar(antes, await filas())).toEqual([]);
+});
+
 test('los hechos con vídeo llevan su triángulo en el eje, la lista y la tira', async ({ page }) => {
   const conVideo = ['galapagos', 'adn', 'margulis'];
   await page.goto('ejemplos/ideas-evolutivas/#vista=eje');

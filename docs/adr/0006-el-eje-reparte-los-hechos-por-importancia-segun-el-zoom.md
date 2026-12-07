@@ -10,10 +10,14 @@ y deja una marca donde hay más; TimelineJS los apila en filas.
 ## Decisión
 
 - Cada carril tiene tantas filas como caben en su alto (en vertical, columnas).
-  Se colocan primero el hecho abierto y luego los de mayor `importancia`; lo que
-  no cabe queda oculto y se marca con un punto que acerca al pulsarlo.
-- El reparto depende solo del zoom, no del desplazamiento, para que nada salte
-  mientras se arrastra.
+  Se colocan primero los de mayor `importancia`; lo que no cabe queda oculto y se
+  marca con un punto que acerca al pulsarlo.
+- El reparto depende solo del zoom, no del desplazamiento ni del hecho abierto,
+  para que nada salte al arrastrar ni al pulsar un hecho. Hasta la 1.7.0 el hecho
+  abierto se colocaba el primero y subía a la primera fila (07-12-2026; Juanjo:
+  «es un poco desconcertante porque cambia la linea de tiempo»).
+- El hecho abierto se ve siempre: si estaba oculto, entra en la fila donde tapa
+  menos hechos, y solo esos pasan a ser un punto mientras está abierto.
 - Si los carriles no caben por separado, se juntan en un solo grupo y aparece
   una leyenda de colores encima.
 - En pantallas estrechas y verticales (móvil), el eje pasa a vertical.

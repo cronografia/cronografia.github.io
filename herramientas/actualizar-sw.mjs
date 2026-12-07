@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const carpetas = ['app', 'visor', 'ia', 'ver', 'iconos', 'ejemplos'];
-const sueltos = ['index.html', 'manifest.webmanifest'];
+const sueltos = ['index.html', 'favicon.ico', 'manifest.webmanifest'];
 const archivos = [];
 function recorrer(d) {
   for (const n of readdirSync(join(raiz, d)).sort()) {

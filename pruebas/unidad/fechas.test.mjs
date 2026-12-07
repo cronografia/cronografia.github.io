@@ -50,3 +50,13 @@ test('el ejemplo se lee entero', () => {
   assert.equal(m.carriles.length, 3);
   assert.equal(m.eras.length, 4);
 });
+
+test('todas las páginas llevan icono para la pestaña, también la de los paquetes', () => {
+  for (const p of ['index.html', 'ver/index.html', ...['', 'ca/', 'gl/', 'eu/', 'en/'].flatMap((l) => ['ayuda/' + l + 'index.html', 'ia/' + l + 'index.html'])]) {
+    const html = readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
+    const m = /<link rel="icon" href="([^"]+)"/.exec(html);
+    assert.ok(m, p);
+    readFileSync(new URL(m[1], new URL('../../' + p, import.meta.url)));
+  }
+  assert.match(I.rellenarPlantilla({ titulo: 'x' }), /<link rel="icon" type="image\/svg\+xml" href="data:image\/svg\+xml,/);
+});
