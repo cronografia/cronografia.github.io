@@ -424,6 +424,96 @@ function guardarPendientes(id, buscar) {
 }
 
 /* ========================================================================
+ * Guardar o compartir: el menú del editor y de la vista (ADR 11 y 18).
+ * datos() y visor() dan la línea y el visor de quien lo usa; antesDeImprimir,
+ * lo que haya que poner al día antes de imprimir.
+ * ====================================================================== */
+class Compartir {
+  constructor(id, datos, visor, antesDeImprimir) {
+    this.id = id;
+    this.datos = datos;
+    this.visor = visor;
+    this.antesDeImprimir = antesDeImprimir || (() => {});
+    this.menu = null;
+  }
+
+  alternar(boton) {
+    if (this.menu) { this.cerrar(); return; }
+    const datos = this.datos();
+    const opcion = (icon, rotulo, ayuda, accion, aviso) => el('button', {
+      type: 'button', role: 'menuitem', clase: 'ap-menu-opcion',
+      alclick: () => { this.cerrar(); accion(); }
+    }, icono(icon), el('span', {}, el('strong', { texto: rotulo }), el('small', { texto: ayuda }),
+      aviso ? el('small', { clase: 'ap-menu-aviso', texto: aviso }) : null));
+    // Cuántas fotos subidas desde el equipo se quedarían fuera del enlace (ADR 11).
+    const fuera = datos.hechos.filter((h) => h.imagen && h.imagen.src && !/^https?:/i.test(h.imagen.src) &&
+      !/^https:\/\/commons\.wikimedia\.org\/wiki\/(File|Archivo):/i.test(h.imagen.fuente || '')).length;
+    const menu = el('div', { clase: 'ap-menu', role: 'menu' },
+      opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
+      opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace(), fuera ? T.fotosFuera(fuera) : null),
+      navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
+      opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()),
+      opcion('imagen', T.imagenPNG, T.imagenPNGAyuda, () => this.visor().guardarImagen()),
+      opcion('imprimir', T.imprimir, T.imprimirAyuda, () => { this.antesDeImprimir(); this.visor().imprimir(); }));
+    boton.after(menu);
+    boton.setAttribute('aria-expanded', 'true');
+    this.boton = boton;
+    this.menu = menu;
+    menu.querySelector('button').focus();
+    this.alCerrar = (ev) => {
+      if (ev.type === 'keydown' && ev.key !== 'Escape') return;
+      if (ev.type === 'click' && menu.contains(ev.target)) return;
+      if (ev.type === 'keydown') ev.stopPropagation();
+      this.cerrar();
+    };
+    // Escape vale desde el primer momento; el clic fuera, después del que lo ha abierto.
+    document.addEventListener('keydown', this.alCerrar, true);
+    setTimeout(() => { if (this.menu === menu) document.addEventListener('click', this.alCerrar); }, 0);
+  }
+
+  cerrar() {
+    if (!this.menu) return;
+    this.menu.remove();
+    this.menu = null;
+    this.boton.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('click', this.alCerrar);
+    document.removeEventListener('keydown', this.alCerrar, true);
+  }
+
+  async copiarEnlace() {
+    const r = await crearEnlace(this.datos());
+    await copiarTexto(r.enlace);
+    avisar(T.enlaceCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : '') + (r.enlace.length > 60000 ? T.enlaceLargo : ''),
+      { rotulo: T.abrirEnlace, hacer: () => window.open(r.enlace, '_blank', 'noopener') });
+  }
+
+  async enviarEnlace() {
+    const r = await crearEnlace(this.datos());
+    try { await navigator.share({ title: this.datos().titulo, url: r.enlace }); } catch (e) { /* cancelado */ }
+  }
+
+  async copiarIncrustar() {
+    const r = await crearEnlace(this.datos());
+    await copiarTexto(codigoIncrustar(r.enlace, this.datos().titulo));
+    avisar(T.codigoCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : ''));
+  }
+
+  async descargarPaquete() {
+    avisar(T.preparandoPaquete);
+    try {
+      const datos = this.datos();
+      const blobs = new Map();
+      for (const m of await almacen.listarMedios(this.id)) blobs.set(m.ruta, m.blob);
+      const { bytes, nombre, fuera } = await crearPaquete(datos, blobs, datos.estiloCss || null);
+      descargarArchivo(bytes, nombre);
+      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)) + ' ' + T.comoVerla + (fuera ? ' ' + T.imagenesFuera(fuera) : ''), null, true);
+    } catch (e) {
+      avisar(T.error + ((e && e.message) || e));
+    }
+  }
+}
+
+/* ========================================================================
  * Ver: la línea entera con el visor, sin el editor. «Editar» lleva al editor
  * en el mismo sitio (vista, zona y hecho abierto).
  * ====================================================================== */
@@ -453,17 +543,20 @@ async function abrirVista(id) {
     g.modoMovil = 'editar';
     localStorage.setItem(clave, JSON.stringify(g));
   };
-  C.montar(caja, registro.datos, {
+  let visorVista = null;
+  const compartir = new Compartir(id, () => registro.datos, () => visorVista);
+  visorVista = C.montar(caja, registro.datos, {
     enDireccion: false,
     estado: estado || undefined,
     resolverMedia: (ruta) => medios.get(ruta),
     alCambiarEstado: (e) => { estado = e; },
     botones: [
       { icono: 'atras', titulo: T.volver, alPrincipio: true, alPulsar: () => { location.hash = '#/'; } },
-      { icono: 'lapiz', texto: T.verEditar, titulo: T.editarLineaAyuda, alPulsar: () => { recordar(); location.hash = '#/editar/' + id; } }
+      { icono: 'lapiz', texto: T.verEditar, titulo: T.editarLineaAyuda, alPulsar: () => { recordar(); location.hash = '#/editar/' + id; } },
+      { icono: 'compartir', titulo: T.compartir, menu: true, alPulsar: (ev) => { ev.stopPropagation(); compartir.alternar(ev.currentTarget); } }
     ]
   });
-  vista = { cerrar() { recordar(); for (const u of medios.values()) URL.revokeObjectURL(u); } };
+  vista = { cerrar() { compartir.cerrar(); recordar(); for (const u of medios.values()) URL.revokeObjectURL(u); } };
 }
 
 /* ========================================================================
@@ -497,6 +590,8 @@ class Editor {
     this.estadoPrevia = guardado.previa || null;
     this.modoMovil = guardado.modoMovil || 'editar';
     this.busqueda = '';
+    this.compartir = new Compartir(id, () => this.datos, () => this.visor,
+      () => { clearTimeout(this.temporizadorPrevia); this.visor.actualizar(this.datos); });
     this.construir();
   }
 
@@ -695,78 +790,10 @@ class Editor {
     this.rellenarImagenes();
   }
 
-  /* --- Compartir: un solo botón con todas las formas (ADR 11) --- */
-  alternarMenuCompartir() {
-    if (this.menuCompartir) { this.cerrarMenuCompartir(); return; }
-    const opcion = (icon, rotulo, ayuda, accion, aviso) => el('button', {
-      type: 'button', role: 'menuitem', clase: 'ap-menu-opcion',
-      alclick: () => { this.cerrarMenuCompartir(); accion(); }
-    }, icono(icon), el('span', {}, el('strong', { texto: rotulo }), el('small', { texto: ayuda }),
-      aviso ? el('small', { clase: 'ap-menu-aviso', texto: aviso }) : null));
-    // Cuántas fotos subidas desde el equipo se quedarían fuera del enlace (ADR 11).
-    const fuera = this.datos.hechos.filter((h) => h.imagen && h.imagen.src && !/^https?:/i.test(h.imagen.src) &&
-      !/^https:\/\/commons\.wikimedia\.org\/wiki\/(File|Archivo):/i.test(h.imagen.fuente || '')).length;
-    const menu = el('div', { clase: 'ap-menu', role: 'menu' },
-      opcion('descargar', T.paquete, T.paqueteAyuda, () => this.descargarPaquete()),
-      opcion('enlace', T.enlaceVer, T.enlaceVerAyuda, () => this.copiarEnlace(), fuera ? T.fotosFuera(fuera) : null),
-      navigator.share ? opcion('enviar', T.enviar, T.enviarAyuda, () => this.enviarEnlace()) : null,
-      opcion('codigo', T.incrustar, T.incrustarAyuda, () => this.copiarIncrustar()),
-      opcion('imagen', T.imagenPNG, T.imagenPNGAyuda, () => this.visor.guardarImagen()),
-      opcion('imprimir', T.imprimir, T.imprimirAyuda, () => { clearTimeout(this.temporizadorPrevia); this.visor.actualizar(this.datos); this.visor.imprimir(); }));
-    this.botonCompartir.after(menu);
-    this.botonCompartir.setAttribute('aria-expanded', 'true');
-    this.menuCompartir = menu;
-    menu.querySelector('button').focus();
-    this.alCerrarMenu = (ev) => {
-      if (ev.type === 'keydown' && ev.key !== 'Escape') return;
-      if (ev.type === 'click' && menu.contains(ev.target)) return;
-      this.cerrarMenuCompartir();
-    };
-    setTimeout(() => {
-      document.addEventListener('click', this.alCerrarMenu);
-      document.addEventListener('keydown', this.alCerrarMenu);
-    }, 0);
-  }
-
-  cerrarMenuCompartir() {
-    if (!this.menuCompartir) return;
-    this.menuCompartir.remove();
-    this.menuCompartir = null;
-    this.botonCompartir.setAttribute('aria-expanded', 'false');
-    document.removeEventListener('click', this.alCerrarMenu);
-    document.removeEventListener('keydown', this.alCerrarMenu);
-  }
-
-  async copiarEnlace() {
-    const r = await crearEnlace(this.datos);
-    await copiarTexto(r.enlace);
-    avisar(T.enlaceCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : '') + (r.enlace.length > 60000 ? T.enlaceLargo : ''),
-      { rotulo: T.abrirEnlace, hacer: () => window.open(r.enlace, '_blank', 'noopener') });
-  }
-
-  async enviarEnlace() {
-    const r = await crearEnlace(this.datos);
-    try { await navigator.share({ title: this.datos.titulo, url: r.enlace }); } catch (e) { /* cancelado */ }
-  }
-
-  async copiarIncrustar() {
-    const r = await crearEnlace(this.datos);
-    await copiarTexto(codigoIncrustar(r.enlace, this.datos.titulo));
-    avisar(T.codigoCopiado + (r.sinImagen ? T.sinImagenesEnlace(r.sinImagen) : ''));
-  }
-
-  async descargarPaquete() {
-    avisar(T.preparandoPaquete);
-    try {
-      const blobs = new Map();
-      for (const m of await almacen.listarMedios(this.id)) blobs.set(m.ruta, m.blob);
-      const { bytes, nombre, fuera } = await crearPaquete(this.datos, blobs, this.datos.estiloCss || null);
-      descargarArchivo(bytes, nombre);
-      avisar(T.paqueteListo(nombre, tamanoLegible(bytes.length)) + ' ' + T.comoVerla + (fuera ? ' ' + T.imagenesFuera(fuera) : ''), null, true);
-    } catch (e) {
-      avisar(T.error + ((e && e.message) || e));
-    }
-  }
+  /* --- Compartir: un solo botón con todas las formas (ADR 11), el mismo en la vista --- */
+  alternarMenuCompartir() { this.compartir.alternar(this.botonCompartir); }
+  cerrarMenuCompartir() { this.compartir.cerrar(); }
+  descargarPaquete() { return this.compartir.descargarPaquete(); }
 
   recordar() {
     localStorage.setItem('cronografia-editor-' + this.id, JSON.stringify({

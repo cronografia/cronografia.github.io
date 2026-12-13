@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.8.0';
+  var VERSION = '1.8.1';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -1699,6 +1699,7 @@
         if (d.titulo) b.title = d.titulo;
         b.addEventListener('click', d.alPulsar);
       }
+      if (d.menu) { b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); }
       if (d.alPrincipio) cab.insertBefore(b, bloqueTitulo);
       else acciones.appendChild(b);
     });

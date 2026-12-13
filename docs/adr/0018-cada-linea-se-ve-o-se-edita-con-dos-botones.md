@@ -13,7 +13,9 @@ línea, un botón de vista en el editor y uno para editar en la vista.
 
 - Ruta nueva `#/ver/<id>`: la línea entera con el visor, a toda la pantalla, con las
   imágenes guardadas en el navegador. En su cabecera, una flecha para volver a «Tus líneas
-  de tiempo» y el botón «Editar».
+  de tiempo», el botón «Editar» y «Guardar o compartir», con el mismo menú que el
+  editor (una sola pieza, `Compartir`, en `app/app.js`; se añadió en la 1.8.1 a petición
+  de Juanjo).
 - Cada tarjeta de la portada tiene dos botones, «Ver» y «Editar». El título deja de ser un
   enlace: un enlace que hiciera lo mismo que uno de los botones sobraría.
 - En el editor, un botón «Ver» en la barra de arriba, junto a «Guardar o compartir». En el

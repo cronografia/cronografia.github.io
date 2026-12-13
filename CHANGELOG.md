@@ -2,6 +2,11 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.8.1] - 2026-12-13
+
+- La vista de una línea guardada («Ver») tiene también el botón «Guardar o compartir»,
+  con las mismas opciones que el editor.
+
 ## [1.8.0] - 2026-12-13
 
 - La imagen de un hecho se ve más grande al pulsarla, en la ficha y en la

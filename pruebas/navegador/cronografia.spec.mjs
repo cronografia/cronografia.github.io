@@ -68,6 +68,12 @@ test('cada línea se puede ver entera o editar, y se pasa de una cosa a la otra'
   await tarjeta.getByRole('link', { name: /^Ver / }).click();
   await expect(page).toHaveURL(/#\/ver\//);
   await expect(page.locator('.ap-vista .cg-hecho:visible').first()).toBeVisible();
+  // La vista tiene «Guardar o compartir», con las mismas opciones que el editor.
+  await page.getByRole('button', { name: 'Guardar o compartir' }).click();
+  await expect(page.locator('.ap-menu')).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: /Guardar en el disco/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.ap-menu')).toHaveCount(0);
   // Desde la vista se vuelve a la lista con la flecha.
   await page.getByRole('button', { name: 'Tus líneas de tiempo' }).click();
   await page.locator('.ap-tarjeta').first().getByRole('link', { name: /^Editar / }).click();
