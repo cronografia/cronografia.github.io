@@ -27,6 +27,8 @@ pasos acordados con Juanjo:
 - `pruebas/unidad/` (node:test) y `pruebas/navegador/` (Playwright), y
   `.github/workflows/pruebas.yml`.
 - `index.html`: la aplicación. El ejemplo se ve en `ejemplos/ideas-evolutivas/`.
+  Rutas: `#/` (tus líneas), `#/ver/<id>` (la línea entera, con «Editar») y
+  `#/editar/<id>` (el editor, con «Ver») (ADR 18).
 - `ver/`: la página de los enlaces (`#d=`), con «Editar una copia».
 - `ayuda/` y `ayuda/<idioma>/`: la ayuda para quien empieza, con capturas numeradas
   de cada idioma; se rehacen con `herramientas/capturas-ayuda.cjs` y

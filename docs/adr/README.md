@@ -18,6 +18,8 @@
 | [14](0014-la-aplicacion-funciona-sin-conexion-con-un-service-worker.md) | La aplicación funciona sin conexión, con un service worker | aceptado |
 | [15](0015-pruebas-automaticas-en-github-con-tres-navegadores.md) | Pruebas automáticas en GitHub con tres navegadores | aceptado |
 | [16](0016-los-videos-se-ven-dentro-y-se-cargan-al-pulsarlos.md) | Los vídeos se ven dentro de la línea y se cargan al pulsarlos | aceptado |
+| [17](0017-la-imagen-de-un-hecho-se-amplia-al-pulsarla.md) | La imagen de un hecho se amplía al pulsarla | aceptado |
+| [18](0018-cada-linea-se-ve-o-se-edita-con-dos-botones.md) | Cada línea se ve o se edita, con dos botones | aceptado |
 
 Para añadir una: `nuevo-adr "Título de la decisión"` desde la raíz del
 repositorio, que copia [la plantilla](0000-plantilla.md) con el número siguiente,

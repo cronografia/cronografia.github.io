@@ -2,6 +2,16 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.8.0] - 2026-12-13
+
+- La imagen de un hecho se ve más grande al pulsarla, en la ficha y en la
+  presentación: crece desde su sitio hasta ocupar la pantalla y se cierra con
+  Escape, con la × o con un clic fuera de la imagen.
+- Cada línea de «Tus líneas de tiempo» tiene dos botones: «Ver», para verla entera
+  como la verá quien la abra, y «Editar». Desde la vista, «Editar» lleva al editor en
+  el mismo hecho; desde el editor, el botón «Ver» de arriba lleva a la vista.
+- En el móvil, la cabecera de la página principal ya no se sale por la derecha.
+
 ## [1.7.1] - 2026-12-07
 
 - Al pulsar un hecho, su tarjeta se queda donde estaba y las demás no se mueven.

@@ -36,6 +36,8 @@ export default {
   pestanaDatos: 'Datuak',
   verEditar: 'Editatu',
   verPrevia: 'Ikusi',
+  verLineaAyuda: 'Lerro osoa ikusi, irekitzen duenak ikusiko duen bezala',
+  editarLineaAyuda: 'Lerro hau editatu',
   previa: 'Aurrebista',
 
   anadirHecho: 'Gehitu gertaera',

@@ -50,6 +50,64 @@ test('el visor del ejemplo: eje, presentación sin barra y lista', async ({ page
   expect(errores).toEqual([]);
 });
 
+test('cada línea se puede ver entera o editar, y se pasa de una cosa a la otra', async ({ page }, info) => {
+  const errores = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  await editarCopiaDelEjemplo(page);
+  if (info.project.name !== 'movil') {
+    // En el editor, «Ver» lleva a la línea entera, sin el editor.
+    await page.locator('.ap-boton-ver').click();
+    await expect(page.locator('.ap-vista .cg-cabecera')).toBeVisible();
+    await expect(page.locator('.ap-lateral')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Editar' }).click();
+    await expect(page.locator('.ap-hecho').first()).toBeVisible();
+  }
+  // En la portada, cada línea tiene «Ver» y «Editar».
+  await page.goto('./');
+  const tarjeta = page.locator('.ap-tarjeta').first();
+  await tarjeta.getByRole('link', { name: /^Ver / }).click();
+  await expect(page).toHaveURL(/#\/ver\//);
+  await expect(page.locator('.ap-vista .cg-hecho:visible').first()).toBeVisible();
+  // Desde la vista se vuelve a la lista con la flecha.
+  await page.getByRole('button', { name: 'Tus líneas de tiempo' }).click();
+  await page.locator('.ap-tarjeta').first().getByRole('link', { name: /^Editar / }).click();
+  await expect(page).toHaveURL(/#\/editar\//);
+  await expect(page.locator('.ap-hecho').first()).toBeVisible();
+  expect(errores).toEqual([]);
+});
+
+test('la imagen de un hecho se amplía al pulsarla y Escape solo cierra la ampliación', async ({ page }) => {
+  const errores = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje&h=origen');
+  const boton = page.locator('.cg-panel .cg-ampliar');
+  await expect(boton).toBeVisible();
+  const antes = (await boton.locator('img').boundingBox()).height;
+  await boton.click();
+  const grande = page.locator('.cg-lupa-img');
+  await expect(page.locator('.cg-lupa')).toBeVisible();
+  await page.waitForTimeout(450);
+  // La del ejemplo es vertical: crece sobre todo en alto.
+  expect((await grande.boundingBox()).height).toBeGreaterThan(antes * 1.3);
+  await expect(page.locator('.cg-lupa-cerrar')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.cg-lupa')).toHaveCount(0);
+  await expect(page.locator('.cg-panel')).toBeVisible();
+  // Un clic fuera de la imagen también la cierra.
+  await boton.click();
+  await page.waitForTimeout(450);
+  await page.mouse.click(5, 300);
+  await expect(page.locator('.cg-lupa')).toHaveCount(0);
+  // En la presentación, Escape cierra la imagen y no la presentación.
+  await page.goto('ejemplos/ideas-evolutivas/#vista=presentacion&h=mendel');
+  await page.locator('.cg-diapo-medio .cg-ampliar').click();
+  await expect(page.locator('.cg-lupa')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.cg-lupa')).toHaveCount(0);
+  await expect(page.locator('.cg-cabecera')).toBeHidden();
+  expect(errores).toEqual([]);
+});
+
 test('el editor: cambiar, añadir, deshacer y seguir donde estaba al recargar', async ({ page }) => {
   await editarCopiaDelEjemplo(page);
   await page.getByRole('button', { name: 'Añadir hecho' }).click();
@@ -264,6 +322,9 @@ test('accesibilidad: sin fallos de axe en las pantallas principales', async ({ p
     await page.waitForTimeout(800);
     await sinFallosDeAccesibilidad(page, 'visor ' + vista);
   }
+  await page.goto('ejemplos/ideas-evolutivas/#vista=eje&h=origen');
+  await page.locator('.cg-panel .cg-ampliar').click();
+  await sinFallosDeAccesibilidad(page, 'imagen ampliada');
   await page.goto('ia/');
   await sinFallosDeAccesibilidad(page, '/ia');
 });

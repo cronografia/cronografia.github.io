@@ -22,6 +22,8 @@
   --cg-radio: 10px;
   --cg-fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
   --cg-cabecera: 56px;
+  --cg-lupa-velo: rgba(10, 12, 16, 0.88);
+  --cg-lupa-fondo-img: #ffffff;
 
   position: relative;
   display: flex;
@@ -493,6 +495,42 @@
   border-radius: 10px;
   background: var(--cg-superficie-2);
 }
+/* La imagen es un botón que la amplía (ADR 17). */
+.cg-ampliar {
+  display: block; width: 100%; padding: 0; margin: 0;
+  border: 0; border-radius: var(--cg-radio); background: none;
+  cursor: zoom-in; color: inherit;
+}
+.cg-ampliar:focus-visible { outline: 2px solid var(--cg-acento); outline-offset: 2px; }
+
+/* Imagen ampliada */
+.cg-lupa { position: fixed; inset: 0; z-index: 1000; }
+.cg-lupa-velo {
+  position: absolute; inset: 0;
+  background: var(--cg-lupa-velo);
+  opacity: 0; transition: opacity 0.3s;
+}
+.cg-lupa-abierta .cg-lupa-velo { opacity: 1; }
+.cg-lupa-img {
+  position: absolute; object-fit: contain;
+  background: var(--cg-lupa-fondo-img); border-radius: 6px;
+  transition: left 0.32s cubic-bezier(.2,.7,.2,1), top 0.32s cubic-bezier(.2,.7,.2,1), width 0.32s cubic-bezier(.2,.7,.2,1), height 0.32s cubic-bezier(.2,.7,.2,1);
+  cursor: default;
+}
+.cg-lupa-cerrar {
+  position: absolute; top: 10px; right: 12px;
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  display: grid; place-items: center;
+  background: rgba(20, 24, 31, 0.72); color: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+  cursor: pointer; opacity: 0; transition: opacity 0.3s;
+}
+.cg-lupa-abierta .cg-lupa-cerrar { opacity: 1; }
+.cg-raiz .cg-lupa-cerrar { color: #fff; } /* «.cg-raiz button» le pondría el color del texto */
+.cg-lupa-cerrar:hover { background: rgba(20, 24, 31, 0.9); }
+.cg-lupa-cerrar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cg-lupa-cerrar svg { width: 22px; height: 22px; }
+
 .cg-credito { margin-top: 6px; font-size: 12px; color: var(--cg-suave); line-height: 1.35; }
 .cg-ficha-fecha { margin: 0 0 4px; font-size: 14px; font-weight: 650; color: var(--cg-acento); }
 .cg-ficha-titulo { margin: 0 0 10px; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; font-weight: 700; }

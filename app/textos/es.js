@@ -37,6 +37,8 @@ export default {
   pestanaDatos: 'Datos',
   verEditar: 'Editar',
   verPrevia: 'Ver',
+  verLineaAyuda: 'Ver la línea entera, como la verá quien la abra',
+  editarLineaAyuda: 'Editar esta línea',
   previa: 'Vista previa',
 
   anadirHecho: 'Añadir hecho',

@@ -51,7 +51,7 @@ module.exports = async (page, info) => {
   const n = await filas.count();
   guardar('editor', {
     volver: await caja(page.locator('.ap-barra a.ap-boton-icono')), titulo: await caja(page.locator('.ap-titulo')),
-    deshacer: await caja(page.locator('.ap-barra-acciones button').first()), ayuda: await caja(page.locator('.ap-barra-acciones a')),
+    deshacer: await caja(page.locator('.ap-barra-acciones button').first()), ayuda: await caja(page.locator('.ap-barra-acciones a[target="_blank"]')),
     compartir: await caja(page.locator('.ap-boton-compartir')), pestanas: await caja(page.locator('.ap-pestanas')),
     anadir: await caja(page.locator('.ap-herramientas .ap-boton-principal')), ia: await caja(page.locator('.ap-boton-ia')),
     buscar: await caja(page.locator('.ap-buscar')), fila: await caja(filas.nth(n - 9)),

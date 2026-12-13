@@ -129,11 +129,13 @@ function leerDatosJs(texto) {
 }
 
 /* ========================================================================
- * Rutas: #/ (inicio) y #/editar/<id>
+ * Rutas: #/ (inicio), #/ver/<id> (la línea entera, sin el editor) y #/editar/<id>
  * ====================================================================== */
-function ir() {
+async function ir() {
   const m = /^#\/editar\/([\w-]+)/.exec(location.hash);
-  if (editor) { editor.cerrar(); editor = null; }
+  const v = /^#\/ver\/([\w-]+)/.exec(location.hash);
+  if (editor) { const e = editor; editor = null; await e.cerrar(); }
+  if (vista) { vista.cerrar(); vista = null; }
   if (location.hash === '#/importar') {
     // Una copia que llega desde la página de un enlace («Editar una copia»).
     const guardado = localStorage.getItem('cronografia-importar');
@@ -143,6 +145,7 @@ function ir() {
     return;
   }
   if (m) abrirEditor(m[1]);
+  else if (v) abrirVista(v[1]);
   else mostrarInicio();
 }
 window.addEventListener('hashchange', ir);
@@ -205,10 +208,14 @@ async function pintarLineas(lista) {
   }
   for (const l of lineas) {
     const d = l.datos;
+    const titulo = d.titulo || T.sinTitulo;
     const tarjeta = el('article', { clase: 'ap-tarjeta' },
-      el('a', { clase: 'ap-tarjeta-enlace', href: '#/editar/' + l.id },
-        el('h3', { texto: d.titulo || T.sinTitulo }),
-        el('p', { texto: T.hechos((d.hechos || []).length) + ' · ' + T.modificada(fechaRelativa(l.modificada)) })),
+      el('div', { clase: 'ap-tarjeta-info' },
+        el('h3', { texto: titulo }),
+        el('p', { texto: T.hechos((d.hechos || []).length) + ' · ' + T.modificada(fechaRelativa(l.modificada)) }),
+        el('div', { clase: 'ap-tarjeta-botones' },
+          el('a', { clase: 'ap-boton ap-boton-pequeno', href: '#/ver/' + l.id, title: T.verLineaAyuda, 'aria-label': T.verPrevia + ' «' + titulo + '»' }, icono('ojo'), T.verPrevia),
+          el('a', { clase: 'ap-boton ap-boton-pequeno', href: '#/editar/' + l.id, title: T.editarLineaAyuda, 'aria-label': T.verEditar + ' «' + titulo + '»' }, icono('lapiz'), T.verEditar))),
       el('div', { clase: 'ap-tarjeta-acciones' },
         botonIcono('copiar', T.duplicar + ' «' + (d.titulo || T.sinTitulo) + '»', () => duplicarLinea(l.id, lista)),
         botonIcono('papelera', T.borrar + ' «' + (d.titulo || T.sinTitulo) + '»', () => borrarLinea(l, lista))));
@@ -417,6 +424,49 @@ function guardarPendientes(id, buscar) {
 }
 
 /* ========================================================================
+ * Ver: la línea entera con el visor, sin el editor. «Editar» lleva al editor
+ * en el mismo sitio (vista, zona y hecho abierto).
+ * ====================================================================== */
+let vista = null;
+
+async function abrirVista(id) {
+  const registro = await almacen.leerLinea(id);
+  if (!registro) {
+    raiz.textContent = '';
+    raiz.append(el('p', { clase: 'ap-vacio', texto: T.noExiste }), el('a', { href: '#/', clase: 'ap-boton', texto: T.volver }));
+    return;
+  }
+  const medios = new Map();
+  for (const m of await almacen.listarMedios(id)) medios.set(m.ruta, URL.createObjectURL(m.blob));
+  const clave = 'cronografia-editor-' + id;
+  const guardado = JSON.parse(localStorage.getItem(clave) || '{}');
+  let estado = guardado.previa || null;
+  document.title = (registro.datos.titulo || T.sinTitulo) + ' · ' + T.app;
+  raiz.className = 'ap-raiz ap-raiz-vista';
+  raiz.textContent = '';
+  const caja = el('div', { clase: 'ap-vista' });
+  raiz.append(caja);
+  const recordar = () => {
+    const g = JSON.parse(localStorage.getItem(clave) || '{}');
+    g.previa = estado;
+    if (estado && estado.h) g.seleccion = estado.h;
+    g.modoMovil = 'editar';
+    localStorage.setItem(clave, JSON.stringify(g));
+  };
+  C.montar(caja, registro.datos, {
+    enDireccion: false,
+    estado: estado || undefined,
+    resolverMedia: (ruta) => medios.get(ruta),
+    alCambiarEstado: (e) => { estado = e; },
+    botones: [
+      { icono: 'atras', titulo: T.volver, alPrincipio: true, alPulsar: () => { location.hash = '#/'; } },
+      { icono: 'lapiz', texto: T.verEditar, titulo: T.editarLineaAyuda, alPulsar: () => { recordar(); location.hash = '#/editar/' + id; } }
+    ]
+  });
+  vista = { cerrar() { recordar(); for (const u of medios.values()) URL.revokeObjectURL(u); } };
+}
+
+/* ========================================================================
  * Editor
  * ====================================================================== */
 let editor = null;
@@ -450,10 +500,10 @@ class Editor {
     this.construir();
   }
 
-  cerrar() {
+  async cerrar() {
     this.cerrarMenuCompartir();
     clearTimeout(this.temporizadorGuardar);
-    if (this.pendienteGuardar) this.guardarYa();
+    if (this.pendienteGuardar) await this.guardarYa();
     document.removeEventListener('keydown', this.alTeclear);
     for (const u of this.medios.values()) URL.revokeObjectURL(u);
   }
@@ -478,6 +528,7 @@ class Editor {
       this.campoTitulo,
       this.estadoGuardado,
       el('div', { clase: 'ap-barra-acciones' }, this.botonDeshacer, this.botonRehacer,
+        el('a', { clase: 'ap-boton ap-boton-pequeno ap-boton-ver', href: '#/ver/' + this.id, title: T.verLineaAyuda, alclick: () => this.recordar() }, icono('ojo'), el('span', { clase: 'ap-rotulo-ver', texto: T.verPrevia })),
         el('a', { clase: 'ap-boton-icono', href: T.rutaAyuda, target: '_blank', rel: 'noopener', title: T.ayuda, 'aria-label': T.ayuda }, icono('ayuda')),
         this.botonCompartir = el('button', {
           type: 'button', clase: 'ap-boton ap-boton-pequeno ap-boton-compartir', 'aria-haspopup': 'menu', 'aria-expanded': 'false', title: T.compartir, 'aria-label': T.compartir,

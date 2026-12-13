@@ -36,6 +36,8 @@ export default {
   pestanaDatos: 'Details',
   verEditar: 'Edit',
   verPrevia: 'View',
+  verLineaAyuda: 'View the whole timeline, as others will see it',
+  editarLineaAyuda: 'Edit this timeline',
   previa: 'Preview',
 
   anadirHecho: 'Add event',

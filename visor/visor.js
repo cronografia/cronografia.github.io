@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.7.1';
+  var VERSION = '1.8.0';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -26,7 +26,7 @@
     es: {
       locale: 'es-ES', eje: 'Eje', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda la línea', acercar: 'Acercar', alejar: 'Alejar',
-      cerrar: 'Cerrar', anterior: 'Anterior', siguiente: 'Siguiente', empezar: 'Empezar',
+      cerrar: 'Cerrar', ampliarImagen: 'Ver la imagen más grande', anterior: 'Anterior', siguiente: 'Siguiente', empezar: 'Empezar',
       portada: 'Portada', fuentes: 'Fuentes', verVideo: 'Ver el vídeo', conVideo: 'con vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se carga nada de allí hasta que lo pulses.'; }, informacion: 'Información y créditos',
       autoria: 'Autoría', licencia: 'Licencia', creditosImagenes: 'Imágenes',
       temaOscuro: 'Cambiar a tema oscuro', temaClaro: 'Cambiar a tema claro',
@@ -47,7 +47,7 @@
     ca: {
       locale: 'ca-ES', eje: 'Eix', presentacion: 'Presentació', lista: 'Llista',
       verTodo: 'Veure tota la línia', acercar: 'Apropar', alejar: 'Allunyar',
-      cerrar: 'Tancar', anterior: 'Anterior', siguiente: 'Següent', empezar: 'Començar',
+      cerrar: 'Tancar', ampliarImagen: 'Veure la imatge més gran', anterior: 'Anterior', siguiente: 'Següent', empezar: 'Començar',
       portada: 'Portada', fuentes: 'Fonts', verVideo: 'Veure el vídeo', conVideo: 'amb vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. No se\u2019n carrega res fins que el premis.'; }, informacion: 'Informació i crèdits',
       autoria: 'Autoria', licencia: 'Llicència', creditosImagenes: 'Imatges',
       temaOscuro: 'Canviar a tema fosc', temaClaro: 'Canviar a tema clar',
@@ -68,7 +68,7 @@
     gl: {
       locale: 'gl-ES', eje: 'Eixo', presentacion: 'Presentación', lista: 'Lista',
       verTodo: 'Ver toda a liña', acercar: 'Achegar', alejar: 'Afastar',
-      cerrar: 'Pechar', anterior: 'Anterior', siguiente: 'Seguinte', empezar: 'Comezar',
+      cerrar: 'Pechar', ampliarImagen: 'Ver a imaxe máis grande', anterior: 'Anterior', siguiente: 'Seguinte', empezar: 'Comezar',
       portada: 'Portada', fuentes: 'Fontes', verVideo: 'Ver o vídeo', conVideo: 'con vídeo', videoAlPulsar: function (w) { return 'De ' + w + '. Non se carga nada de alí ata que o premas.'; }, informacion: 'Información e créditos',
       autoria: 'Autoría', licencia: 'Licenza', creditosImagenes: 'Imaxes',
       temaOscuro: 'Cambiar a tema escuro', temaClaro: 'Cambiar a tema claro',
@@ -89,7 +89,7 @@
     eu: {
       locale: 'eu-ES', eje: 'Ardatza', presentacion: 'Aurkezpena', lista: 'Zerrenda',
       verTodo: 'Lerro osoa ikusi', acercar: 'Hurbildu', alejar: 'Urrundu',
-      cerrar: 'Itxi', anterior: 'Aurrekoa', siguiente: 'Hurrengoa', empezar: 'Hasi',
+      cerrar: 'Itxi', ampliarImagen: 'Irudia handiago ikusi', anterior: 'Aurrekoa', siguiente: 'Hurrengoa', empezar: 'Hasi',
       portada: 'Azala', fuentes: 'Iturriak', verVideo: 'Bideoa ikusi', conVideo: 'bideoarekin', videoAlPulsar: function (w) { return 'Jatorria: ' + w + '. Ez da handik ezer kargatzen sakatu arte.'; }, informacion: 'Informazioa eta kredituak',
       autoria: 'Egilea', licencia: 'Lizentzia', creditosImagenes: 'Irudiak',
       temaOscuro: 'Gai ilunera aldatu', temaClaro: 'Gai argira aldatu',
@@ -110,7 +110,7 @@
     en: {
       locale: 'en-GB', eje: 'Axis', presentacion: 'Slides', lista: 'List',
       verTodo: 'See the whole timeline', acercar: 'Zoom in', alejar: 'Zoom out',
-      cerrar: 'Close', anterior: 'Previous', siguiente: 'Next', empezar: 'Start',
+      cerrar: 'Close', ampliarImagen: 'View larger image', anterior: 'Previous', siguiente: 'Next', empezar: 'Start',
       portada: 'Cover', fuentes: 'Sources', verVideo: 'Watch the video', conVideo: 'with video', videoAlPulsar: function (w) { return 'From ' + w + '. Nothing is loaded from there until you press it.'; }, informacion: 'About and credits',
       autoria: 'Author', licencia: 'Licence', creditosImagenes: 'Images',
       temaOscuro: 'Switch to dark theme', temaClaro: 'Switch to light theme',
@@ -146,6 +146,8 @@
     alejar: '<circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="8" x2="14" y1="11" y2="11"/>',
     verTodo: '<path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>',
     cerrar: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    atras: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    lapiz: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
     anterior: '<path d="m15 18-6-6 6-6"/>',
     siguiente: '<path d="m9 18 6-6-6-6"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
@@ -1569,7 +1571,13 @@
     img.src = h.imagen.src;
     img.alt = h.imagen.alt || h.titulo;
     img.decoding = 'async';
-    fig.appendChild(img);
+    // Al pulsarla se ve más grande (Visor.ampliarImagen, por delegación en la raíz).
+    var boton = crear('button', 'cg-ampliar');
+    boton.type = 'button';
+    boton.title = T.ampliarImagen;
+    boton.setAttribute('aria-label', T.ampliarImagen + ': ' + img.alt);
+    boton.appendChild(img);
+    fig.appendChild(boton);
     var partes = [h.imagen.autor, h.imagen.licencia].filter(Boolean);
     if (partes.length || h.imagen.fuente) {
       var pie = crear('figcaption', 'cg-credito');
@@ -1678,13 +1686,21 @@
       }
       this.actualizarBotonPantalla();
     }
-    // Botones que añade quien monta el visor (la página de los enlaces: «Editar una copia»).
+    // Botones que añade quien monta el visor (la página de los enlaces: «Editar una copia»;
+    // la aplicación: volver a la lista y «Editar»). Con «icono» y sin «texto», solo el
+    // icono; con «alPrincipio», delante del título.
     (this.op.botones || []).forEach(function (d) {
-      var b = crear('button', 'cg-boton cg-boton-texto', d.texto);
-      b.type = 'button';
-      if (d.titulo) b.title = d.titulo;
-      b.addEventListener('click', d.alPulsar);
-      acciones.appendChild(b);
+      var b;
+      if (d.icono && !d.texto) b = self.botonIcono(d.icono, d.titulo || '', d.alPulsar);
+      else {
+        b = crear('button', 'cg-boton cg-boton-texto', d.texto);
+        b.type = 'button';
+        if (d.icono) b.insertAdjacentHTML('afterbegin', icono(d.icono));
+        if (d.titulo) b.title = d.titulo;
+        b.addEventListener('click', d.alPulsar);
+      }
+      if (d.alPrincipio) cab.insertBefore(b, bloqueTitulo);
+      else acciones.appendChild(b);
     });
     if (this.enDireccion) {
       // «Editar una copia» donde hay una aplicación a la que llevarla: la página de
@@ -1734,6 +1750,11 @@
     this.panel.appendChild(this.panelContenido);
     el.appendChild(this.panel);
 
+    // La imagen de un hecho (panel o presentación) se amplía al pulsarla.
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('.cg-ampliar');
+      if (b && el.contains(b)) { ev.preventDefault(); self.ampliarImagen(b); }
+    });
     el.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Escape') return;
       if (!self.panel.hidden) { self.cerrarPanel(); ev.preventDefault(); }
@@ -2230,6 +2251,90 @@
     var indice = opciones.hecho ? opciones.hecho.orden : (this.seleccion && m.porId[this.seleccion] ? m.porId[this.seleccion].orden : -1);
     this.irA(indice, { sinAnimar: true, sinMover: !!ver });
     this.eje.dibujar();
+  };
+
+  /* ======================================================================
+   * Imagen ampliada: crece desde su sitio hasta ocupar la pantalla y vuelve
+   * al cerrarla (Escape, la ×, o un clic fuera de la imagen). Va dentro de la
+   * raíz, para que se vea también en pantalla completa (ADR 17).
+   * ==================================================================== */
+  Visor.prototype.ampliarImagen = function (boton) {
+    var self = this, T = this.T;
+    var mini = boton.querySelector('img');
+    if (!mini || this.lupa) return;
+    var lupa = crear('div', 'cg-lupa');
+    lupa.setAttribute('role', 'dialog');
+    lupa.setAttribute('aria-modal', 'true');
+    lupa.setAttribute('aria-label', mini.alt || T.imagen);
+    var velo = crear('div', 'cg-lupa-velo');
+    var img = document.createElement('img');
+    img.className = 'cg-lupa-img';
+    img.src = mini.currentSrc || mini.src;
+    img.alt = mini.alt;
+    var cerrar = crear('button', 'cg-lupa-cerrar');
+    cerrar.type = 'button';
+    cerrar.title = T.cerrar;
+    cerrar.setAttribute('aria-label', T.cerrar);
+    cerrar.innerHTML = icono('cerrar');
+    lupa.appendChild(velo);
+    lupa.appendChild(img);
+    lupa.appendChild(cerrar);
+    this.el.appendChild(lupa);
+    this.lupa = { el: lupa, img: img, origen: boton };
+
+    function caja(r) {
+      img.style.left = r.left + 'px'; img.style.top = r.top + 'px';
+      img.style.width = r.width + 'px'; img.style.height = r.height + 'px';
+    }
+    function rectMini() {
+      var r = mini.getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
+    }
+    function grande() {
+      var ancho = img.naturalWidth || mini.naturalWidth || 4, alto = img.naturalHeight || mini.naturalHeight || 3;
+      var margen = window.innerWidth < 600 ? 10 : 28;
+      var maxW = window.innerWidth - margen * 2, maxH = window.innerHeight - margen * 2 - 44;
+      var escala = Math.min(maxW / ancho, maxH / alto);
+      // No se estira más del doble de su tamaño real, para que no se vea borrosa.
+      escala = Math.min(escala, Math.max(2, mini.getBoundingClientRect().width / ancho));
+      var w = ancho * escala, h = alto * escala;
+      return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2 + 10, width: w, height: h };
+    }
+    this.lupa.colocar = function () { caja(grande()); };
+    this.lupa.alRedimensionar = function () { if (self.lupa) self.lupa.colocar(); };
+    this.lupa.alTecla = function (ev) {
+      if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); self.cerrarLupa(); }
+      else if (ev.key === 'Tab') { ev.preventDefault(); cerrar.focus(); }
+    };
+    lupa.addEventListener('click', function (ev) { if (ev.target !== img) self.cerrarLupa(); });
+    window.addEventListener('resize', this.lupa.alRedimensionar);
+    document.addEventListener('keydown', this.lupa.alTecla, true);
+
+    caja(rectMini());
+    lupa.getBoundingClientRect(); // fija la posición de partida antes de animar
+    lupa.classList.add('cg-lupa-abierta');
+    if (img.complete && img.naturalWidth) this.lupa.colocar();
+    else img.addEventListener('load', function () { if (self.lupa && self.lupa.img === img) self.lupa.colocar(); });
+    requestAnimationFrame(function () { if (self.lupa && self.lupa.img === img) self.lupa.colocar(); });
+    cerrar.focus({ preventScroll: true });
+  };
+
+  Visor.prototype.cerrarLupa = function () {
+    var l = this.lupa;
+    if (!l) return;
+    this.lupa = null;
+    window.removeEventListener('resize', l.alRedimensionar);
+    document.removeEventListener('keydown', l.alTecla, true);
+    var mini = l.origen.querySelector('img');
+    var visible = mini && l.origen.isConnected && mini.getBoundingClientRect().width > 0;
+    l.el.classList.remove('cg-lupa-abierta');
+    if (visible && !movimientoReducido) {
+      var r = mini.getBoundingClientRect();
+      l.img.style.left = r.left + 'px'; l.img.style.top = r.top + 'px';
+      l.img.style.width = r.width + 'px'; l.img.style.height = r.height + 'px';
+    }
+    setTimeout(function () { l.el.remove(); }, movimientoReducido ? 0 : 320);
+    if (visible) l.origen.focus({ preventScroll: true });
   };
 
   Visor.prototype.salirPresentacion = function () {
