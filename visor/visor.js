@@ -12,7 +12,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.8.1';
+  var VERSION = '1.8.2';
   // Dónde está este archivo: de ahí salen visor.css y estilo.css al hacer un paquete.
   var SCRIPT_VISOR = (document.currentScript && document.currentScript.src) || '';
   var WEB = 'https://cronografia.github.io/';
@@ -2154,7 +2154,7 @@
     p1.appendChild(a1);
     p1.appendChild(document.createTextNode(', ' + T.programaDe + ' '));
     var a2 = crear('a', null, 'Juan José de Haro');
-    a2.href = 'https://bilateria.org'; a2.target = '_blank'; a2.rel = 'noopener';
+    a2.href = 'https://jjdeharo.github.io/'; a2.target = '_blank'; a2.rel = 'noopener';
     p1.appendChild(a2);
     p1.appendChild(document.createTextNode('. ' + T.codigo + ': AGPL-3.0. ' + T.iconos + ': Lucide (ISC).'));
     pie.appendChild(p1);

@@ -178,7 +178,7 @@ async function mostrarInicio() {
         el('p', { clase: 'ap-nota', texto: T.soloAqui }),
         lista)),
     el('footer', { clase: 'ap-pie' },
-      el('p', {}, '© 2026 ', el('a', { href: 'https://bilateria.org', texto: 'Juan José de Haro' }),
+      el('p', {}, '© 2026 ', el('a', { href: 'https://jjdeharo.github.io/', texto: 'Juan José de Haro' }),
         ' · ' + T.codigo + ': ', el('a', { href: 'https://www.gnu.org/licenses/agpl-3.0.html', texto: 'AGPL v3' }),
         ' (', el('a', { href: 'https://github.com/cronografia/cronografia.github.io', texto: 'GitHub' }), ')',
         ' · ' + T.contenidos + ': ', el('a', { href: 'https://creativecommons.org/licenses/by-sa/4.0/', texto: 'CC BY-SA 4.0' }),

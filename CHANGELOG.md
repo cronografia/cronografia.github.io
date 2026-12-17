@@ -2,6 +2,10 @@
 
 Cada versión, con lo que cambia para quien usa Cronografía.
 
+## [1.8.2] - 2026-12-17
+
+- El nombre del autor en el pie lleva a IES Bilateria.
+
 ## [1.8.1] - 2026-12-13
 
 - La vista de una línea guardada («Ver») tiene también el botón «Guardar o compartir»,

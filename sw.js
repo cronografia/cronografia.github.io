@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Cronografía · funcionar sin conexión (ADR 14). Generado por
 // herramientas/actualizar-sw.mjs: no editar a mano.
-const CACHE = 'cronografia-a5d623444507';
+const CACHE = 'cronografia-7d87566cfff0';
 const ARCHIVOS = [
   "./",
   "./favicon.ico",
