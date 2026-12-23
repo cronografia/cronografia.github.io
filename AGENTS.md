@@ -71,6 +71,7 @@ pasos acordados con Juanjo:
   `--cg-…` en `visor.css` (ADR 7).
 - **La vista previa del editor es el visor de verdad** (`enDireccion: false`,
   `resolverMedia`, `actualizar`, `mostrar`): no hay un segundo dibujo.
+- `google0f64171555c8a8ac.html` verifica la web en Google Search Console: si se borra, se pierde el acceso a sus datos.
 - **Imágenes en IndexedDB como bytes**, no como Blob (ADR 9).
 - **El contenido de un ejemplo lo valida un agente experto independiente**
   antes de darlo por bueno; las imágenes, solo de Wikimedia Commons con
